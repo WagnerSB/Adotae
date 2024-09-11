@@ -15,13 +15,13 @@ db = client['PETs']
 collection = db['Pets']
 
 # Função para formatar documentos MongoDB para JSON
-def mongo_to_json(document):
+def mongoToJson(document):
     document['_id'] = str(document['_id'])  # Converte ObjectId para string
     return document
 
 # CREATE
 @app.route('/create', methods=['POST'])
-def create_document():
+def createDocument():
     data = request.json
     print(data)
     result = collection.insert_one(data)
@@ -30,18 +30,63 @@ def create_document():
 
 # READ
 @app.route('/read/<id>', methods=['GET'])
-def read_document(id):
+def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
     nome = document['nome']
     print(nome)
     if document:
-        return jsonify(mongo_to_json(document))
+        return jsonify(mongoToJson(document))
     else:
         return jsonify({'error': 'Document not found'}), 404
 
+# SEARCH
+@app.route('/search', methods=['GET'])
+def searchDocuments():
+    # Extrair parâmetros de consulta da URL
+    id = request.args.get('id')
+    local = request.args.get('local')
+    especie = request.args.get('especie')
+    sexo = request.args.get('sexo')
+    porte = request.args.get('porte')
+    page = int(request.args.get('page', 1))  # Página atual, padrão 1
+    per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
+    tags = request.args.getlist('tags')
+    print(tags)
+
+    # Construir a consulta MongoDB com base nos parâmetros se eles existirem
+    query = {k: v for k, v in {
+    'especie': especie,
+    'sexo': sexo,
+    'id': id,
+    'local': local,
+    'porte': porte,
+    'tags': {'$all': tags}
+    }.items() if v}
+
+
+    # Obter o total de documentos para calcular a paginação
+    total_documents = collection.count_documents(query)
+
+    # Calcular o número de documentos a serem pulados
+    skip = (page - 1) * per_page
+
+    # Consultar documentos com filtros e paginação
+    documents = collection.find(query).skip(skip).limit(per_page)
+
+    # Converter documentos para JSON
+    documents_list = [mongoToJson(doc) for doc in documents]
+
+    # Responder com os documentos e informações de paginação
+    return jsonify({
+        'total_documents': total_documents,
+        'page': page,
+        'per_page': per_page,
+        'documents': documents_list
+    })
+
 # UPDATE
 @app.route('/update/<id>', methods=['PUT'])
-def update_document(id):
+def updateDocument(id):
     data = request.json
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     if result.matched_count:
@@ -51,7 +96,7 @@ def update_document(id):
 
 # DELETE
 @app.route('/delete/<id>', methods=['DELETE'])
-def delete_document(id):
+def deleteDocument(id):
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
         return jsonify({'message': 'Document deleted successfully'})
