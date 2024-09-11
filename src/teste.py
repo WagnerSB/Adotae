@@ -6,7 +6,7 @@ app = Flask(__name__)
 # Rota para o método GET
 @app.route('/teste', methods=['GET'])
 def index():
-    return "Ok",200
+    return "Teste",200
 
 # Rota para o método POST
 @app.route('/submit', methods=['POST'])
