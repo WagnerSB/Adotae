@@ -32,6 +32,8 @@ def create_document():
 @app.route('/read/<id>', methods=['GET'])
 def read_document(id):
     document = collection.find_one({'_id': ObjectId(id)})
+    nome = document['nome']
+    print(nome)
     if document:
         return jsonify(mongo_to_json(document))
     else:
