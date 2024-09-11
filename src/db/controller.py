@@ -1,14 +1,18 @@
 from flask import Flask, request, jsonify
 from pymongo import MongoClient
 from bson.objectid import ObjectId
+from dotenv import load_dotenv
 import os
 app = Flask(__name__)
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
 client = MongoClient(URL)
-db = client['AdoteUmPet']  # Nome do banco de dados
-collection = db['PETs']  # Nome da coleção
+# Selecionar o banco de dados 'AdoteUmPET'
+db = client['PETs']
+
+# Selecionar a coleção 'PETS'
+collection = db['Pets']
 
 # Função para formatar documentos MongoDB para JSON
 def mongo_to_json(document):
