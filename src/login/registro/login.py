@@ -5,6 +5,9 @@ import jwt
 import datetime
 import os
 from dotenv import load_dotenv
+import re
+from email_validator import validate_email, EmailNotValidError
+
 
 app = Flask(__name__)
 
@@ -15,6 +18,20 @@ db = client['PETs']
 users = db['ONGs']
 
 SECRET_KEY = os.getenv('SECRET_KEY')
+
+def check_password_strength(password):
+    if len(password) < 8:
+        return False
+    if not re.search(r'[A-Z]', password):
+        return False
+    if not re.search(r'[a-z]', password):
+        return False
+    if not re.search(r'[0-9]', password):
+        return False
+    if not re.search(r'[!@#$%^&*(),.?":{}|<>]', password):
+        return False
+    
+    return True
 
 def hash_password(password):
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
@@ -39,24 +56,63 @@ def decode_token(token):
 @app.route('/register', methods=['POST'])
 def register():
     data = request.get_json()
-    username = data.get('username')
+    
+    email = data.get('email')
     password = data.get('password')
 
-    if users.find_one({'username': username}):
-        return jsonify({'error': 'Usuário já existe'}), 400
+    ong_name = data.get('ong_name')
+    cnpj = data.get('cnpj')
+    responsavel = data.get('responsavel')
+    cep = data.get('cep')
+    address = data.get('address')
+    
+    website = data.get('website')
+    instagram = data.get('instagram')
 
+    if users.find_one({'email': email}):
+        return jsonify({'error': 'Usuário já existe'}), 400
+    
+    try:
+        validate_email(email, check_deliverability=False)
+    except EmailNotValidError as e:
+        return jsonify({'error': 'Email inválido'}), 400
+    
+    if check_password_strength(password) == False:
+        return jsonify({'error': 'Senha fraca'}), 400
+    
+    if users.find_one({'cnpj': cnpj}) or len(cnpj) < 14:
+        return jsonify({'error': 'CNPJ inválido'}), 400
+    
     hashed_password = hash_password(password)
-    users.insert_one({'username': username, 'password': hashed_password})
+    
+    user_data = {
+        'email': email,
+        'password': hashed_password,
+        'ong_name': ong_name,
+        'cnpj': cnpj,
+        'responsavel': responsavel,
+        'cep': cep,
+        'address': address,
+    }
+    
+    if website is not None:
+        user_data['website'] = website
+    if instagram is not None:
+        user_data['instagram'] = instagram
+
+    users.insert_one(user_data)
 
     return jsonify({'message': 'Usuário registrado com sucesso'}), 201
 
 @app.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
-    username = data.get('username')
+
+    email = data.get('email')
+
     password = data.get('password')
 
-    user = users.find_one({'username': username})
+    user = users.find_one({'email': email})
     if not user or not check_password(user['password'], password):
         return jsonify({'error': 'Credenciais inválidas'}), 401
 
