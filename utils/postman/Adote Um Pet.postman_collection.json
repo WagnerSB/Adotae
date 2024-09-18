@@ -1,0 +1,91 @@
+{
+	"info": {
+		"_postman_id": "f25954e1-57d4-43f1-99eb-4c4b00a0709f",
+		"name": "Adote Um Pet",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32639051"
+	},
+	"item": [
+		{
+			"name": "GET PET",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "SEARCH PET",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "CREATE PET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"pequeno\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UPDATE PET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"grande\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/update/66e193f0da691074f0e976bf",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"update",
+						"66e193f0da691074f0e976bf"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DOG API",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
