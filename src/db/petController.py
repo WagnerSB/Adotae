@@ -51,7 +51,7 @@ def searchDocuments():
     page = int(request.args.get('page', 1))  # Página atual, padrão 1
     per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
     tags = request.args.getlist('tags')
-    print(tags)
+    
 
     # Construir a consulta MongoDB com base nos parâmetros se eles existirem
     query = {k: v for k, v in {
@@ -62,6 +62,7 @@ def searchDocuments():
     'porte': porte,
     'tags': {'$all': tags}
     }.items() if v}
+    print(query)
 
 
     # Obter o total de documentos para calcular a paginação
