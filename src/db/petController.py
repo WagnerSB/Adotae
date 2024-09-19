@@ -59,10 +59,11 @@ def searchDocuments():
     'sexo': sexo,
     'id': id,
     'local': local,
-    'porte': porte,
-    'tags': {'$all': tags}
+    'porte': porte
     }.items() if v}
-    print(query)
+
+    if tags:
+        query['tags'] = {'$all': tags}
 
 
     # Obter o total de documentos para calcular a paginação
