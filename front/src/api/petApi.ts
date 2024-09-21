@@ -1,0 +1,11 @@
+import { PetModel } from "../models/pet.model";
+import api from "./axiosconfig";
+
+export async function getPetByUuid(uuid: string): Promise<PetModel>{
+  const response = await api.get<PetModel>(`read/${uuid}`);
+  return response.data;
+};
+export async function findAllPets(): Promise<PetModel[]> {
+  const test = await api.get<PetModel[]>("");
+  return test.data
+};
