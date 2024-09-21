@@ -1,9 +1,15 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
+from werkzeug.utils import secure_filename
 from pymongo import MongoClient
 from bson.objectid import ObjectId
+from flask_cors import CORS
 from dotenv import load_dotenv
 import os
+
 app = Flask(__name__)
+
+CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
+app.config['UPLOAD_FOLDER'] = 'uploads'
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
@@ -38,6 +44,23 @@ def readDocument(id):
         return jsonify(mongoToJson(document))
     else:
         return jsonify({'error': 'Document not found'}), 404
+
+# READ
+@app.route('/', methods=['GET'])
+def findAll():
+    print('test')
+    documents = list(collection.find({}))
+    for doc in documents:
+        doc['_id'] = str(doc['_id'])
+    
+    if documents:
+        return jsonify(documents)
+    else:
+        return jsonify({'error': 'Document not found'}), 404
+
+@app.route('/uploads/<filename>')
+def download_images(filename):
+    return  send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 # SEARCH
 @app.route('/search', methods=['GET'])
