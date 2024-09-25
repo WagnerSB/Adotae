@@ -1,4 +1,5 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Blueprint
+from flask_cors import CORS
 from pymongo import MongoClient
 import bcrypt
 import jwt
@@ -8,8 +9,9 @@ from dotenv import load_dotenv
 import re
 from email_validator import validate_email, EmailNotValidError
 
+rotasLogin = Blueprint('login', __name__)
 
-app = Flask(__name__)
+#app = Flask(__name__)
 
 # Configuração do MongoDB
 URL = os.getenv('URL')
@@ -53,7 +55,7 @@ def decode_token(token):
     except jwt.InvalidTokenError:
         return None
 
-@app.route('/register', methods=['POST'])
+@rotasLogin.route('/register', methods=['POST'])
 def register():
     data = request.get_json()
     
@@ -104,7 +106,7 @@ def register():
 
     return jsonify({'message': 'Usuário registrado com sucesso'}), 201
 
-@app.route('/login', methods=['POST'])
+@rotasLogin.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
 
@@ -119,7 +121,7 @@ def login():
     token = generate_token(str(user['_id']))
     return jsonify({'token': token}), 200
 
-@app.route('/protected', methods=['GET'])
+@rotasLogin.route('/protected', methods=['GET'])
 def protected():
     token = request.headers.get('Authorization')
     if not token:
@@ -130,6 +132,3 @@ def protected():
         return jsonify({'error': 'Token inválido ou expirado'}), 401
 
     return jsonify({'message': 'Acesso permitido', 'user_id': user_id}), 200
-
-if __name__ == '__main__':
-    app.run(debug=True, port = 4000)
