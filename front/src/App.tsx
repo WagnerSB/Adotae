@@ -3,6 +3,8 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./features/layout/Layout";
 import Blog from "./features/blog/Blog";
 import PetPage from "./features/pets/PetsPage";
+import SignUp from "./features/Auth/SignUp";
+import SignIn from "./features/Auth/SignIn";
 
 const router = createBrowserRouter([
   {
@@ -10,6 +12,10 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: "/", element: <PetPage /> },
+      {path: "signup", element: <SignUp/>},
+
+      {path: "signin", element: <SignIn/>},
+
       { path: "/blog", element: <Blog /> },
     ],
   },
