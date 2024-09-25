@@ -1,7 +1,11 @@
 from flask import Flask
 
 
+from routes.petController import rotasPetCrontoller
 app = Flask(__name__)
+
+
+app.register_blueprint(rotasPetCrontoller)
 
 
 

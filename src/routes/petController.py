@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, Blueprint
 from werkzeug.utils import secure_filename
 from pymongo import MongoClient
 from bson.objectid import ObjectId
@@ -6,10 +6,10 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import os
 
-app = Flask(__name__)
+rotasPetCrontoller = Blueprint('petController', __name__)
 
-CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
-app.config['UPLOAD_FOLDER'] = 'uploads'
+# CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
+# app.config['UPLOAD_FOLDER'] = 'uploads'
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
@@ -26,7 +26,7 @@ def mongoToJson(document):
     return document
 
 # CREATE
-@app.route('/create', methods=['POST'])
+@rotasPetCrontoller.route('/create', methods=['POST'])
 def createDocument():
     data = request.json
     print(data)
@@ -35,7 +35,7 @@ def createDocument():
     return jsonify({'_id': str(result.inserted_id)}), 201
 
 # READ
-@app.route('/read/<id>', methods=['GET'])
+@rotasPetCrontoller.route('/read/<id>', methods=['GET'])
 def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
     nome = document['nome']
@@ -46,7 +46,7 @@ def readDocument(id):
         return jsonify({'error': 'Document not found'}), 404
 
 # READ
-@app.route('/', methods=['GET'])
+@rotasPetCrontoller.route('/', methods=['GET'])
 def findAll():
     print('test')
     documents = list(collection.find({}))
@@ -58,12 +58,12 @@ def findAll():
     else:
         return jsonify({'error': 'Document not found'}), 404
 
-@app.route('/uploads/<filename>')
+@rotasPetCrontoller.route('/uploads/<filename>')
 def download_images(filename):
     return  send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 # SEARCH
-@app.route('/search', methods=['GET'])
+@rotasPetCrontoller.route('/search', methods=['GET'])
 def searchDocuments():
     # Extrair parâmetros de consulta da URL
     id = request.args.get('id')
@@ -110,7 +110,7 @@ def searchDocuments():
     })
 
 # UPDATE
-@app.route('/update/<id>', methods=['PUT'])
+@rotasPetCrontoller.route('/update/<id>', methods=['PUT'])
 def updateDocument(id):
     data = request.json
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
@@ -120,7 +120,7 @@ def updateDocument(id):
         return jsonify({'error': 'Document not found'}), 404
 
 # DELETE
-@app.route('/delete/<id>', methods=['DELETE'])
+@rotasPetCrontoller.route('/delete/<id>', methods=['DELETE'])
 def deleteDocument(id):
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
