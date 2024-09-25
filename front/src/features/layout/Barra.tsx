@@ -6,7 +6,8 @@ export  const Barra = styled.div`
   width: "100%";
   padding: 2%;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+
 `;
 
 // export const Lista = styled.ul`
@@ -77,8 +78,9 @@ export const Navbar = styled.nav`
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   padding: 2%;
-  background-color: white;
+  background-color: #fffffa;
   color: #2b5600;
+  
 `;

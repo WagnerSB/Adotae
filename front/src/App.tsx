@@ -22,6 +22,9 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+
+  document.body.style.backgroundColor = '#eef6e2';
+
   return <RouterProvider router={router} />;
 }
 

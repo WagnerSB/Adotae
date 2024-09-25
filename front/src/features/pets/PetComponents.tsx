@@ -26,11 +26,12 @@ export const PetGrid = styled.div`
 
 // Componente do Card
 export const PetCard = styled.div`
-  width: 250px;
+  width: 220px;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s;
+  background-color: #fffffa;
   margin: 10px;
 
   &:hover {
@@ -47,14 +48,17 @@ export const PetCardImage = styled.img`
 
 // Componente da Informação do Pet
 export const PetCardInfo = styled.div`
-  padding: 15px;
-  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  text-align: left;
 `;
 
 // Nome do Pet
 export const PetCardName = styled.h2`
-  font-size: 1.5rem;
-  margin: 0;
+  font-size: 1.2rem;
+  padding-bottom: 0.3rem;
 `;
 
 // Sexo do Pet

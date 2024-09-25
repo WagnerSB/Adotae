@@ -7,5 +7,6 @@ export async function getPetByUuid(uuid: string): Promise<PetModel>{
 };
 export async function findAllPets(): Promise<PetModel[]> {
   const test = await api.get<PetModel[]>("");
+  console.log(test)
   return test.data
 };

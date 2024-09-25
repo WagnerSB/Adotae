@@ -10,17 +10,18 @@ export default function Header() {
 
   return (
     <Navbar>
-      <h4>Adote</h4>
+      <h1>Adote um Pet</h1>
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>
         <div></div>
         <div></div>
       </HamburgerIcon>
       <Lista isOpen={isOpen}>
-        <ListItem>Home</ListItem>
-        <ListItem>Sobre</ListItem>
-        <ListItem>Serviços</ListItem>
-        <ListItem>Contato</ListItem>
+        <ListItem>Quem somos</ListItem>
+        <ListItem>Quero adotar</ListItem>
+        <ListItem>Quero ajudar</ListItem>
+        <ListItem>Blog</ListItem>
+        <ListItem>Sou ONG</ListItem>
       </Lista>
     </Navbar>
   );

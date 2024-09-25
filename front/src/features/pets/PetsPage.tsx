@@ -1,4 +1,3 @@
-import React from "react";
 import {
   PetPageContainer,
   PetGrid,
@@ -6,10 +5,8 @@ import {
 import { useFindAllPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
 
-
-
 const PetPage: React.FC = () => {
-    const {data: pets}= useFindAllPets()
+    const {data: pets} = useFindAllPets()
       
   return (
     <PetPageContainer>
