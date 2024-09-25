@@ -5,6 +5,8 @@ from routes.petController import rotasPetCrontoller
 from routes.login import rotasLogin
 app = Flask(__name__)
 
+CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
+
 CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}})
 app.config['UPLOAD_FOLDER'] = 'uploads'
 
@@ -14,7 +16,6 @@ def download_images(filename):
 
 app.register_blueprint(rotasPetCrontoller)
 app.register_blueprint(rotasLogin)
-
 
 
 if __name__ == '__main__':

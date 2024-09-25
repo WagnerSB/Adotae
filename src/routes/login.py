@@ -110,7 +110,6 @@ def login():
     data = request.get_json()
 
     email = data.get('email')
-
     password = data.get('password')
 
     user = users.find_one({'email': email})

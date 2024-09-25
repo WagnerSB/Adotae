@@ -8,7 +8,6 @@ import os
 
 rotasPetCrontoller = Blueprint('petController', __name__)
 
-# CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
 # app.config['UPLOAD_FOLDER'] = 'uploads'
 
 # Conectando ao MongoDB
