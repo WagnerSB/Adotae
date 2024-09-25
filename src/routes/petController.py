@@ -2,8 +2,8 @@ from flask import Flask, request, jsonify, send_from_directory, Blueprint
 from werkzeug.utils import secure_filename
 from pymongo import MongoClient
 from bson.objectid import ObjectId
-from flask_cors import CORS
-from dotenv import load_dotenv
+
+
 import os
 
 rotasPetCrontoller = Blueprint('petController', __name__)
@@ -58,9 +58,6 @@ def findAll():
     else:
         return jsonify({'error': 'Document not found'}), 404
 
-@rotasPetCrontoller.route('/uploads/<filename>')
-def download_images(filename):
-    return  send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 # SEARCH
 @rotasPetCrontoller.route('/search', methods=['GET'])
@@ -127,6 +124,3 @@ def deleteDocument(id):
         return jsonify({'message': 'Document deleted successfully'})
     else:
         return jsonify({'error': 'Document not found'}), 404
-
-if __name__ == '__main__':
-    app.run(debug=True, port=3000)

@@ -5,7 +5,6 @@ import bcrypt
 import jwt
 import datetime
 import os
-from dotenv import load_dotenv
 import re
 from email_validator import validate_email, EmailNotValidError
 

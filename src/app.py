@@ -1,10 +1,16 @@
-from flask import Flask
-
+from flask import Flask, send_from_directory
+from flask_cors import CORS
 
 from routes.petController import rotasPetCrontoller
 from routes.login import rotasLogin
 app = Flask(__name__)
 
+CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}})
+app.config['UPLOAD_FOLDER'] = 'uploads'
+
+@rotasPetCrontoller.route('/uploads/<filename>')
+def download_images(filename):
+    return  send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 app.register_blueprint(rotasPetCrontoller)
 app.register_blueprint(rotasLogin)
