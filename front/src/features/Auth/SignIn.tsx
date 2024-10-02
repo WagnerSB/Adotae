@@ -1,12 +1,17 @@
 import React, { FormEvent, useState } from "react";
+import { useSignIn } from "../../hooks/useSignIn";
 
-function SignIn() {
+const SignIn:React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const handleSubmit = (e: FormEvent) => {
-      e.preventDefault();
-console.log('email :>> ', email);
-console.log('password :>> ', password);
+
+  const userLogin = useSignIn()
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const user = userLogin.mutate({ email, password }, {
+      onSuccess() {
+      console.log('user :>> ', user);
+    }})
       
   };
   return (

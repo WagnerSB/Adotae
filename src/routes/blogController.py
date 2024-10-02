@@ -77,18 +77,44 @@ def searchDocuments():
 def updateDocument(user_id, id):
     data = request.json
     data['ONG'] = user_id
+
+    # Busca o documento pelo ID
+    document = collection.find_one({'_id': ObjectId(id)})
+
+    # Verifica se o documento existe
+    if not document:
+        return jsonify({'error': 'Document not found'}), 404
+
+    # Verifica se o user_id corresponde ao autor do documento
+    if user_id != document.get('ONG'):
+        return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
+
+    # Faz o update caso o user_id seja o mesmo
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     if result.matched_count:
         return jsonify({'message': 'Document updated successfully'})
     else:
-        return jsonify({'error': 'Document not found'}), 404
+        return jsonify({'error': 'Update failed'}), 400
+
 
 # DELETE
 @rotasBlogController.route('/deleteBlog/<id>', methods=['DELETE'])
 @token_required
 def deleteDocument(user_id, id):
+    # Busca o documento pelo ID
+    document = collection.find_one({'_id': ObjectId(id)})
+
+    # Verifica se o documento existe
+    if not document:
+        return jsonify({'error': 'Document not found'}), 404
+
+    # Verifica se o user_id corresponde ao autor do documento
+    if user_id != document.get('ONG'):
+        return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
+
+    # Deleta o documento caso o user_id seja o mesmo
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
         return jsonify({'message': 'Document deleted successfully'})
     else:
-        return jsonify({'error': 'Document not found'}), 404
+        return jsonify({'error': 'Delete failed'}), 400
