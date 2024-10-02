@@ -28,11 +28,9 @@ def mongoToJson(document):
 @rotasPetController.route('/create', methods=['POST'])
 @token_required
 def createDocument(user_id):
-    print(user_id)
     data = request.json
-    print(data)
+    data['ONG'] = user_id
     result = collection.insert_one(data)
-    print(result)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
 # READ
