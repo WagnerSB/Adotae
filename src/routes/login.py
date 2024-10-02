@@ -1,3 +1,4 @@
+from functools import wraps
 from flask import Flask, request, jsonify, Blueprint
 from flask_cors import CORS
 from pymongo import MongoClient
@@ -10,6 +11,9 @@ from email_validator import validate_email, EmailNotValidError
 
 rotasLogin = Blueprint('login', __name__)
 
+def teste():
+    print("teste")
+
 #app = Flask(__name__)
 
 # Configuração do MongoDB
@@ -19,6 +23,26 @@ db = client['PETs']
 users = db['ONGs']
 
 SECRET_KEY = os.getenv('SECRET_KEY')
+
+def token_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        token = None
+        if 'x-access-token' in request.headers:
+            token = request.headers['x-access-token']
+        
+        if not token:
+            return jsonify({'message': 'Token is missing!'}), 401
+        
+        try:
+            data = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+            current_user = data['user_id']
+        except:
+            return jsonify({'message': 'Token is invalid!'}), 401
+        
+        return f(current_user, *args, **kwargs)
+    
+    return decorated
 
 def check_password_strength(password):
     if len(password) < 8:
@@ -130,3 +154,4 @@ def protected():
         return jsonify({'error': 'Token inválido ou expirado'}), 401
 
     return jsonify({'message': 'Acesso permitido', 'user_id': user_id}), 200
+
