@@ -7,7 +7,7 @@ from functools import wraps
 
 import os
 
-rotasPetCrontoller = Blueprint('petController', __name__)
+rotasPetController = Blueprint('petController', __name__)
 
 # app.config['UPLOAD_FOLDER'] = 'uploads'
 
@@ -26,8 +26,7 @@ def mongoToJson(document):
     return document
 
 # CREATE
-@rotasPetCrontoller.route('/create', methods=['POST'])
-@token_required
+@rotasPetController.route('/create', methods=['POST'])
 def createDocument():
     data = request.json
     print(data)
@@ -36,7 +35,7 @@ def createDocument():
     return jsonify({'_id': str(result.inserted_id)}), 201
 
 # READ
-@rotasPetCrontoller.route('/read/<id>', methods=['GET'])
+@rotasPetController.route('/read/<id>', methods=['GET'])
 def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
     nome = document['nome']
@@ -47,7 +46,7 @@ def readDocument(id):
         return jsonify({'error': 'Document not found'}), 404
 
 # READ
-@rotasPetCrontoller.route('/', methods=['GET'])
+@rotasPetController.route('/', methods=['GET'])
 def findAll():
     print('test')
     documents = list(collection.find({}))
@@ -61,7 +60,7 @@ def findAll():
 
 
 # SEARCH
-@rotasPetCrontoller.route('/search', methods=['GET'])
+@rotasPetController.route('/search', methods=['GET'])
 def searchDocuments():
     # Extrair parâmetros de consulta da URL
     id = request.args.get('id')
@@ -108,9 +107,7 @@ def searchDocuments():
     })
 
 # UPDATE
-@rotasPetCrontoller.route('/update/<id>', methods=['PUT'])
-@token_required
-
+@rotasPetController.route('/update/<id>', methods=['PUT'])
 def updateDocument(id):
     data = request.json
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
@@ -120,9 +117,7 @@ def updateDocument(id):
         return jsonify({'error': 'Document not found'}), 404
 
 # DELETE
-@rotasPetCrontoller.route('/delete/<id>', methods=['DELETE'])
-@token_required
-
+@rotasPetController.route('/delete/<id>', methods=['DELETE'])
 def deleteDocument(id):
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
