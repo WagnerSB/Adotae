@@ -110,6 +110,7 @@ def searchDocuments():
 @token_required
 def updateDocument(user_id, id):
     data = request.json
+    data['ONG'] = user_id
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     if result.matched_count:
         return jsonify({'message': 'Document updated successfully'})
