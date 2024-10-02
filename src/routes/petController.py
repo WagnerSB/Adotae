@@ -9,7 +9,6 @@ import os
 
 rotasPetController = Blueprint('petController', __name__)
 
-# app.config['UPLOAD_FOLDER'] = 'uploads'
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
@@ -27,7 +26,9 @@ def mongoToJson(document):
 
 # CREATE
 @rotasPetController.route('/create', methods=['POST'])
-def createDocument():
+@token_required
+def createDocument(user_id):
+    print(user_id)
     data = request.json
     print(data)
     result = collection.insert_one(data)
@@ -108,7 +109,8 @@ def searchDocuments():
 
 # UPDATE
 @rotasPetController.route('/update/<id>', methods=['PUT'])
-def updateDocument(id):
+@token_required
+def updateDocument(user_id, id):
     data = request.json
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     if result.matched_count:
@@ -118,7 +120,8 @@ def updateDocument(id):
 
 # DELETE
 @rotasPetController.route('/delete/<id>', methods=['DELETE'])
-def deleteDocument(id):
+@token_required
+def deleteDocument(user_id, id):
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
         return jsonify({'message': 'Document deleted successfully'})
