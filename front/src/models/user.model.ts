@@ -1,0 +1,11 @@
+export interface UserModel {
+  email: string;
+  password: string;
+  ong_name: string;
+  cnpj: string;
+  responsavel: string;
+  cep: string;
+  address: string;
+  website: string;
+  instagram: string;
+}

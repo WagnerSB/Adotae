@@ -6,7 +6,6 @@ from routes.blogController import rotasBlogController
 from routes.login import rotasLogin
 app = Flask(__name__)
 
-CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}}) #TODO create env variable
 
 CORS(app, resources={r"/*": {"origins":"http://localhost:5173"}})
 app.config['UPLOAD_FOLDER'] = 'uploads'

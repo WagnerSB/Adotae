@@ -10,3 +10,9 @@ export async function findAllPets(): Promise<PetModel[]> {
   console.log(test)
   return test.data
 };
+
+export async function createPet(pet) {
+  const response = await api.post(`create`, pet)
+  return response
+}
+
