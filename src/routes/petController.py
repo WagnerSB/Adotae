@@ -29,8 +29,10 @@ def mongoToJson(document):
 @token_required
 def createDocument(user_id):
     data = request.json
+    print(data)
     data['ONG'] = user_id
     result = collection.insert_one(data)
+    print(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
 # READ
@@ -110,7 +112,22 @@ def searchDocuments():
 @token_required
 def updateDocument(user_id, id):
     data = request.json
+    
+    
+
+    document = collection.find_one({'_id': ObjectId(id)})
+
+    print("document:"+str(document))
+    print(user_id)
+
+    if not document:
+        return jsonify({'error': 'Document not found'}), 404
+
+    if user_id != document.get('ONG'):
+        return jsonify({'error': 'não permitido'}), 403
+
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
+    
     if result.matched_count:
         return jsonify({'message': 'Document updated successfully'})
     else:
@@ -120,6 +137,14 @@ def updateDocument(user_id, id):
 @rotasPetController.route('/delete/<id>', methods=['DELETE'])
 @token_required
 def deleteDocument(user_id, id):
+    document = collection.find_one({'_id': ObjectId(id)})
+
+    if not document:
+        return jsonify({'error': 'Document not found'}), 404
+
+    if user_id != document.get('ONG'):
+        return jsonify({'error': 'não permitido'}), 403
+    
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
         return jsonify({'message': 'Document deleted successfully'})
