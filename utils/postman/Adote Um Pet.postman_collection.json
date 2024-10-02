@@ -2,90 +2,261 @@
 	"info": {
 		"_postman_id": "f25954e1-57d4-43f1-99eb-4c4b00a0709f",
 		"name": "Adote Um Pet",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
 		"_exporter_id": "32639051"
 	},
 	"item": [
 		{
-			"name": "GET PET",
-			"request": {
-				"method": "GET",
-				"header": []
-			},
-			"response": []
-		},
-		{
-			"name": "SEARCH PET",
-			"request": {
-				"method": "GET",
-				"header": []
-			},
-			"response": []
-		},
-		{
-			"name": "CREATE PET",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"pequeno\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
+			"name": "BLOG",
+			"item": [
+				{
+					"name": "GET BLOG",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/readBlog/66fd3731e253b03c92a59c22"
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "http://localhost:3000/create",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "3000",
-					"path": [
-						"create"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "UPDATE PET",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"grande\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
+				{
+					"name": "CREATE BLOG",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"index\":\"<p>Teste create BLOG<\\\\p>\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/createBlog"
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "http://localhost:3000/update/66e193f0da691074f0e976bf",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "3000",
-					"path": [
-						"update",
-						"66e193f0da691074f0e976bf"
-					]
+				{
+					"name": "SEARCH BLOG",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/searchBlog"
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE BLOG",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"index\":\"<p>Segundo teste<\\\\p>\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/updateBlog/66fd335409248932dc34ff5c"
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE BLOG",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:3000/deleteBlog/66fd3731e253b03c92a59c22"
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "DOG API",
-			"request": {
-				"method": "GET",
-				"header": []
-			},
-			"response": []
+			"name": "PET",
+			"item": [
+				{
+					"name": "GET PET",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/read/66f3f5b5ed9763010ed59105"
+					},
+					"response": []
+				},
+				{
+					"name": "SEARCH PET",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/search?tags=Marvado",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "tags",
+									"value": "Marvado"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CREATE PET",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um cachorro de teste\",\r\n    \"especie\": \"cachorro\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Astolfo\",\r\n    \"porte\": \"medio\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/create"
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE PET",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"grande\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/update/66eaba3cf86d934c2f34b685"
+					},
+					"response": []
+				},
+				{
+					"name": "DOG API",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/uploads/pet2.jpg"
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE PET",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"grande\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/delete/66fd415e8eda9712245f3c2e"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "LOGIN",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"ventosdonorte@gmail.com\",\r\n    \"password\":\"Ventos!123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/login"
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"ventosdonorte@gmail.com\",\r\n    \"password\":\"Ventos!123\",\r\n    \"ong_name\":\"Ventos do Norte\",\r\n    \"cnpj\":\"12345678900012\",\r\n    \"responsavel\":\"alguem\",\r\n    \"cep\":\"99999-99\",\r\n    \"address\":\"rua sjksjsk\",\r\n    \"instagram\":\"@ventosn\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/register"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "TOKEN",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+			"type": "string"
 		}
 	]
 }
