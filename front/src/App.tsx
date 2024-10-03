@@ -1,29 +1,33 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router-dom";
 // import Pet from './features/pets/Pet.tsx'
 import Layout from "./features/layout/Layout";
 import Blog from "./features/blog/Blog";
 import PetPage from "./features/pets/PetsPage";
 import SignUp from "./features/Auth/SignUp";
 import SignIn from "./features/Auth/SignIn";
-
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Layout />,
-    children: [
-      { path: "/", element: <PetPage /> },
-      {path: "signup", element: <SignUp/>},
-
-      {path: "signin", element: <SignIn/>},
-
-      { path: "/blog", element: <Blog /> },
-    ],
-  },
-]);
+import { useAuthContext } from "./hooks/useAuth";
 
 function App() {
+  const { user } = useAuthContext();
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Layout />,
+      children: [
+        { path: "/", element: <PetPage /> },
+        { path: "signup", element: user ? <SignUp /> : <PetPage/> },
 
-  document.body.style.backgroundColor = '#eef6e2';
+        { path: "signin", element: <SignIn /> },
+
+        { path: "/blog", element: <Blog /> },
+      ],
+    },
+  ]);
+
+  document.body.style.backgroundColor = "#eef6e2";
 
   return <RouterProvider router={router} />;
 }

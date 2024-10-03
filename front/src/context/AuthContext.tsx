@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react";
+import { createContext, useEffect, useReducer } from "react";
 
 export const AuthContext = createContext({})
 
@@ -15,6 +15,17 @@ export const authReducer = (state, action) => {
 
 export const AuthContextProvider = ({ children }) => {
   const [state, dispatch] = useReducer(authReducer, { user: null });
+async function test(){
+      {       
+      const user =  localStorage.getItem('user')
+      if(user)
+        dispatch({ type: 'LOGIN', payload: await JSON.parse(user) })
+    } 
+}
+
+  useEffect(() => {
+test()
+   }, [])
   return (
     <AuthContext.Provider value={{ ...state, dispatch }}>
       {children}
