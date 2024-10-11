@@ -14,7 +14,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:3000/readBlog/66fd3731e253b03c92a59c22"
+						"url": "http://localhost:3000/readBlog/6708312ab9c4ab1c98fd3c2d"
 					},
 					"response": []
 				},
@@ -22,7 +22,13 @@
 					"name": "CREATE BLOG",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{TOKEN}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\"index\":\"<p>Teste create BLOG<\\\\p>\"}",
@@ -49,7 +55,13 @@
 					"name": "UPDATE BLOG",
 					"request": {
 						"method": "PUT",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{TOKEN}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\"index\":\"<p>Segundo teste<\\\\p>\"}",
@@ -59,7 +71,7 @@
 								}
 							}
 						},
-						"url": "http://localhost:3000/updateBlog/66fd335409248932dc34ff5c"
+						"url": "http://localhost:3000/updateBlog/6708312ab9c4ab1c98fd3c2d"
 					},
 					"response": []
 				},
@@ -67,8 +79,14 @@
 					"name": "DELETE BLOG",
 					"request": {
 						"method": "DELETE",
-						"header": [],
-						"url": "http://localhost:3000/deleteBlog/66fd3731e253b03c92a59c22"
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": "http://localhost:3000/deleteBlog/6708312ab9c4ab1c98fd3c2d"
 					},
 					"response": []
 				}
@@ -82,7 +100,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:3000/read/66f3f5b5ed9763010ed59105"
+						"url": "http://localhost:3000/read/6706c2a1340d0e9447ebdb90"
 					},
 					"response": []
 				},
@@ -91,23 +109,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "http://localhost:3000/search?tags=Marvado",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"search"
-							],
-							"query": [
-								{
-									"key": "tags",
-									"value": "Marvado"
-								}
-							]
-						}
+						"url": "http://localhost:3000/search"
 					},
 					"response": []
 				},
@@ -118,7 +120,7 @@
 						"header": [
 							{
 								"key": "x-access-token",
-								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+								"value": "{{TOKEN}}",
 								"type": "text"
 							}
 						],
@@ -139,7 +141,13 @@
 					"name": "UPDATE PET",
 					"request": {
 						"method": "PUT",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{TOKEN}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"ONG\": \"66e1897bc22babf48feb98c9\",\r\n    \"descricao\": \"Um gato muito fofo\",\r\n    \"especie\": \"gato\",\r\n    \"local\": \"Passo Fundo\",\r\n    \"nome\": \"Tom (do Jerry)\",\r\n    \"porte\": \"grande\",\r\n    \"sexo\": \"masculino\",\r\n    \"tags\": [\r\n        \"Sociavel\",\r\n        \"Carinhoso\",\r\n        \"Caça Rato\"\r\n    ]\r\n}",
@@ -154,22 +162,13 @@
 					"response": []
 				},
 				{
-					"name": "DOG API",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": "http://localhost:3000/uploads/pet2.jpg"
-					},
-					"response": []
-				},
-				{
 					"name": "DELETE PET",
 					"request": {
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "x-access-token",
-								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+								"value": "{{TOKEN}}",
 								"type": "text"
 							}
 						],
@@ -182,7 +181,16 @@
 								}
 							}
 						},
-						"url": "http://localhost:3000/delete/66fd415e8eda9712245f3c2e"
+						"url": "http://localhost:3000/delete/6706c2a1340d0e9447ebdb90"
+					},
+					"response": []
+				},
+				{
+					"name": "DOG API",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/uploads/pet2.jpg"
 					},
 					"response": []
 				}
@@ -255,7 +263,7 @@
 	"variable": [
 		{
 			"key": "TOKEN",
-			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjZmZDQwOTBjODk5MTI5OGU0Yzc3NjIyIiwiZXhwIjoxNzI3ODc2ODU3fQ.sonhWmWFECdmOn9pUVLaa_POZt-0WPp50Zr3MwsVRk0",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjcwNmJmZmE2OTI0OTkyYWNjNGI5NWE1IiwiZXhwIjoxNzI4NTkzNTMzfQ.MzHZcUslKfO-QozRVbhS3K0uvN96Jv1I082zxW8IEhs",
 			"type": "string"
 		}
 	]
