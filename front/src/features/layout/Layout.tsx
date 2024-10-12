@@ -1,8 +1,8 @@
-import React from "react";
+
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
-
 import { createGlobalStyle } from "styled-components";
+import { BackgroundModal } from "./Barra";
 
 const GlobalStyle = createGlobalStyle`
   * {
@@ -28,9 +28,9 @@ export default function Layout() {
     <>
       <GlobalStyle/>
       <Header></Header>
-      <section>
+      <BackgroundModal>
         <Outlet />
-      </section>
+      </BackgroundModal>
     </>
   );
 }

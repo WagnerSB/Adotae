@@ -23,6 +23,7 @@ function App() {
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
+        // { path: "/ong", element: }
       ],
     },
   ]);

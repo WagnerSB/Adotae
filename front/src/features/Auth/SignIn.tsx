@@ -1,5 +1,10 @@
 import React, { FormEvent, useState } from "react";
 import { useSignIn } from "../../hooks/useSignIn";
+import { BackgroundModal } from "./loginElements";
+import Title from "../utils/Title";
+import Input from "../utils/Input";
+import Button from "../utils/Button";
+import Typography from "../utils/Typography";
 
 const SignIn:React.FC = () => {
   const [email, setEmail] = useState("");
@@ -11,18 +16,23 @@ const SignIn:React.FC = () => {
     const user = userLogin.mutate({ email, password }, {
       onSuccess() {
       console.log('user :>> ', user);
+      },
+      onError(err) {
+      console.log('object :>> ', err);
     }})
       
   };
   return (
-    <form onSubmit={handleSubmit}>
-      <h3>Sign in</h3>
-      <label htmlFor="email">Email: </label>
-      <input type="email" onChange={(e) => setEmail(e.target.value)} value={email} />
-      <label htmlFor="password">Senha: </label>
-      <input type="password" onChange={(e) => setPassword(e.target.value)} value={password}/>
-      <button>CADASTRAR</button>
-    </form>
+    <BackgroundModal>
+      <form onSubmit={handleSubmit}>
+        <Title size="medium"  >Faça seu login</Title>
+        <Typography size={"small"} color="primary">E-mail</Typography>
+        <Input placeholder="Digite seu e-mail" onChange={(e)=>setEmail(e.target.value)}  />
+        <Typography size="paragraph" color="primary">Senha</Typography>
+        <Input   placeholder="Digite sua senha" type="password" onChange={e=>setPassword(e.target.value)} />
+        <Button style={{width: '100%'}}>Entrar</Button>
+      </form>
+    </BackgroundModal>
   );
 }
 

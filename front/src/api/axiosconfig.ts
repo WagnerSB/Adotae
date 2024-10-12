@@ -8,8 +8,6 @@ api.interceptors.request.use(
   (config) => {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     const token = user?.token;
-    console.log('user :>> ', user);
-    console.log('token :>> ', token);
     if (token) {
       config.headers["x-access-token"] = token;
     }

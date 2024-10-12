@@ -10,13 +10,6 @@ export  const Barra = styled.div`
 
 `;
 
-// export const Lista = styled.ul`
-//   display: flex;
-//   flex-direction: column;
-//   list-style: none;
-
-// `
-
 interface ListaProps{
   isOpen: boolean;
 }
@@ -38,7 +31,6 @@ export const Lista = styled.ul<ListaProps>`
   }
 `;
 
-// Estilos para os itens da lista (li)
 export const ListItem = styled.li`
   padding: 10px 20px;
   cursor: pointer;
@@ -53,7 +45,6 @@ export const ListItem = styled.li`
   }
 `;
 
-// Estilos para o ícone do menu hamburguer
 export const HamburgerIcon = styled.div`
   display: none;
   cursor: pointer;
@@ -84,3 +75,11 @@ export const Navbar = styled.nav`
   color: #2b5600;
   
 `;
+export const BackgroundModal = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 2% 10%;
+`;
+

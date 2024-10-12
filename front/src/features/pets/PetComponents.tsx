@@ -35,7 +35,7 @@ export const PetCard = styled.div`
   margin: 10px;
 
   &:hover {
-    transform: translateY(-10px);
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
   }
 `;
 
