@@ -9,6 +9,8 @@ import PetPage from "./features/pets/PetsPage";
 import SignUp from "./features/Auth/SignUp";
 import SignIn from "./features/Auth/SignIn";
 import { useAuthContext } from "./hooks/useAuth";
+import Main from "./features/LoggedArea/Main";
+import AddPet from "./features/LoggedArea/AddPet";
 
 function App() {
   const { user } = useAuthContext();
@@ -23,7 +25,9 @@ function App() {
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
-        // { path: "/ong", element: }
+        { path: "/ong", element: <Main /> },
+        { path: "/ong/novo-pet", element: <AddPet />}
+        
       ],
     },
   ]);

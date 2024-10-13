@@ -5,16 +5,21 @@ import Title from "../utils/Title";
 import Input from "../utils/Input";
 import Button from "../utils/Button";
 import Typography from "../utils/Typography";
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../../hooks/useAuth";
 
 const SignIn:React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+  const {dispatch} = useAuthContext()
+  const navigate = useNavigate()
   const userLogin = useSignIn()
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const user = userLogin.mutate({ email, password }, {
-      onSuccess() {
+      onSuccess({data}) {
+        navigate('/ong')
+      dispatch({payload, type:"LOGIN"})
       console.log('user :>> ', user);
       },
       onError(err) {

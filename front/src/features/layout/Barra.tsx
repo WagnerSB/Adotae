@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { theme } from "../utils/theme";
 
 export  const Barra = styled.div`
   background-color: white;
@@ -26,17 +27,18 @@ export const Lista = styled.ul<ListaProps>`
     position: absolute;
     top: 50px;
     left: 0;
-    background-color: aliceblue;
+    background-color: ${theme.colors.accent};
     width: 100%;
   }
 `;
 
 export const ListItem = styled.li`
-  padding: 10px 20px;
+  margin: 1rem;
+  background-color: ${theme.colors.background};
   cursor: pointer;
 
   &:hover {
-    background-color: #ddd;
+    text-shadow: ${theme.shadows.level5};
   }
 
   @media (max-width: 768px) {
@@ -44,6 +46,9 @@ export const ListItem = styled.li`
     text-align: center;
   }
 `;
+
+
+
 
 export const HamburgerIcon = styled.div`
   display: none;
@@ -71,15 +76,18 @@ export const Navbar = styled.nav`
   align-items: center;
   justify-content: space-around;
   padding: 2%;
-  background-color: #fffffa;
-  color: #2b5600;
+  background-color: ${theme.colors.background};
+  color: ${theme.colors.primary};
+  box-shadow: ${(props) => theme.shadows.level1};
   
 `;
 export const BackgroundModal = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  padding: 2% 10%;
+
+  @media (min-width: 768px) {
+    margin: 2rem;
+}
 `;
 
