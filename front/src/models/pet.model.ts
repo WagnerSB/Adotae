@@ -7,5 +7,6 @@ export interface PetModel{
     porte: string,
     sexo: string,
     tags: string[]
-    path: string
+    path: string,
+    fotos: string[]
 }
