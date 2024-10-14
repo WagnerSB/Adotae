@@ -139,9 +139,11 @@ def login():
     user = users.find_one({'email': email})
     if not user or not check_password(user['password'], password):
         return jsonify({'error': 'Credenciais inválidas'}), 401
-
+    
+    ong_name = user['ong_name']
+    ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
-    return jsonify({'token': token}), 200
+    return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
 
 @rotasLogin.route('/protected', methods=['GET'])
 def protected():
