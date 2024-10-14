@@ -11,6 +11,7 @@ import SignIn from "./features/Auth/SignIn";
 import { useAuthContext } from "./hooks/useAuth";
 import Main from "./features/LoggedArea/Main";
 import AddPet from "./features/LoggedArea/AddPet";
+import PetInfo from "./features/pets/PetInfo";
 
 function App() {
   const { user } = useAuthContext();
@@ -26,7 +27,8 @@ function App() {
 
         { path: "/blog", element: <Blog /> },
         { path: "/ong", element: <Main /> },
-        { path: "/ong/novo-pet", element: <AddPet />}
+        { path: "/ong/novo-pet", element: <AddPet /> },
+        {path: "/:uuid/pet", element: <PetInfo/>}
         
       ],
     },

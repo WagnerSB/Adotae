@@ -12,13 +12,11 @@ interface CardProps {
 const StyledCard = styled.div<CardProps>`
   background-color: ${(props) => getColor(props.color)};
   margin: 1rem 0;
-  border-radius: 10px;
-  box-shadow: ${(props) => theme.shadows.level1}; 
+  border:${theme.borders.rounded};
   padding: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 2px solid ${theme.colors.accent};
   transition: box-shadow 0.3s ease; 
 
   &:hover {

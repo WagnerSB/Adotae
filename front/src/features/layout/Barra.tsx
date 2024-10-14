@@ -1,15 +1,6 @@
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 
-export  const Barra = styled.div`
-  background-color: white;
-  color: #2b5600;
-  width: "100%";
-  padding: 2%;
-  display: flex;
-  justify-content: center;
-
-`;
 
 interface ListaProps{
   isOpen: boolean;
@@ -21,20 +12,22 @@ export const Lista = styled.ul<ListaProps>`
   list-style: none;
   padding: 0;
   margin: 0;
+  background-color: transparent;
 
   @media (max-width: 768px) {
     display: ${(props) => (props.isOpen ? "block" : "none")};
     position: absolute;
     top: 50px;
     left: 0;
-    background-color: ${theme.colors.accent};
+    background-color: ${theme.colors.tertiary};
     width: 100%;
   }
 `;
 
 export const ListItem = styled.li`
   margin: 1rem;
-  background-color: ${theme.colors.background};
+  color: ${theme.colors.onPrimary};
+  background-color: transparent;
   cursor: pointer;
 
   &:hover {
@@ -42,7 +35,11 @@ export const ListItem = styled.li`
   }
 
   @media (max-width: 768px) {
+    background-color: ${theme.colors.primaryContainer};
+    color: ${theme.colors.onPrimaryContainer};
+
     padding: 15px 0;
+
     text-align: center;
   }
 `;
@@ -53,6 +50,7 @@ export const ListItem = styled.li`
 export const HamburgerIcon = styled.div`
   display: none;
   cursor: pointer;
+  background-color: transparent;
 
   @media (max-width: 768px) {
     display: block;
@@ -64,7 +62,7 @@ export const HamburgerIcon = styled.div`
   div {
     width: 25px;
     height: 3px;
-    background-color: black;
+    background-color: ${theme.colors.onPrimary};
     margin: 5px 0;
     transition: 0.4s;
   }
@@ -75,17 +73,22 @@ export const Navbar = styled.nav`
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 2%;
-  background-color: ${theme.colors.background};
-  color: ${theme.colors.primary};
-  box-shadow: ${(props) => theme.shadows.level1};
-  
+  padding: 0.1rem;
+  background-color: ${theme.colors.onPrimaryContainer};
+  color: ${theme.colors.onPrimary};
+  box-shadow: ${ theme.shadows.level2};
+
+
 `;
 export const BackgroundModal = styled.div`
   display: flex;
   align-items: center;
-  justify-content: center;
-
+  justify-content: center;  
+  background-color: ${theme.colors.surface};
+  border: ${theme.borders.rounded};
+  border-width: 0px;
+  flex-grow: 1;
+  
   @media (min-width: 768px) {
     margin: 2rem;
 }

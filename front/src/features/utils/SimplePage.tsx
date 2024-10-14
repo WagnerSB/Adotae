@@ -1,4 +1,3 @@
-
 import React from "react";
 import styled from "styled-components";
 import { theme } from "./theme";
@@ -6,6 +5,7 @@ import { getColor } from "./themeUtils";
 import Typography from "./Typography";
 import { ArrowLeftCircleIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
+import Heading from "./Heading";
 
 interface SimplePage {
   title?: string;
@@ -13,7 +13,7 @@ interface SimplePage {
 }
 
 const StyledSimplePage = styled.div<SimplePage>`
-  background-color: ${ theme.colors.background} ;
+  background-color: ${theme.colors.surface};
   width: 100%;
   padding: 2rem;
   display: flex;
@@ -50,29 +50,40 @@ const StyledDiv = styled.div`
   }
 `;
 
-export default function SimplePage({ color, children, title, ...props }: SimplePage) {
-  const navigate = useNavigate()
+export default function SimplePage({
+  color,
+  children,
+  title,
+  ...props
+}: SimplePage) {
+  const navigate = useNavigate();
   return (
-    <StyledSimplePage color={color} {...props}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "flex-start",
-          alignItems: "center",
-          gap: '1rem'
-        }}
-      >
-        <BackButton onClick={() => navigate('..', { relative:"path"})}>
+     <StyledSimplePage color={color} {...props}>
+      <StyledDiv>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "center", // Centraliza verticalmente os itens
+            gap: "1rem",
+            marginBottom: theme.sizes.xsmall,
+            border: theme.borders.rounded,
+          }}
+        >
+          
+          <BackButton onClick={() => navigate("..", { relative: "path" })}>
+            <ArrowLeftCircleIcon
+              height={theme.sizes.xxlarge}
+              color={theme.colors.onSurface}
+            />
+          </BackButton>
 
-        <ArrowLeftCircleIcon height={theme.sizes.xlarge} color={theme.colors.primary} />
-        </BackButton>
-        
-        <Typography size="xlarge" color="primary" font="secondary" >
-          {title}
-        </Typography>
-      </div>
-      <StyledDiv >
-      {children}
+          <Heading margin="small" font="secondary" size="xlarge">
+            {title}
+          </Heading>
+        </div>
+        <hr></hr>
+        {children}
       </StyledDiv>
     </StyledSimplePage>
   );

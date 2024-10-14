@@ -9,7 +9,7 @@ export const getFontSize = (
   return theme.sizes[size];
 };
 export const getColor = (
-  color: keyof DefaultTheme["colors"] = "text",
+  color: keyof DefaultTheme["colors"] = "textPrimary",
   theme: DefaultTheme = globalTheme
 ): string => {
   return theme.colors[color];
@@ -20,4 +20,11 @@ export const getFont = (
   theme: DefaultTheme = globalTheme
 ): string => {
   return theme.fonts[font];
+};
+
+export const getFontWeigth = (
+  fontWeigth: keyof DefaultTheme["weights"] = "regular",
+  theme: DefaultTheme = globalTheme
+): number => {
+  return theme.weights[fontWeigth];
 };

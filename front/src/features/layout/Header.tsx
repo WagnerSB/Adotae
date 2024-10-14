@@ -3,25 +3,22 @@ import { HamburgerIcon, Lista, ListItem, Navbar } from "./Barra";
 import { useNavigate } from "react-router-dom";
 import Typography from "../utils/Typography";
 import { useAuthContext } from "../../hooks/useAuth";
+import Heading from "../utils/Heading";
 
-export default function Header({isOpen, setIsOpen}) {
-  
+export default function Header({ isOpen, setIsOpen }) {
   const navigate = useNavigate();
   const { user, dispatch } = useAuthContext();
 
-  
   return (
     <Navbar>
       <div
+        style={{ cursor: "pointer", backgroundColor:'transparent' }}
         onClick={() => {
           navigate("/");
-          setIsOpen(false);
         }}
-        style={{ cursor: "pointer" }}
       >
-        <Typography color="primary" size="xlarge">Adote um Pet</Typography>
+                <Heading size="large">Adote um Pet</Heading>
       </div>
-
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>
         <div></div>
@@ -35,7 +32,7 @@ export default function Header({isOpen, setIsOpen}) {
               navigate("ong");
             }}
           >
-            Meus pets
+            Meus Pets
           </ListItem>
           <ListItem onClick={() => setIsOpen(false)}>Blog</ListItem>
           <ListItem
@@ -50,9 +47,9 @@ export default function Header({isOpen, setIsOpen}) {
         </Lista>
       ) : (
         <Lista isOpen={isOpen}>
-          <ListItem onClick={() => setIsOpen(false)}>Quem somos</ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Quero adotar</ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Quero ajudar</ListItem>
+          <ListItem onClick={() => setIsOpen(false)}>Quem Somos</ListItem>
+          <ListItem onClick={() => setIsOpen(false)}>Quero Adotar</ListItem>
+          <ListItem onClick={() => setIsOpen(false)}>Quero Ajudar</ListItem>
           <ListItem onClick={() => setIsOpen(false)}>Blog</ListItem>
           <ListItem
             onClick={() => {

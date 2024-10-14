@@ -7,6 +7,7 @@ import { PlusCircleIcon } from '@heroicons/react/24/outline'
 import { theme } from '../utils/theme'
 import { PencilIcon } from '@heroicons/react/24/outline'
 import { useNavigate } from 'react-router-dom'
+import Heading from '../utils/Heading'
 
 const StyledSection = styled.section`
     margin: 3rem 0;
@@ -19,8 +20,8 @@ interface cardLabel{
 
 function CardLabel({label, icon, ...props } :cardLabel) {
   return (
-    <Card color="background" {...props}>
-      <Typography color="text" size="medium">
+    <Card color="onPrimaryContainer" {...props}>
+      <Typography color="primaryContainer" size="medium">
         {label}
       </Typography>
       {icon}
@@ -33,38 +34,52 @@ function CardLabel({label, icon, ...props } :cardLabel) {
 export default function Main() {
     const navigate = useNavigate()
   return (
-    <SimplePage title="Administração" >
+    <SimplePage title="Administração">
       <StyledSection>
-        <Typography
-          color="primary"
-          size="large"
-          isTitle={true}
-          font="secondary"
-        >
+        <Heading variant="h3" color="onPrimaryContainer" font="secondary">
           Pets
-        </Typography>
+        </Heading>
         <CardLabel
           label="Adicionar Pet"
-          icon={<PlusCircleIcon height={theme.sizes.xxlarge}
-          />}
-          onClick={()=> navigate('novo-pet')}
-                  
+          icon={
+            <PlusCircleIcon
+              height={theme.sizes.xxlarge}
+              color={theme.colors.primaryContainer}
+            />
+          }
+          onClick={() => navigate("novo-pet")}
         />
         <CardLabel
           label="Editar Pets"
-          icon={<PencilIcon height={theme.sizes.large} />}
+          icon={
+            <PencilIcon
+              height={theme.sizes.large}
+              color={theme.colors.primaryContainer}
+            />
+          }
         />
       </StyledSection>
-      <Typography color="primary" size="large" isTitle={true} font="secondary">
+
+      <Heading variant="h3" color="onPrimaryContainer" font="secondary">
         Blog
-      </Typography>
+      </Heading>
       <CardLabel
         label="Nova postagem"
-        icon={<PlusCircleIcon height={theme.sizes.xxlarge} />}
+        icon={
+          <PlusCircleIcon
+            height={theme.sizes.xxlarge}
+            color={theme.colors.primaryContainer}
+          />
+        }
       />
       <CardLabel
         label="Editar postagens"
-        icon={<PencilIcon height={theme.sizes.large} />}
+        icon={
+          <PencilIcon
+            height={theme.sizes.large}
+            color={theme.colors.primaryContainer}
+          />
+        }
       />
     </SimplePage>
   );
