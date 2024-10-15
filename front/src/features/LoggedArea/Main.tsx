@@ -57,6 +57,7 @@ export default function Main() {
               color={theme.colors.primaryContainer}
             />
           }
+          onClick={() => navigate("/ong/editar-pet")}
         />
       </StyledSection>
 
