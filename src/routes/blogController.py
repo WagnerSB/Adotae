@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, send_from_directory, Blueprint
 from pymongo import MongoClient
 from bson.objectid import ObjectId
 from routes.login import token_required
+import datetime
 
 import os
 
@@ -26,8 +27,12 @@ def mongoToJson(document):
 @rotasBlogController.route('/createBlog', methods=['POST'])
 @token_required
 def createDocument(user_id):
+    created_at = datetime.datetime.now()
+    print(created_at)
     data = request.json
     data['ONG'] = user_id
+    data['createdAt'] = created_at
+    data['updatedAt'] = created_at
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
@@ -77,6 +82,8 @@ def searchDocuments():
 def updateDocument(user_id, id):
     data = request.json
     data['ONG'] = user_id
+    updated_at = datetime.datetime.now()
+    data['updatedAt'] = updated_at
 
     # Busca o documento pelo ID
     document = collection.find_one({'_id': ObjectId(id)})
