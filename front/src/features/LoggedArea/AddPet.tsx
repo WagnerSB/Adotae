@@ -4,21 +4,18 @@ import { theme } from "../utils/theme";
 import TagAutocomplete from "../utils/TagAutocomplete";
 import Button from "../utils/Button";
 import { InputLabel } from "../utils/InputLabel";
-import { StyledSelect } from "../utils/StyledSelect";
-import { StyledTextarea } from "../utils/StyledTextArea";
 import { useState } from "react";
 
 export default function AddPet() {
   const [name, setName] = useState("");
   const [descricao, setDescricao] = useState("");
-  const [especie, setEspecie] = useState("");
-  const [sexo, setSexo] = useState("");
-  const [porte, setPorte] = useState("");
-  const [castrado, setCastrado] = useState("");
+  const [especie, setEspecie] = useState("cachorro");
+  const [sexo, setSexo] = useState("masculino");
+  const [porte, setPorte] = useState("pequeno");
+  const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
-  const [tags, setTags] = useState("");
   const [fotos, setFotos] = useState([]);
-
+  const [tags, setTags] = useState<string[]>([]);
   const handleFotosChange = (event) => {
     setFotos(event.target.files);
   };
@@ -26,30 +23,30 @@ export default function AddPet() {
   const enviarFormulario = async (event) => {
     event.preventDefault();
     console.log({ name, especie, porte, sexo, tags}); 
-    // return;
-
+    
     const photoPromises = Array.from(fotos).map(file => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-        });
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     });
-
+    
     const base64Photos = await Promise.all(photoPromises);
-
+    
     const data = {
-        descricao,
-        especie,
-        local,
-        nome: name,
-        porte,
-        sexo,
-        tags,
-        fotos: base64Photos,
+      descricao,
+      especie,
+      local,
+      nome: name,
+      porte,
+      sexo,
+      tags,
+      fotos: base64Photos,
     };
-
+    console.log('data :>> ', data);
+    
     // Recupera o token do localStorage
     const user = localStorage.getItem('user'); // Certifique-se de que a chave é correta
     const parsedUser = JSON.parse(user); // Analisa a string para um objeto
@@ -123,7 +120,7 @@ export default function AddPet() {
       <InputLabel>Local:</InputLabel>
       <Input placeholder="Nome" onChange={(e) => setLocal(e.target.value)} />
       <InputLabel>Características:</InputLabel>
-      <TagAutocomplete></TagAutocomplete>
+      <TagAutocomplete tags={tags} setTags={setTags}></TagAutocomplete>
       <InputLabel>Descrição:</InputLabel>
       <Input as={"textarea"} onChange={(e) => setDescricao(e.target.value)} />
       <InputLabel>Fotos:</InputLabel>

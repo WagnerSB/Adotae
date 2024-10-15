@@ -9,7 +9,7 @@ export const Pet: React.FC<PetCardProps> = ({pet}) => {
   
   return (
     <PetCard>
-      <PetCardImage src={pet.fotos && pet.fotos.length > 0 ? `data:image/jpeg;base64,${pet.fotos[0]}` : 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg'}
+      <PetCardImage src={pet.fotos && pet.fotos.length > 0 ? `${pet.fotos[0]}` : 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg'}
       alt={pet.nome} />
       <PetCardInfo>
         <PetCardName>{pet?.nome}</PetCardName>

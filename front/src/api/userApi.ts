@@ -13,7 +13,8 @@ export async function signIn(user: UserSignInModel) {
         
         const res = await api.post(`login`, user);
         const token = res.data.token
-        localStorage.setItem('user', JSON.stringify({user:user.email, token}))
+        const uuid = res.data['uuid']
+        localStorage.setItem('user', JSON.stringify({user:user.email, token, uuid}))
        
         return {email: user.email, token};
     } catch (err) {

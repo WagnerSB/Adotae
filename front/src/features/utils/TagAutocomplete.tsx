@@ -82,8 +82,8 @@ const SuggestionItem = styled.li`
 
 const predefinedTags = ["Cachorro", "Gato", "Pássaro", "Coelho", "Hamster"];
 
-export default function TagAutocomplete() {
-  const [tags, setTags] = useState<string[]>([]);
+export default function TagAutocomplete({tags, setTags}) {
+
   const [inputValue, setInputValue] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
