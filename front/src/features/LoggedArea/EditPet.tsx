@@ -7,8 +7,10 @@ import { InputLabel } from "../utils/InputLabel";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
+import { TrashIcon } from '@heroicons/react/24/outline';
+
 export default function EditPet() {
-  const { uuid } = useParams(); // Obtemos o ID do pet da URL
+  const { uuid } = useParams(); // Obtém o ID do pet da URL
   const [name, setName] = useState("");
   const [descricao, setDescricao] = useState("");
   const [especie, setEspecie] = useState("cachorro");
@@ -17,13 +19,17 @@ export default function EditPet() {
   const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
   const [fotos, setFotos] = useState([]);
+  const [fotosBase64, setFotosBase64] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+
+
+  const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
 
   // Função para buscar dados do pet
   useEffect(() => {
     const fetchPetData = async () => {
       try {
-        const response = await fetch(`http://localhost:3000/read/${uuid}`); // Acesse a API para buscar o pet pelo ID
+        const response = await fetch(`http://localhost:3000/read/${uuid}`); // Acessa a API para buscar o pet pelo ID
         const petData = await response.json();
 
         // Preenche os campos do formulário com os dados do pet
@@ -35,7 +41,7 @@ export default function EditPet() {
         setCastrado(petData.castrado);
         setLocal(petData.local);
         setTags(petData.tags || []);
-        // Aqui você pode carregar fotos se necessário
+        setFotosBase64(petData.fotos);
       } catch (error) {
         console.error('Erro ao buscar dados do pet:', error);
       }
@@ -45,23 +51,39 @@ export default function EditPet() {
   }, [uuid]);
 
   const handleFotosChange = (event) => {
-    setFotos(event.target.files);
+    setFotos(Array.from(event.target.files));
   };
+
+  const handleDeletePhoto = (foto) => {
+    const confirmDelete = window.confirm("Você tem certeza que deseja deletar esta foto?");
+    if (confirmDelete) {
+        setFotosParaDeletar((prev) => [...prev, foto]); // Adiciona a foto à lista de fotos a serem deletadas
+        setFotosBase64((prev) => {
+            const index = prev.findIndex((f) => f === foto); // Encontra o índice da primeira ocorrência
+            if (index > -1) {
+                return prev.filter((_, i) => i !== index); // Retorna as fotos, exceto a que foi excluída
+            }
+            return prev; // Retorna o estado original se a foto não for encontrada
+        });
+    }
+};
 
   const enviarFormulario = async (event) => {
     event.preventDefault();
     
-    const photoPromises = Array.from(fotos).map(file => {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    const newPhotoPromises = fotos.map(file => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
       });
-    });
     
-    const base64Photos = await Promise.all(photoPromises);
-    
+    const base64NewPhotos = await Promise.all(newPhotoPromises);
+
+    // Combina fotos existentes com novas fotos
+    const allPhotos = [...fotosBase64, ...base64NewPhotos];
     const data = {
       descricao,
       especie,
@@ -70,7 +92,8 @@ export default function EditPet() {
       porte,
       sexo,
       tags,
-      fotos: base64Photos,
+      fotos: allPhotos,
+      fotosParaDeletar,
     };
 
     const user = localStorage.getItem('user'); 
@@ -78,7 +101,7 @@ export default function EditPet() {
     const token = parsedUser.token;
 
     try {
-      const response = await fetch(`http://localhost:3000/update/${uuid}`, { // A rota para atualizar
+      const response = await fetch(`http://localhost:3000/update/${uuid}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -140,6 +163,18 @@ export default function EditPet() {
         <Input as={"textarea"} value={descricao} onChange={(e) => setDescricao(e.target.value)} />
         <InputLabel>Fotos:</InputLabel>
         <Input type="file" onChange={handleFotosChange} multiple />
+        <InputLabel>Fotos existentes:</InputLabel>
+        {fotosBase64.map((foto, index) => (
+            <div style={{ position: 'relative', display: 'inline-block', margin: '5px' }} key={index}>
+                <img src={foto} alt={`Foto ${index}`} style={{ width: '100px', height: 'auto' }} />
+                <TrashIcon
+                    style={{ position: 'absolute', top: '5px', right: '5px', cursor: 'pointer' }}
+                    onClick={() => handleDeletePhoto(foto)}
+                    height={20}
+                    color="red"
+                />
+            </div>
+        ))}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
           <Button align="right" colorType="primary" variant="filled">
             Atualizar
