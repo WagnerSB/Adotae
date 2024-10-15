@@ -28,7 +28,6 @@ def mongoToJson(document):
 @token_required
 def createDocument(user_id):
     created_at = datetime.datetime.now()
-    print(created_at)
     data = request.json
     data['ONG'] = user_id
     data['createdAt'] = created_at
@@ -41,7 +40,6 @@ def createDocument(user_id):
 def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
     index = document['index']
-    print(index)
     if document:
         return jsonify(mongoToJson(document))
     else:

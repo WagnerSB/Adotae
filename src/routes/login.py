@@ -11,8 +11,6 @@ from email_validator import validate_email, EmailNotValidError
 
 rotasLogin = Blueprint('login', __name__)
 
-def teste():
-    print("teste")
 
 #app = Flask(__name__)
 

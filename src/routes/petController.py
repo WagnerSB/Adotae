@@ -29,18 +29,14 @@ def mongoToJson(document):
 @token_required
 def createDocument(user_id):
     data = request.json
-    print(data)
     data['ONG'] = user_id
     result = collection.insert_one(data)
-    print(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
 # READ
 @rotasPetController.route('/read/<id>', methods=['GET'])
 def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
-    nome = document['nome']
-    print(nome)
     if document:
         return jsonify(mongoToJson(document))
     else:
@@ -49,7 +45,6 @@ def readDocument(id):
 # READ
 @rotasPetController.route('/', methods=['GET'])
 def findAll():
-    print('test')
     documents = list(collection.find({}))
     for doc in documents:
         doc['_id'] = str(doc['_id'])
