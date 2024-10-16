@@ -13,6 +13,7 @@ import Main from "./features/LoggedArea/Main";
 import AddPet from "./features/LoggedArea/AddPet";
 import EditPet from "./features/LoggedArea/EditPet";
 import PetInfo from "./features/pets/PetInfo";
+import OngPetsPage from "./features/pets/OngPetPage";
 
 function App() {
   const { user } = useAuthContext();
@@ -30,6 +31,7 @@ function App() {
         { path: "/ong", element: <Main /> },
         { path: "/ong/novo-pet", element: <AddPet /> },
         { path: "/ong/editar-pet/:uuid", element: <EditPet /> },
+        { path: "/ong/editar-pet", element: <OngPetsPage /> },
         {path: "/:uuid/pet", element: <PetInfo/>}
         
       ],

@@ -15,3 +15,13 @@ return useQuery<PetModel[]>({
     queryFn: findAllPets,
   });
 };
+
+export const useFindPetsByOng = (ongId: string) => {
+  return useQuery<PetModel[]>({
+    queryKey: ["pets", ongId],
+    queryFn: async () => {
+      const pets = await findAllPets(); // Busca todos os pets
+      return pets.filter((pet) => pet.ONG === ongId); // Filtra os pets pela ONG
+    },
+  });
+};
