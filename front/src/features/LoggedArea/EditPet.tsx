@@ -164,7 +164,7 @@ export default function EditPet() {
         <InputLabel>Fotos:</InputLabel>
         <Input type="file" onChange={handleFotosChange} multiple />
         <InputLabel>Fotos existentes:</InputLabel>
-        {fotosBase64.map((foto, index) => (
+        {fotosBase64?.map((foto, index) => (
             <div style={{ position: 'relative', display: 'inline-block', margin: '5px' }} key={index}>
                 <img src={foto} alt={`Foto ${index}`} style={{ width: '100px', height: 'auto' }} />
                 <TrashIcon

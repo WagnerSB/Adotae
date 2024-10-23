@@ -54,6 +54,30 @@ def findAll():
     else:
         return jsonify({'error': 'Document not found'}), 404
 
+# REDUCED READ
+@rotasPetController.route('/reducedFindAll', methods=['GET'])
+def reducedFindAll():
+    documents = list(collection.find({}))
+    for doc in documents:
+        doc['_id'] = str(doc['_id'])
+    
+
+
+    if documents:
+        documents_list = list(
+        map(lambda doc: {
+            '_id': str(doc.get('_id')),
+            'ONG': doc.get('ONG'),
+            'nome': doc.get('nome'),
+            'sexo': doc.get('sexo'),
+            'porte': doc.get('porte'),
+            'fotos': [doc['fotos'][0]] if 'fotos' in doc and doc['fotos'] else None
+        }, documents)
+        )
+        return jsonify(documents_list)
+    else:
+        return jsonify({'error': 'Document not found'}), 404
+
 
 # SEARCH
 @rotasPetController.route('/search', methods=['GET'])
@@ -93,6 +117,64 @@ def searchDocuments():
 
     # Converter documentos para JSON
     documents_list = [mongoToJson(doc) for doc in documents]
+
+    # Responder com os documentos e informações de paginação
+    return jsonify({
+        'total_documents': total_documents,
+        'page': page,
+        'per_page': per_page,
+        'documents': documents_list
+    })
+
+
+# SEARCH
+@rotasPetController.route('/reducedSearch', methods=['GET'])
+def reducedSearchDocuments():
+    # Extrair parâmetros de consulta da URL
+    id = request.args.get('id')
+    local = request.args.get('local')
+    especie = request.args.get('especie')
+    sexo = request.args.get('sexo')
+    porte = request.args.get('porte')
+    page = int(request.args.get('page', 1))  # Página atual, padrão 1
+    per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
+    tags = request.args.getlist('tags')
+    
+
+    # Construir a consulta MongoDB com base nos parâmetros se eles existirem
+    query = {k: v for k, v in {
+    'especie': especie,
+    'sexo': sexo,
+    'id': id,
+    'local': local,
+    'porte': porte
+    }.items() if v}
+
+    if tags:
+        query['tags'] = {'$all': tags}
+
+
+    # Obter o total de documentos para calcular a paginação
+    total_documents = collection.count_documents(query)
+
+    # Calcular o número de documentos a serem pulados
+    skip = (page - 1) * per_page
+
+    # Consultar documentos com filtros e paginação
+    documents = collection.find(query).skip(skip).limit(per_page)
+
+    # Converter documentos para JSON
+    # documents_list = [mongoToJson(doc) for doc in documents]
+    documents_list = list(
+    map(lambda doc: {
+        '_id': str(doc.get('_id')),
+        'ONG': doc.get('ONG'),
+        'nome': doc.get('nome'),
+        'sexo': doc.get('sexo'),
+        'porte': doc.get('porte'),
+        'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
+    }, documents)
+    )
 
     # Responder com os documentos e informações de paginação
     return jsonify({
