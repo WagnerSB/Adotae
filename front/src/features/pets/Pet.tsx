@@ -1,16 +1,41 @@
 import React from "react";
 import {  PetModel } from "../../models/pet.model";
 import { PetCard, PetCardGender,  PetCardImage,  PetCardInfo, PetCardName } from "./PetComponents";
+import { PencilIcon } from "@heroicons/react/24/outline";
+import styled from "styled-components";
+import { theme } from "../utils/theme";
 interface PetCardProps{
   pet: PetModel
+  editable?: boolean
 }
 
-export const Pet: React.FC<PetCardProps> = ({pet}) => {
+const Icon = styled(PencilIcon)`
+cursor: pointer;
+height: 1.5rem;
+width: 1.5rem;
+padding: 0.3rem;
+color: ${theme.colors.onSurfaceVariant};
+background-color: ${theme.colors.surfaceVariant};
+position: absolute;
+top: 10px;
+right: 10px;
+border: ${theme.borders.rounded};
+box-shadow: ${theme.shadows.level1};
+`;
+
+export const Pet: React.FC<PetCardProps> = ({pet, editable = false }) => {
   
   return (
     <PetCard>
-      <PetCardImage src={pet.fotos && pet.fotos.length > 0 ? `${pet.fotos[0]}` : 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg'}
-      alt={pet.nome} />
+      <PetCardImage
+        src={
+          pet.fotos && pet.fotos.length > 0
+            ? `${pet.fotos[0]}`
+            : "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"
+        }
+        alt={pet.nome}
+      />
+      {editable && <Icon />}
       <PetCardInfo>
         <PetCardName>{pet?.nome}</PetCardName>
         <PetCardGender>{pet?.sexo}</PetCardGender>

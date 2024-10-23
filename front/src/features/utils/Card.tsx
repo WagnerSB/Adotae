@@ -35,3 +35,4 @@ export default function Card({ color, children, ...props }: CardProps) {
     </StyledCard>
   );
 }
+

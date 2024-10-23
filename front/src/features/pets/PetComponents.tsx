@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { theme } from '../utils/theme';
 
 export const PetPageContainer = styled.div`
   display: flex;
@@ -28,13 +29,14 @@ export const PetCard = styled.div`
   width: 220px;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: ${theme.shadows.level1};
   transition: transform 0.3s;
-  background-color: #fffffa;
+  background-color: ${theme.colors.surfaceVariant};
   margin: 10px;
+  position: relative;
 
   &:hover {
-    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: ${theme.shadows.level2};
   }
 `;
 
@@ -52,6 +54,7 @@ export const PetCardInfo = styled.div`
   padding-left: 15px;
   padding-right: 15px;
   text-align: left;
+  color: ${theme.colors.onSurfaceVariant};
 `;
 
 // Nome do Pet
