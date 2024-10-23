@@ -19,7 +19,7 @@ export const Lista = styled.ul<ListaProps>`
     position: absolute;
     top: 50px;
     left: 0;
-    background-color: ${theme.colors.tertiary};
+    background-color: ${theme.colors.onPrimaryContainer};
     width: 100%;
   }
 `;
@@ -35,8 +35,8 @@ export const ListItem = styled.li`
   }
 
   @media (max-width: 768px) {
-    background-color: ${theme.colors.primaryContainer};
-    color: ${theme.colors.onPrimaryContainer};
+    background-color: ${theme.colors.onPrimaryContainer};
+    color: ${theme.colors.onPrimary};
 
     padding: 15px 0;
 

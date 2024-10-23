@@ -13,7 +13,7 @@ interface SimplePage {
 }
 
 const StyledSimplePage = styled.div<SimplePage>`
-  background-color: ${theme.colors.surface};
+  background-color: ${theme.colors.onPrimaryContainer};
   width: 100%;
   padding: 2rem;
   display: flex;
@@ -74,11 +74,11 @@ export default function SimplePage({
           <BackButton onClick={() => navigate("..", { relative: "path" })}>
             <ArrowLeftCircleIcon
               height={theme.sizes.xxlarge}
-              color={theme.colors.onSurface}
+              color={theme.colors.onPrimary}
             />
           </BackButton>
 
-          <Heading margin="small" font="secondary" size="xlarge">
+          <Heading margin="small" font="secondary" size="xlarge" color="onPrimary">
             {title}
           </Heading>
         </div>

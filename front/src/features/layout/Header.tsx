@@ -17,7 +17,7 @@ export default function Header({ isOpen, setIsOpen }) {
           navigate("/");
         }}
       >
-                <Heading size="large">Adote um Pet</Heading>
+      <Heading size="large">Adote um Pet</Heading>
       </div>
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>

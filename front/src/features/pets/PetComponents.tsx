@@ -3,7 +3,7 @@ import { theme } from '../utils/theme';
 
 export const PetPageContainer = styled.div`
   display: flex;
-  justify-content: center;
+  justify-content: start;
   padding: 20px;
 `;
 
@@ -17,7 +17,7 @@ export const PetGrid = styled.div`
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(
-      3,
+      5,
       1fr
     ); // 3 colunas a partir de tablets/desktops
   }
@@ -31,7 +31,7 @@ export const PetCard = styled.div`
   overflow: hidden;
   box-shadow: ${theme.shadows.level1};
   transition: transform 0.3s;
-  background-color: ${theme.colors.surfaceVariant};
+  background-color: ${theme.colors.onPrimaryContainer};
   margin: 10px;
   position: relative;
 
@@ -54,7 +54,7 @@ export const PetCardInfo = styled.div`
   padding-left: 15px;
   padding-right: 15px;
   text-align: left;
-  color: ${theme.colors.onSurfaceVariant};
+  color: ${theme.colors.onSurface};
 `;
 
 // Nome do Pet

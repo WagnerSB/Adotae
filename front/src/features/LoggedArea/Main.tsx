@@ -21,7 +21,7 @@ interface cardLabel{
 function CardLabel({label, icon, ...props } :cardLabel) {
   return (
     <Card color="onPrimaryContainer" {...props}>
-      <Typography color="primaryContainer" size="medium">
+      <Typography color="onSurface" size="medium">
         {label}
       </Typography>
       {icon}
@@ -36,7 +36,7 @@ export default function Main() {
   return (
     <SimplePage title="Administração">
       <StyledSection>
-        <Heading variant="h3" color="onPrimaryContainer" font="secondary">
+        <Heading variant="h3" color="onPrimary" font="secondary">
           Pets
         </Heading>
         <CardLabel
@@ -44,7 +44,7 @@ export default function Main() {
           icon={
             <PlusCircleIcon
               height={theme.sizes.xxlarge}
-              color={theme.colors.primaryContainer}
+              color={theme.colors.onSurface}
             />
           }
           onClick={() => navigate("novo-pet")}
@@ -54,14 +54,14 @@ export default function Main() {
           icon={
             <PencilIcon
               height={theme.sizes.large}
-              color={theme.colors.primaryContainer}
+              color={theme.colors.onSurface}
             />
           }
           onClick={() => navigate("/ong/editar-pet")}
         />
       </StyledSection>
 
-      <Heading variant="h3" color="onPrimaryContainer" font="secondary">
+      <Heading variant="h3" color="onPrimary" font="secondary">
         Blog
       </Heading>
       <CardLabel
@@ -69,7 +69,7 @@ export default function Main() {
         icon={
           <PlusCircleIcon
             height={theme.sizes.xxlarge}
-            color={theme.colors.primaryContainer}
+            color={theme.colors.onSurface}
           />
         }
       />
@@ -78,7 +78,7 @@ export default function Main() {
         icon={
           <PencilIcon
             height={theme.sizes.large}
-            color={theme.colors.primaryContainer}
+            color={theme.colors.onSurface}
           />
         }
       />

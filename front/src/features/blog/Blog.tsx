@@ -1,7 +1,8 @@
 import React from 'react'
+import SimplePage from '../utils/SimplePage'
 
 export default function Blog() {
   return (
-    <div>Blog</div>
+    <SimplePage title='Blog'></SimplePage>
   )
 }

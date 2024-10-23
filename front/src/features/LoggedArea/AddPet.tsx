@@ -94,28 +94,28 @@ export default function AddPet() {
           >
 
 
-          <option value="cachorro">Cachorro</option>
-          <option value="gato">Gato</option>
+          <option value="Cachorro">Cachorro</option>
+          <option value="Cato">Gato</option>
           </Input>
         </div>
         <div>
           <InputLabel>Porte:</InputLabel>
           <Input as={"select"} onChange={(e) => setPorte(e.target.value)}>
-            <option value="pequeno">Pequeno</option>
-            <option value="medio">Medio</option>
-            <option value="grande">Grande</option>
+            <option value="Pequeno">Pequeno</option>
+            <option value="Medio">Medio</option>
+            <option value="Grande">Grande</option>
           </Input>
         </div>
       </div>
       <InputLabel>Sexo:</InputLabel>
       <Input as={"select"} onChange={(e) => setSexo(e.target.value)}>
-        <option value="masculino">Masculino</option>
-        <option value="feminino">Feminino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
       </Input>
       <InputLabel>Castrado:</InputLabel>
       <Input as={"select"} onChange={(e) => setCastrado(e.target.value)}>
-        <option value="sim">Sim</option>
-        <option value="nao">Não</option>
+        <option value="Sim">Sim</option>
+        <option value="Nao">Não</option>
       </Input>
       <InputLabel>Local:</InputLabel>
       <Input placeholder="Nome" onChange={(e) => setLocal(e.target.value)} />

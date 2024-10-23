@@ -15,7 +15,7 @@ height: 1.5rem;
 width: 1.5rem;
 padding: 0.3rem;
 color: ${theme.colors.onSurfaceVariant};
-background-color: ${theme.colors.surfaceVariant};
+background-color: ${theme.colors.onPrimaryContainer};
 position: absolute;
 top: 10px;
 right: 10px;

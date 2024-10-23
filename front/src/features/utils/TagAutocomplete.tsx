@@ -16,7 +16,7 @@ const TagContainer = styled.div`
 
 
 const Tag = styled.div`
-  background-color: ${theme.colors.secondary};
+  background-color: ${theme.colors.background};
   padding: 0.5rem;
   border-radius: 10px;
   display: flex;
@@ -80,7 +80,7 @@ const SuggestionItem = styled.li`
   }
 `;
 
-const predefinedTags = ["Cachorro", "Gato", "Pássaro", "Coelho", "Hamster"];
+const predefinedTags = ["Vacinado", "Castrado", "Vermifugado", "Sociável", "Calmo", "Dócil"];
 
 export default function TagAutocomplete({tags, setTags}) {
 
