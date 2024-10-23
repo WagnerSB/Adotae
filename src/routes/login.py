@@ -120,6 +120,7 @@ def register():
         'responsavel': responsavel,
         'cep': cep,
         'address': address,
+        'verified': False
     }
     
     if website is not None:
@@ -144,21 +145,11 @@ def login():
     if not user or not check_password(user['password'], password):
         return jsonify({'error': 'Credenciais inválidas'}), 401
     
+    if not user.get('verified', False): 
+        return jsonify({'error': 'ONG com aprovação pendente '}), 403
+    
     ong_name = user['ong_name']
     ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
     print("AAAAAA")
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
-
-@rotasLogin.route('/protected', methods=['GET'])
-def protected():
-    token = request.headers.get('Authorization')
-    if not token:
-        return jsonify({'error': 'Token é necessário'}), 401
-
-    user_id = decode_token(token)
-    if not user_id:
-        return jsonify({'error': 'Token inválido ou expirado'}), 401
-
-    return jsonify({'message': 'Acesso permitido', 'user_id': user_id}), 200
-
