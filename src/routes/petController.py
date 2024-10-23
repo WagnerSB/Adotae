@@ -71,7 +71,7 @@ def reducedFindAll():
             'nome': doc.get('nome'),
             'sexo': doc.get('sexo'),
             'porte': doc.get('porte'),
-            'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
+            'fotos': [doc['fotos'][0]] if 'fotos' in doc and doc['fotos'] else None
         }, documents)
         )
         return jsonify(documents_list)
