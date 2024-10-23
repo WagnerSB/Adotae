@@ -39,7 +39,7 @@ def createDocument(user_id):
 @rotasBlogController.route('/readBlog/<id>', methods=['GET'])
 def readDocument(id):
     document = collection.find_one({'_id': ObjectId(id)})
-    index = document['index']
+    index = document['content']
     if document:
         return jsonify(mongoToJson(document))
     else:
