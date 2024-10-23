@@ -7,8 +7,8 @@ interface InputProps {
 }
 
 const Input = styled.input<InputProps>`
-  background-color: ${theme.colors.secondaryContainer};
-  border: 1px solid ${ theme.colors.onSecondary};
+  background-color: ${theme.colors.onPrimaryContainer};
+  border: 0.5px solid ${ theme.colors.onSurface};
   padding: 10px 10px;
   border-radius: 5px;
   font-size: 1rem;

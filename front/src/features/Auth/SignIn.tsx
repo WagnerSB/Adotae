@@ -8,6 +8,7 @@ import { useAuthContext } from "../../hooks/useAuth";
 import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
+import { BackgroundModal, backgroundDiv } from './loginElements'
 
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -32,8 +33,9 @@ const SignIn: React.FC = () => {
     );
   };
   return (
-    <form onSubmit={handleSubmit}>
-      <Heading align="left">Faça seu login</Heading>
+    <BackgroundModal>
+      <form onSubmit={handleSubmit}>
+      <Heading align="left" variant="h1">Faça seu login</Heading>
       <InputLabel>E-mail:</InputLabel>
       <Input
         placeholder="Digite seu e-mail"
@@ -45,8 +47,9 @@ const SignIn: React.FC = () => {
         type="password"
         onChange={(e) => setPassword(e.target.value)}
       />
-      <Button style={{ width: "100%", marginTop: theme.sizes.medium }} >Entrar</Button>
+      <Button style={{ width: "100%", marginTop: theme.sizes.medium, }} >Entrar</Button>
     </form>
+    </BackgroundModal>
   );
 };
 

@@ -16,6 +16,7 @@ import PetInfo from "./features/pets/PetInfo";
 import OngPetsPage from "./features/pets/OngPetPage";
 
 function App() {
+  document.body.style.backgroundColor = '#eef6e2';
   const { user } = useAuthContext();
   const router = createBrowserRouter([
     {
@@ -37,8 +38,6 @@ function App() {
       ],
     },
   ]);
-
-  document.body.style.backgroundColor = "#eef6e2";
 
   return <RouterProvider router={router} />;
 }

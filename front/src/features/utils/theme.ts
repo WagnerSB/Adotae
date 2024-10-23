@@ -2,9 +2,9 @@ const colorMapper = {
   // Cores principais
   primary: "#415F91", // Primary do modo claro
   primaryDark: "#AAC7FF", // Primary no modo escuro
-  onPrimary: "#FFFFFF",
+  onPrimary: "#2b5600",
   primaryContainer: "#D6E3FF",
-  onPrimaryContainer: "#001B3E",
+  onPrimaryContainer: "#fffffa",
 
   // Cores secundárias
   secondary: "#565F71",
@@ -26,11 +26,11 @@ const colorMapper = {
   onErrorContainer: "#410002",
 
   // Fundo e Superfícies
-  background: "#F9F9FF",
+  background: "#eef6e2",
   onBackground: "#191C20",
-  surface: "#F9F9FF",
+  surface: "#eef6e2",
   onSurface: "#191C20",
-  surfaceVariant: "#E0E2EC",
+  surfaceVariant: "#eef6e2",
   onSurfaceVariant: "#44474E",
 
   // Outline e Sombra

@@ -24,7 +24,7 @@ const FlexButton = styled.button<ButtonProps>`
     if (props.variant === "outlined" || props.variant === "disabled")
       return props.theme.colors.surface;
     if (props.colorType === "primary")
-      return props.theme.colors.onPrimaryContainer;
+      return props.theme.colors.onPrimary;
     if (props.colorType === "secondary")
       return props.theme.colors.onSecondaryContainer;
     return props.theme.colors.onTertiaryContainer;

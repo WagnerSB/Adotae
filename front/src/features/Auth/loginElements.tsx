@@ -6,6 +6,6 @@ export const BackgroundModal = styled.div`
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background-color: ${theme.colors.surfaceVariant};
+  background-color: ${theme.colors.onPrimaryContainer};
   padding: 2% 10%;
 `;

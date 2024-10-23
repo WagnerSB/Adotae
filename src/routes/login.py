@@ -7,7 +7,11 @@ import jwt
 import datetime
 import os
 import re
+from dotenv import load_dotenv
 from email_validator import validate_email, EmailNotValidError
+
+
+load_dotenv()
 
 rotasLogin = Blueprint('login', __name__)
 
@@ -133,14 +137,17 @@ def login():
 
     email = data.get('email')
     password = data.get('password')
+    print(data)
 
     user = users.find_one({'email': email})
+    print(user)
     if not user or not check_password(user['password'], password):
         return jsonify({'error': 'Credenciais inválidas'}), 401
     
     ong_name = user['ong_name']
     ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
+    print("AAAAAA")
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
 
 @rotasLogin.route('/protected', methods=['GET'])
