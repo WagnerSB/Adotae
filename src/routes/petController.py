@@ -223,3 +223,22 @@ def deleteDocument(user_id, id):
         return jsonify({'message': 'Document deleted successfully'})
     else:
         return jsonify({'error': 'Document not found'}), 404
+
+
+@rotasPetController.route('/petsONG/<string:ong_id>', methods=['GET'])
+def petsONG(ong_id):
+    documents = collection.find({'ONG': ong_id})
+    documents_list = list(
+    map(lambda doc: {
+        '_id': str(doc.get('_id')),
+        'nome': doc.get('nome'),
+        'sexo': doc.get('sexo'),
+        'porte': doc.get('porte'),
+        'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
+    }, documents)
+    )
+    
+    if documents_list:
+        return jsonify(documents_list)
+    else:
+        return jsonify({'error': 'Documents not found'}), 404
