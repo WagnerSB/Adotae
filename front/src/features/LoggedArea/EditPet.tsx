@@ -9,13 +9,17 @@ import { useParams } from "react-router-dom";
 
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { useReadPetByUuid } from "../../hooks/usePet";
+import { } from "@tanstack/react-query";
 
 export default function EditPet() {
+  const { petuuid, uuid } = useParams();
+  const {data: pet} = useReadPetByUuid(petuuid)
   const [name, setName] = useState("");
+
   const [descricao, setDescricao] = useState("");
-  const [especie, setEspecie] = useState("cachorro");
-  const [sexo, setSexo] = useState("masculino");
-  const [porte, setPorte] = useState("pequeno");
+  const [especie, setEspecie] = useState("")
+  const [sexo, setSexo] = useState("");
+  const [porte, setPorte] = useState("");
   const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
   const [fotos, setFotos] = useState([]);
@@ -23,10 +27,17 @@ export default function EditPet() {
   const [tags, setTags] = useState<string[]>([]);
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
 
-  const { petuuid, uuid } = useParams();
 
-  const {data: pet} = useReadPetByUuid(petuuid);
-  console.log('petData :>> ', pet);
+useEffect(() => {
+  if (pet) {
+    setName(pet.nome);
+    setEspecie(pet.especie);
+    setSexo(pet.sexo);
+    setPorte(pet.porte);
+    setLocal(pet.local);
+    setTags(pet.tags || []);
+  }
+}, [pet]);
   const handleFotosChange = (event) => {
     setFotos(Array.from(event.target.files));
   };
@@ -107,7 +118,7 @@ export default function EditPet() {
         <InputLabel>Nome do animal:</InputLabel>
         <Input
           placeholder="Nome"
-          value={pet?.nome}
+          value={name}
           onChange={(e) => setName(e.target.value)}
         />
 
@@ -122,7 +133,7 @@ export default function EditPet() {
             <InputLabel>Especie:</InputLabel>
             <Input
               as={"select"}
-              value={pet?.especie}
+              value={especie}
               onChange={(e) => setEspecie(e.target.value)}
             >
               <option value="cachorro">Cachorro</option>
@@ -133,7 +144,7 @@ export default function EditPet() {
             <InputLabel>Porte:</InputLabel>
             <Input
               as={"select"}
-              value={pet?.porte}
+              value={porte}
               onChange={(e) => setPorte(e.target.value)}
             >
               <option value="pequeno">Pequeno</option>
@@ -145,7 +156,7 @@ export default function EditPet() {
         <InputLabel>Sexo:</InputLabel>
         <Input
           as={"select"}
-          value={pet?.sexo}
+          value={sexo}
           onChange={(e) => setSexo(e.target.value)}
         >
           <option value="masculino">Masculino</option>
