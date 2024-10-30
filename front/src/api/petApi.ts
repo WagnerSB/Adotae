@@ -16,3 +16,16 @@ export async function createPet(pet) {
   return response
 }
 
+export async function readPet(uuid: string):Promise<PetModel> {
+  const response = await api.get(`read/${uuid}`);
+  return response.data
+}
+
+export async function findAllOngPets(uuid: string): Promise<PetModel[]> {
+  console.log('test', uuid)
+  const test = await api.get<PetModel[]>(`http://localhost:3000/petsONG/${uuid}`);
+  console.log(test)
+  return test.data
+};
+
+

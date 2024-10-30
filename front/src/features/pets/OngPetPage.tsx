@@ -1,15 +1,16 @@
 import {
-    PetPageContainer,
     PetGrid,
   } from './PetComponents';
   import { useFindPetsByOng } from "../../hooks/usePet";
   import { Pet } from "./Pet";
-  import { Link, useNavigate } from 'react-router-dom';
-  import { PencilIcon } from '@heroicons/react/24/outline';
+  import { useNavigate, useParams } from 'react-router-dom';
+
 import SimplePage from '../utils/SimplePage';
-  const PetPage: React.FC = () => {
-    const ongId = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')!).uuid : ''; // Obtém o ID da ONG do localStorage
-    const { data: pets, isLoading, error } = useFindPetsByOng(ongId); // Busca os pets da ONG
+const PetPage: React.FC = () => {
+    
+    const {uuid} = useParams()
+console.log(uuid)
+    const { data: pets, isLoading, error } = useFindPetsByOng(uuid); 
     const navigate = useNavigate()    
   
     if (isLoading) return <p>Carregando...</p>
@@ -21,7 +22,7 @@ import SimplePage from '../utils/SimplePage';
         <SimplePage title='Meus Pets'>
           <PetGrid>
           {pets?.map((pet) => (
-            <div onClick={()=>navigate(`/ong/pet/${pet._id}`)}>
+            <div onClick={()=>navigate(`${pet._id}`)}>
 
               <Pet pet={pet} editable={true} />
             </div>

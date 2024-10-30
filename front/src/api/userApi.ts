@@ -1,4 +1,4 @@
-import { UserModel } from "../models/user.model";
+import { OngResponse, UserModel } from "../models/user.model";
 import { UserSignInModel } from "../models/userSignIn.model";
 import api from "./axiosconfig";
 
@@ -7,16 +7,16 @@ export async function signUp(user: UserModel) {
   return response;
 }
 
-export async function signIn(user: UserSignInModel) {
+export async function signIn(user: UserSignInModel): Promise<OngResponse| undefined> {
     
-    try {
-        
+    try {        
         const res = await api.post(`login`, user);
         const token = res.data.token
-        const uuid = res.data['uuid']
-        localStorage.setItem('user', JSON.stringify({user:user.email, token, uuid}))
+        const uuid = res.data.uuid
+        const name = res.data.name
+        localStorage.setItem('user', JSON.stringify({name: name, token, uuid}))
        
-        return {email: user.email, token};
+        return {name, uuid, token};
     } catch (err) {
         console.log('err :>> ', err);
         

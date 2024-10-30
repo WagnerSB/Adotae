@@ -29,10 +29,10 @@ function App() {
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
-        { path: "/ong", element: <Main /> },
-        { path: "/ong/novo-pet", element: <AddPet /> },
-        { path: "/ong/editar-pet/:uuid", element: <EditPet /> },
-        { path: "/ong/editar-pet", element: <OngPetsPage /> },
+        { path: "/:uuid", element: <Main /> },
+        { path: "/:uuid/novo-pet", element: <AddPet /> },
+        { path: "/:uuid/editar-pet/:petuuid", element: <EditPet /> },
+        { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
         {path: "/:uuid/pet", element: <PetInfo/>}
         
       ],

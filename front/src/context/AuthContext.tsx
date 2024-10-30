@@ -1,8 +1,9 @@
 import { createContext, useEffect, useReducer, ReactNode } from "react";
 
 interface User {
-  id: string;
-  email: string;
+  name: string;
+  token: string;
+  uuid: string;
 }
 
 interface AuthState {

@@ -8,7 +8,7 @@ import { useAuthContext } from "../../hooks/useAuth";
 import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
-import { BackgroundModal, backgroundDiv } from './loginElements'
+import { BackgroundModal } from './loginElements'
 
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -21,10 +21,9 @@ const SignIn: React.FC = () => {
     const user = userLogin.mutate(
       { email, password },
       {
-        onSuccess({ data }) {
-          navigate("/ong");
+        onSuccess: (data)=> {
+          navigate(`/${data.uuid}`);
           dispatch({ payload, type: "LOGIN" });
-          console.log("user :>> ", user);
         },
         onError(err) {
           console.log("object :>> ", err);

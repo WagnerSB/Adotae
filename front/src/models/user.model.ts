@@ -9,3 +9,9 @@ export interface UserModel {
   website: string;
   instagram: string;
 }
+
+export interface OngResponse{
+  name: string
+  uuid: string
+  token: string
+}

@@ -57,7 +57,7 @@ export default function Main() {
               color={theme.colors.onSurface}
             />
           }
-          onClick={() => navigate("/ong/editar-pet")}
+          onClick={() => navigate("editar-pet")}
         />
       </StyledSection>
 

@@ -7,10 +7,10 @@ import { InputLabel } from "../utils/InputLabel";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-import { TrashIcon } from '@heroicons/react/24/outline';
+import { TrashIcon } from "@heroicons/react/24/outline";
+import { useReadPetByUuid } from "../../hooks/usePet";
 
 export default function EditPet() {
-  const { uuid } = useParams(); // Obtém o ID do pet da URL
   const [name, setName] = useState("");
   const [descricao, setDescricao] = useState("");
   const [especie, setEspecie] = useState("cachorro");
@@ -21,65 +21,44 @@ export default function EditPet() {
   const [fotos, setFotos] = useState([]);
   const [fotosBase64, setFotosBase64] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
-
-
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
 
-  // Função para buscar dados do pet
-  useEffect(() => {
-    const fetchPetData = async () => {
-      try {
-        const response = await fetch(`http://localhost:3000/read/${uuid}`); // Acessa a API para buscar o pet pelo ID
-        const petData = await response.json();
+  const { petuuid, uuid } = useParams();
 
-        // Preenche os campos do formulário com os dados do pet
-        setName(petData.nome);
-        setDescricao(petData.descricao);
-        setEspecie(petData.especie);
-        setSexo(petData.sexo);
-        setPorte(petData.porte);
-        setCastrado(petData.castrado);
-        setLocal(petData.local);
-        setTags(petData.tags || []);
-        setFotosBase64(petData.fotos);
-      } catch (error) {
-        console.error('Erro ao buscar dados do pet:', error);
-      }
-    };
-
-    fetchPetData();
-  }, [uuid]);
-
+  const {data: pet} = useReadPetByUuid(petuuid);
+  console.log('petData :>> ', pet);
   const handleFotosChange = (event) => {
     setFotos(Array.from(event.target.files));
   };
 
   const handleDeletePhoto = (foto) => {
-    const confirmDelete = window.confirm("Você tem certeza que deseja deletar esta foto?");
+    const confirmDelete = window.confirm(
+      "Você tem certeza que deseja deletar esta foto?"
+    );
     if (confirmDelete) {
-        setFotosParaDeletar((prev) => [...prev, foto]); // Adiciona a foto à lista de fotos a serem deletadas
-        setFotosBase64((prev) => {
-            const index = prev.findIndex((f) => f === foto); // Encontra o índice da primeira ocorrência
-            if (index > -1) {
-                return prev.filter((_, i) => i !== index); // Retorna as fotos, exceto a que foi excluída
-            }
-            return prev; // Retorna o estado original se a foto não for encontrada
-        });
+      setFotosParaDeletar((prev) => [...prev, foto]); // Adiciona a foto à lista de fotos a serem deletadas
+      setFotosBase64((prev) => {
+        const index = prev.findIndex((f) => f === foto); // Encontra o índice da primeira ocorrência
+        if (index > -1) {
+          return prev.filter((_, i) => i !== index); // Retorna as fotos, exceto a que foi excluída
+        }
+        return prev; // Retorna o estado original se a foto não for encontrada
+      });
     }
-};
+  };
 
   const enviarFormulario = async (event) => {
     event.preventDefault();
-    
-    const newPhotoPromises = fotos.map(file => {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
+
+    const newPhotoPromises = fotos.map((file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
-    
+    });
+
     const base64NewPhotos = await Promise.all(newPhotoPromises);
 
     // Combina fotos existentes com novas fotos
@@ -96,29 +75,29 @@ export default function EditPet() {
       fotosParaDeletar,
     };
 
-    const user = localStorage.getItem('user'); 
+    const user = localStorage.getItem("user");
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
 
     try {
       const response = await fetch(`http://localhost:3000/update/${uuid}`, {
-        method: 'PUT',
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
-          'x-access-token': token,
+          "Content-Type": "application/json",
+          "x-access-token": token,
         },
         body: JSON.stringify(data),
       });
 
       if (response.ok) {
         const result = await response.json();
-        alert('Cadastro atualizado com sucesso!');
+        alert("Cadastro atualizado com sucesso!");
       } else {
-        alert('Erro ao atualizar: ' + response.statusText);
+        alert("Erro ao atualizar: " + response.statusText);
       }
     } catch (error) {
-      console.error('Erro ao enviar o formulário:', error);
-      alert('Erro ao enviar o formulário.');
+      console.error("Erro ao enviar o formulário:", error);
+      alert("Erro ao enviar o formulário.");
     }
   };
 
@@ -126,19 +105,37 @@ export default function EditPet() {
     <SimplePage title="Editar pet">
       <form onSubmit={enviarFormulario}>
         <InputLabel>Nome do animal:</InputLabel>
-        <Input placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} />
+        <Input
+          placeholder="Nome"
+          value={pet?.nome}
+          onChange={(e) => setName(e.target.value)}
+        />
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "2rem",
+          }}
+        >
           <div>
             <InputLabel>Especie:</InputLabel>
-            <Input as={"select"} value={especie} onChange={(e) => setEspecie(e.target.value)}>
+            <Input
+              as={"select"}
+              value={pet?.especie}
+              onChange={(e) => setEspecie(e.target.value)}
+            >
               <option value="cachorro">Cachorro</option>
               <option value="gato">Gato</option>
             </Input>
           </div>
           <div>
             <InputLabel>Porte:</InputLabel>
-            <Input as={"select"} value={porte} onChange={(e) => setPorte(e.target.value)}>
+            <Input
+              as={"select"}
+              value={pet?.porte}
+              onChange={(e) => setPorte(e.target.value)}
+            >
               <option value="pequeno">Pequeno</option>
               <option value="medio">Medio</option>
               <option value="grande">Grande</option>
@@ -146,34 +143,66 @@ export default function EditPet() {
           </div>
         </div>
         <InputLabel>Sexo:</InputLabel>
-        <Input as={"select"} value={sexo} onChange={(e) => setSexo(e.target.value)}>
+        <Input
+          as={"select"}
+          value={pet?.sexo}
+          onChange={(e) => setSexo(e.target.value)}
+        >
           <option value="masculino">Masculino</option>
           <option value="feminino">Feminino</option>
         </Input>
         <InputLabel>Castrado:</InputLabel>
-        <Input as={"select"} value={castrado} onChange={(e) => setCastrado(e.target.value)}>
+        <Input
+          as={"select"}
+          value={castrado}
+          onChange={(e) => setCastrado(e.target.value)}
+        >
           <option value="sim">Sim</option>
           <option value="nao">Não</option>
         </Input>
         <InputLabel>Local:</InputLabel>
-        <Input placeholder="Nome" value={local} onChange={(e) => setLocal(e.target.value)} />
+        <Input
+          placeholder="Nome"
+          value={local}
+          onChange={(e) => setLocal(e.target.value)}
+        />
         <InputLabel>Características:</InputLabel>
         <TagAutocomplete tags={tags} setTags={setTags}></TagAutocomplete>
         <InputLabel>Descrição:</InputLabel>
-        <Input as={"textarea"} value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+        <Input
+          as={"textarea"}
+          value={descricao}
+          onChange={(e) => setDescricao(e.target.value)}
+        />
         <InputLabel>Fotos:</InputLabel>
         <Input type="file" onChange={handleFotosChange} multiple />
         <InputLabel>Fotos existentes:</InputLabel>
         {fotosBase64?.map((foto, index) => (
-            <div style={{ position: 'relative', display: 'inline-block', margin: '5px' }} key={index}>
-                <img src={foto} alt={`Foto ${index}`} style={{ width: '100px', height: 'auto' }} />
-                <TrashIcon
-                    style={{ position: 'absolute', top: '5px', right: '5px', cursor: 'pointer' }}
-                    onClick={() => handleDeletePhoto(foto)}
-                    height={20}
-                    color="red"
-                />
-            </div>
+          <div
+            style={{
+              position: "relative",
+              display: "inline-block",
+              margin: "5px",
+            }}
+            key={index}
+          >
+            <img
+              src={foto}
+              alt={`Foto ${index}`}
+              style={{ width: "100px", height: "auto" }}
+            />
+            <TrashIcon
+              style={{
+                position: "absolute",
+                top: "5px",
+                right: "5px",
+                cursor: "pointer",
+              }}
+              onClick={() => handleDeletePhoto(foto)}
+              height={20}
+              color="red"
+            />
+          </div>
         ))}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
           <Button align="right" colorType="primary" variant="filled">

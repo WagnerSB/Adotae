@@ -29,7 +29,7 @@ export default function Header({ isOpen, setIsOpen }) {
           <ListItem
             onClick={() => {
               setIsOpen(false);
-              navigate("ong");
+              navigate(`${user.uuid}`);
             }}
           >
             Meus Pets
