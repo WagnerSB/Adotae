@@ -5,7 +5,7 @@ import TagAutocomplete from "../utils/TagAutocomplete";
 import Button from "../utils/Button";
 import { InputLabel } from "../utils/InputLabel";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { useReadPetByUuid } from "../../hooks/usePet";
@@ -26,7 +26,7 @@ export default function EditPet() {
   const [fotosBase64, setFotosBase64] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
-
+  const navigate = useNavigate();
 
 useEffect(() => {
   if (pet) {
@@ -36,6 +36,9 @@ useEffect(() => {
     setPorte(pet.porte);
     setLocal(pet.local);
     setTags(pet.tags || []);
+    setDescricao(pet.descricao);
+    setCastrado(pet.castrado);
+    setFotosBase64(pet.fotos)
   }
 }, [pet]);
   const handleFotosChange = (event) => {
@@ -84,6 +87,7 @@ useEffect(() => {
       tags,
       fotos: allPhotos,
       fotosParaDeletar,
+      castrado
     };
 
     const user = localStorage.getItem("user");
@@ -91,7 +95,7 @@ useEffect(() => {
     const token = parsedUser.token;
 
     try {
-      const response = await fetch(`http://localhost:3000/update/${uuid}`, {
+      const response = await fetch(`http://localhost:3000/update/${petuuid}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -103,6 +107,7 @@ useEffect(() => {
       if (response.ok) {
         const result = await response.json();
         alert("Cadastro atualizado com sucesso!");
+        navigate(-1);
       } else {
         alert("Erro ao atualizar: " + response.statusText);
       }

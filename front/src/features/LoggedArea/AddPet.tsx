@@ -5,6 +5,8 @@ import TagAutocomplete from "../utils/TagAutocomplete";
 import Button from "../utils/Button";
 import { InputLabel } from "../utils/InputLabel";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 export default function AddPet() {
   const [name, setName] = useState("");
@@ -19,6 +21,7 @@ export default function AddPet() {
   const handleFotosChange = (event) => {
     setFotos(event.target.files);
   };
+  const navigate = useNavigate();
 
   const enviarFormulario = async (event) => {
     event.preventDefault();
@@ -67,6 +70,7 @@ export default function AddPet() {
             const result = await response.json();
             console.log('Sucesso:', result);
             alert('Cadastro realizado com sucesso!');
+            navigate(-1);
         } else {
             console.error('Erro:', response.status, response.statusText);
             alert('Erro ao cadastrar: ' + response.statusText);
