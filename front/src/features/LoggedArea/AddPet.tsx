@@ -99,7 +99,7 @@ export default function AddPet() {
 
 
           <option value="Cachorro">Cachorro</option>
-          <option value="Cato">Gato</option>
+          <option value="Gato">Gato</option>
           </Input>
         </div>
         <div>

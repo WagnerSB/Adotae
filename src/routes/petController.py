@@ -12,7 +12,7 @@ rotasPetController = Blueprint('petController', __name__)
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
-    client = MongoClient(URL)
+client = MongoClient(URL)
 # Selecionar o banco de dados 'AdoteUmPET'
 db = client['PETs']
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { PetCardImage } from "./PetComponents";
 import { useParams } from "react-router-dom";
 import Heading from "../utils/Heading";
@@ -64,23 +64,54 @@ const InfoDiv = styled.div`
     margin-top: 2rem;
   }
 `;
+// function capitalize(s: string){
+//   if (typeof str !== 'string') {
+//     return ''; // Retorna uma string vazia se o argumento não for uma string
+//   }
+//   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+// }
 
 export default function PetInfo() {
   const { uuid } = useParams();
 
   const pet = useFindPetByUuuid(String(uuid));
 
-  console.log(pet);
-
   return (
     <StyledSimplePage>
       <Main>
         <div style={{ boxSizing: "border-box" }}>
+          
           <PetCardImage
-            src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
+            src={
+              (
+                pet.data?.fotos && pet.data?.fotos.length > 0
+            ? pet.data?.fotos[0]: "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg")
+            }
             alt={"ff"}
           ></PetCardImage>
           <OtherImages>
+          {
+            pet.data?.fotos && pet.data?.fotos.length > 1
+            ? 
+            pet.data?.fotos.slice(1).map(foto=><CustomImages
+              src={foto}
+              alt={"ff"}
+            >
+            </CustomImages>)
+              :
+              <CustomImages
+              src={"https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"}
+              alt={"Imagem não encontrada"}
+            ></CustomImages>
+            
+          }
+          </OtherImages>
+          
+          {/* <PetCardImage
+            src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
+            alt={"ff"}
+          ></PetCardImage> */}
+          {/* <OtherImages>
             <CustomImages
               src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
               alt={"ff"}
@@ -93,7 +124,7 @@ export default function PetInfo() {
               src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
               alt={"ff"}
             ></CustomImages>
-          </OtherImages>
+          </OtherImages> */}
         </div>
         <InfoDiv>
           <Heading color="primary" margin="none">
@@ -109,7 +140,7 @@ export default function PetInfo() {
           <Heading variant="h6" color="primary">
             História de {pet.data?.nome}
           </Heading>
-          <CustomTypography>{pet.data?.nome}</CustomTypography>
+          <CustomTypography>{pet.data?.descricao}</CustomTypography>
         </InfoDiv>
       </Main>
     </StyledSimplePage>
