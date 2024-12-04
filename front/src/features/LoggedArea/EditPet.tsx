@@ -13,11 +13,10 @@ import { } from "@tanstack/react-query";
 
 export default function EditPet() {
   const { petuuid, uuid } = useParams();
-  const {data: pet} = useReadPetByUuid(petuuid)
+  const { data: pet } = useReadPetByUuid(String(petuuid));
   const [name, setName] = useState("");
-
   const [descricao, setDescricao] = useState("");
-  const [especie, setEspecie] = useState("")
+  const [especie, setEspecie] = useState("");
   const [sexo, setSexo] = useState("");
   const [porte, setPorte] = useState("");
   const [castrado, setCastrado] = useState("sim");
@@ -45,9 +44,9 @@ useEffect(() => {
     setFotos(Array.from(event.target.files));
   };
 
-  const handleDeletePhoto = (foto) => {
+  const handleDeletePhoto = (foto: any) => {
     const confirmDelete = window.confirm(
-      "Você tem certeza que deseja deletar esta foto?"
+      "Você tem certeza que deseja deletar esta foto?",
     );
     if (confirmDelete) {
       setFotosParaDeletar((prev) => [...prev, foto]); // Adiciona a foto à lista de fotos a serem deletadas
@@ -61,7 +60,7 @@ useEffect(() => {
     }
   };
 
-  const enviarFormulario = async (event) => {
+  const enviarFormulario = async (event: any) => {
     event.preventDefault();
 
     const newPhotoPromises = fotos.map((file) => {

@@ -1,20 +1,13 @@
-import {
-  PetPageContainer,
-  PetGrid,
-} from './PetComponents';
+import { PetPageContainer, PetGrid } from "./PetComponents";
 import { useFindAllPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
 
 const PetPage: React.FC = () => {
-    const {data: pets} = useFindAllPets()
-      
+  const { data: pets } = useFindAllPets();
+
   return (
     <PetPageContainer>
-      <PetGrid>
-        {pets?.map((pet) => (
-            <Pet pet={pet} key={pet?._id}/>
-        ))}
-      </PetGrid>
+      <PetGrid>{pets?.map((pet) => <Pet pet={pet} key={pet?._id} />)}</PetGrid>
     </PetPageContainer>
   );
 };

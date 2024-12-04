@@ -1,6 +1,6 @@
 import React from "react";
 import { getColor, getFont, getFontSize, getFontWeigth } from "./themeUtils";
-import {  theme } from "./theme";
+import { theme } from "./theme";
 import styled from "styled-components";
 
 interface TypographyProps {
@@ -13,8 +13,6 @@ interface TypographyProps {
   children?: React.ReactNode;
 }
 
-
-
 const TypographyBase = styled.span<TypographyProps>`
   font-size: ${(props) => getFontSize(props.size)};
   color: ${(props) => getColor(props.color)};
@@ -22,10 +20,7 @@ const TypographyBase = styled.span<TypographyProps>`
   font-weight: ${(props) => getFontWeigth(props.weigth)};
   background-color: transparent;
   margin: ${(props) => getFontSize(props.margin)} 0;
-  
-
 `;
-
 
 const Typography = ({
   size = "medium",
@@ -39,7 +34,16 @@ const Typography = ({
 }: TypographyProps) => {
   return (
     <div>
-    <TypographyBase {...props} color={color} size={size} font={font} weigth={weigth} margin={margin} >{children}</TypographyBase>
+      <TypographyBase
+        {...props}
+        color={color}
+        size={size}
+        font={font}
+        weigth={weigth}
+        margin={margin}
+      >
+        {children}
+      </TypographyBase>
     </div>
   );
 };
