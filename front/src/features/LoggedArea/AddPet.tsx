@@ -25,7 +25,7 @@ export default function AddPet() {
 
   const enviarFormulario = async (event) => {
     event.preventDefault();
-    console.log({ name, especie, porte, sexo, tags}); 
+    // console.log({ name, especie, porte, sexo, tags}); 
     
     const photoPromises = Array.from(fotos).map(file => {
       return new Promise((resolve, reject) => {
@@ -48,7 +48,7 @@ export default function AddPet() {
       tags,
       fotos: base64Photos,
     };
-    console.log('data :>> ', data);
+    // console.log('data :>> ', data);
     
     // Recupera o token do localStorage
     const user = localStorage.getItem('user'); // Certifique-se de que a chave é correta
@@ -56,7 +56,6 @@ export default function AddPet() {
     const token = parsedUser.token;
 
     try {
-      console.log("TOKEN: "+token);
         const response = await fetch('http://localhost:3000/create', {
             method: 'POST',
             headers: {

@@ -9,7 +9,6 @@ import SimplePage from '../utils/SimplePage';
 const PetPage: React.FC = () => {
     
     const {uuid} = useParams()
-console.log(uuid)
     const { data: pets, isLoading, error } = useFindPetsByOng(uuid); 
     const navigate = useNavigate()    
   
@@ -22,8 +21,7 @@ console.log(uuid)
         <SimplePage title='Meus Pets'>
           <PetGrid>
           {pets?.map((pet) => (
-            <div onClick={()=>navigate(`${pet._id}`)}>
-
+            <div>
               <Pet pet={pet} editable={true} />
             </div>
               

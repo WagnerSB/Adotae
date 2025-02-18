@@ -31,7 +31,7 @@ function App() {
         { path: "/blog", element: <Blog /> },
         { path: "/:uuid", element: <Main /> },
         { path: "/:uuid/novo-pet", element: <AddPet /> },
-        { path: "/:uuid/editar-pet/:petuuid", element: <EditPet /> },
+        { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
         { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
         {path: "/:uuid/pet", element: <PetInfo/>}
         
@@ -39,6 +39,7 @@ function App() {
     },
   ]);
 
+  console.log("Rotas configuradas:", <RouterProvider router={router} />); // Ver o que foi configurado
   return <RouterProvider router={router} />;
 }
 
