@@ -40,15 +40,11 @@ interface AuthContextProviderProps {
 export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
   const [state, dispatch] = useReducer(authReducer, { user: null });
 
-  const test = async () => {
+  useEffect(() => {
     const user = localStorage.getItem("user");
     if (user) {
-      dispatch({ type: "LOGIN", payload: await JSON.parse(user) });
+      dispatch({ type: "LOGIN", payload: JSON.parse(user) });
     }
-  };
-
-  useEffect(() => {
-    test();
   }, []);
 
   return (

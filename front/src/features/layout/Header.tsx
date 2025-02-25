@@ -9,6 +9,16 @@ export default function Header({ isOpen, setIsOpen }) {
   const navigate = useNavigate();
   const { user, dispatch } = useAuthContext();
 
+  const handleLogout = () => {
+    // Remove user data from local storage
+    localStorage.removeItem("user");
+    // Dispatch LOGOUT action to set user to null
+    dispatch({ type: "LOGOUT" });
+    // Close the menu and navigate to the home page
+    setIsOpen(false);
+    navigate("/");
+  };
+
   return (
     <Navbar>
       <div
@@ -41,11 +51,7 @@ export default function Header({ isOpen, setIsOpen }) {
           >
               Blog</ListItem>
           <ListItem
-            onClick={() => {
-              dispatch({ type: "LOGOUT" });
-              setIsOpen(false);
-              navigate("/");
-            }}
+            onClick={handleLogout}
           >
             Sair
           </ListItem>
