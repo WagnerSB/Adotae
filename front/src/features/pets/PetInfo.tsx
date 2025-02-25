@@ -43,14 +43,22 @@ const CustomTypography = styled.p`
 
 const CustomImages = styled.img`
   width: 100%;
-  height: 50px;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
+  border-radius: 10px;
+  // background-color:red;
+  // resize-mode: contain;
 `;
 
 const OtherImages = styled.div`
+  margin-top: 0.2rem;
   display: flex;
-  gap: 0.2rem;
+  gap: 0.4rem;
   box-sizing: border-box;
+  width: 5rem;
+  height: auto;
+  aspect-ratio: 1;
 `;
 
 const InfoDiv = styled.div`
@@ -88,6 +96,7 @@ export default function PetInfo() {
             ? pet.data?.fotos[0]: "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg")
             }
             alt={"ff"}
+            isInfo={true}
           ></PetCardImage>
           <OtherImages>
           {
@@ -98,51 +107,35 @@ export default function PetInfo() {
               alt={"ff"}
             >
             </CustomImages>)
-              :
-              <CustomImages
-              src={"https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"}
-              alt={"Imagem não encontrada"}
-            ></CustomImages>
-            
+              :  null
           }
           </OtherImages>
-          
-          {/* <PetCardImage
-            src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
-            alt={"ff"}
-          ></PetCardImage> */}
-          {/* <OtherImages>
-            <CustomImages
-              src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
-              alt={"ff"}
-            ></CustomImages>
-            <CustomImages
-              src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
-              alt={"ff"}
-            ></CustomImages>{" "}
-            <CustomImages
-              src={`${import.meta.env.VITE_BASE_URL}/uploads/pet2.jpeg`}
-              alt={"ff"}
-            ></CustomImages>
-          </OtherImages> */}
         </div>
         <InfoDiv>
           <Heading color="primary" margin="none">
             {pet.data?.nome}
           </Heading>
           <Heading variant="h6" color="secondary" margin="none">
-            {pet.data?.porte +
+            {capitalizeWords(pet.data?.especie) +
               " | " +
-              pet.data?.sexo +
+              capitalizeWords(pet.data?.sexo) +
               " | " +
-              pet.data?.especie}
+              capitalizeWords(pet.data?.porte)}
           </Heading>
           <Heading variant="h6" color="primary">
-            História de {pet.data?.nome}
+            História de {capitalizeWords(pet.data?.nome)}
           </Heading>
           <CustomTypography>{pet.data?.descricao}</CustomTypography>
         </InfoDiv>
       </Main>
     </StyledSimplePage>
   );
+}
+
+function capitalizeWords(text) {
+  if (!text) return text; // Retorna o texto inalterado se estiver vazio
+  return text
+    .split(" ") // Separa as palavras
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // Capitaliza a primeira letra de cada palavra
+    .join(" "); // Junta as palavras de volta
 }

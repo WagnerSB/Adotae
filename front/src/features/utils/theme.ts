@@ -1,13 +1,13 @@
 const colorMapper = {
   // Cores principais
-  primary: "#415F91", // Primary do modo claro
+  primary: "#2b5600", // Primary do modo claro
   primaryDark: "#AAC7FF", // Primary no modo escuro
   onPrimary: "#2b5600",
   primaryContainer: "#D6E3FF",
   onPrimaryContainer: "#fffffa",
 
   // Cores secundárias
-  secondary: "#565F71",
+  secondary: "#000000",
   secondaryDark: "#BEC6DC",
   onSecondary: "#FFFFFF",
   secondaryContainer: "#DAE2F9",
