@@ -42,13 +42,11 @@ const CustomTypography = styled.p`
 `;
 
 const CustomImages = styled.img`
-  width: 100%;
+  width: 5rem;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 10px;
-  // background-color:red;
-  // resize-mode: contain;
 `;
 
 const OtherImages = styled.div`
@@ -56,9 +54,8 @@ const OtherImages = styled.div`
   display: flex;
   gap: 0.4rem;
   box-sizing: border-box;
-  width: 5rem;
-  height: auto;
-  aspect-ratio: 1;
+  flex-wrap: wrap;
+  width: 100%;
 `;
 
 const InfoDiv = styled.div`
