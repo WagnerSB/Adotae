@@ -34,7 +34,12 @@ export default function Header({ isOpen, setIsOpen }) {
           >
             Meus Pets
           </ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Blog</ListItem>
+          <ListItem onClick={() => {
+              navigate("blog");
+              setIsOpen(false);
+            }}
+          >
+              Blog</ListItem>
           <ListItem
             onClick={() => {
               dispatch({ type: "LOGOUT" });
@@ -47,10 +52,25 @@ export default function Header({ isOpen, setIsOpen }) {
         </Lista>
       ) : (
         <Lista isOpen={isOpen}>
-          <ListItem onClick={() => setIsOpen(false)}>Quem Somos</ListItem>
+          <ListItem onClick={() => {
+              navigate("quemsomos");
+              setIsOpen(false);
+            }}
+          >
+              Quem Somos</ListItem>
           <ListItem onClick={() => setIsOpen(false)}>Quero Adotar</ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Quero Ajudar</ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Blog</ListItem>
+          <ListItem onClick={() => {
+              navigate("queroajudar");
+              setIsOpen(false);
+            }}
+          >
+              Quero Ajudar</ListItem>
+          <ListItem onClick={() => {
+              navigate("blog");
+              setIsOpen(false);
+            }}
+          >
+              Blog</ListItem>
           <ListItem
             onClick={() => {
               navigate("signin");

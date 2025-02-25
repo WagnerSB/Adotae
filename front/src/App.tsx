@@ -15,6 +15,9 @@ import EditPet from "./features/LoggedArea/EditPet";
 import PetInfo from "./features/pets/PetInfo";
 import OngPetsPage from "./features/pets/OngPetPage";
 
+import QuemSomos from "./features/About/QuemSomos";
+import QueroAjudar from "./features/About/QueroAjudar";
+
 function App() {
   //document.body.style.backgroundColor = '#eef6e2';
   const { user } = useAuthContext();
@@ -33,7 +36,10 @@ function App() {
         { path: "/:uuid/novo-pet", element: <AddPet /> },
         { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
         { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
-        {path: "/:uuid/pet", element: <PetInfo/>}
+        {path: "/:uuid/pet", element: <PetInfo/>},
+
+        {path: "/quemsomos", element: <QuemSomos />},
+        {path: "/queroajudar", element: <QueroAjudar />},
         
       ],
     },
