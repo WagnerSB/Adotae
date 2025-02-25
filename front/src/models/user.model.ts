@@ -5,9 +5,10 @@ export interface UserModel {
   cnpj: string;
   responsavel: string;
   cep: string;
+  phone: string;
   address: string;
-  website: string;
-  instagram: string;
+  website?: string;
+  instagram?: string;
 }
 
 export interface OngResponse{

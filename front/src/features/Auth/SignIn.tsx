@@ -47,6 +47,13 @@ const SignIn: React.FC = () => {
         onChange={(e) => setPassword(e.target.value)}
       />
       <Button style={{ width: "100%", marginTop: theme.sizes.medium, }} >Entrar</Button>
+      
+      <Button style={{ width: "100%", marginTop: theme.sizes.medium, }} >Esqueci minha senha</Button>
+
+      <p>
+        Ainda não tem login? <a href="/signup">Faça seu cadastro</a> 
+      </p>
+
     </form>
     </BackgroundModal>
   );
