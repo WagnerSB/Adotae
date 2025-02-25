@@ -27,7 +27,7 @@ function App() {
       element: <Layout />,
       children: [
         { path: "/", element: <PetPage /> },
-        { path: "signup", element: user ? <SignUp /> : <PetPage/> },
+        { path: "signup", element: !user ? <SignUp /> : <PetPage/> },
 
         { path: "signin", element: <SignIn /> },
 
