@@ -71,7 +71,7 @@ export default function SimplePage({
           }}
         >
           
-          <BackButton onClick={() => navigate("..", { relative: "path" })}>
+          <BackButton onClick={() => navigate(-1)}>
             <ArrowLeftCircleIcon
               height={theme.sizes.xxlarge}
               color={theme.colors.onPrimary}
