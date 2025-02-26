@@ -2,7 +2,7 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
-// import Pet from './features/pets/Pet.tsx'
+
 import Layout from "./features/layout/Layout";
 import Blog from "./features/blog/Blog";
 import PetPage from "./features/pets/PetsPage";
@@ -19,7 +19,6 @@ import QuemSomos from "./features/About/QuemSomos";
 import QueroAjudar from "./features/About/QueroAjudar";
 
 function App() {
-  //document.body.style.backgroundColor = '#eef6e2';
   const { user } = useAuthContext();
   const router = createBrowserRouter([
     {
@@ -45,7 +44,6 @@ function App() {
     },
   ]);
 
-  console.log("Rotas configuradas:", <RouterProvider router={router} />); // Ver o que foi configurado
   return <RouterProvider router={router} />;
 }
 

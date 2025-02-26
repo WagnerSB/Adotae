@@ -138,18 +138,18 @@ def login():
 
     email = data.get('email')
     password = data.get('password')
-    print(data)
+    # print(data)
 
     user = users.find_one({'email': email})
-    print(user)
+    # print(user)
     if not user or not check_password(user['password'], password):
-        return jsonify({'error': 'Credenciais inválidas'}), 401
+        return jsonify({'error': 'Invalid credentials'}), 401
     
     if not user.get('verified', False): 
-        return jsonify({'error': 'ONG com aprovação pendente '}), 403
+        return jsonify({'error': 'User not verified'}), 403
     
     ong_name = user['ong_name']
     ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
-    print("AAAAAA")
+    # print("AAAAAA")
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200

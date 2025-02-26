@@ -8,53 +8,74 @@ import { useAuthContext } from "../../hooks/useAuth";
 import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
-import { BackgroundModal } from './loginElements'
+import { BackgroundModal } from './loginElements';
+import styled from "styled-components";
+
+const ErrorBox = styled.div`
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+`;
 
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const { dispatch } = useAuthContext();
   const navigate = useNavigate();
   const userLogin = useSignIn();
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const user = userLogin.mutate(
+    userLogin.mutate(
       { email, password },
       {
-        onSuccess: (data)=> {
-          navigate(`/${data.uuid}`);
-          dispatch({ payload, type: "LOGIN" });
+        onSuccess: (data) => {
+          if (data && data.uuid) {
+            navigate(`/${data.uuid}`);
+            dispatch({ type: "LOGIN", payload: data });
+          } else {
+            setErrorMessage("Unexpected response from server");
+          }
         },
-        onError(err) {
-          console.log("object :>> ", err);
+        onError: (err) => {
+          if (err.response && err.response.status === 401) {
+            setErrorMessage("Usuário ou senha incorretos");
+          } else if (err.response && err.response.status === 403) {
+            setErrorMessage("ONG com aprovação pendente");
+          } else {
+            setErrorMessage("Um erro inesperado ocorreu, tente novamente mais tarde");
+          }
         },
       }
     );
   };
+
   return (
     <BackgroundModal>
       <form onSubmit={handleSubmit}>
-      <Heading align="left" variant="h1">Faça seu login</Heading>
-      <InputLabel>E-mail:</InputLabel>
-      <Input
-        placeholder="Digite seu e-mail"
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <InputLabel>Senha:</InputLabel>
-      <Input
-        placeholder="Digite sua senha"
-        type="password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <Button style={{ width: "100%", marginTop: theme.sizes.medium, }} >Entrar</Button>
-      
-      <Button style={{ width: "100%", marginTop: theme.sizes.medium, }} >Esqueci minha senha</Button>
-
-      <p>
-        Ainda não tem login? <a href="/signup">Faça seu cadastro</a> 
-      </p>
-
-    </form>
+        <Heading align="left" variant="h1">Faça seu login</Heading>
+        <InputLabel>E-mail:</InputLabel>
+        <Input
+          placeholder="Digite seu e-mail"
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <InputLabel>Senha:</InputLabel>
+        <Input
+          placeholder="Digite sua senha"
+          type="password"
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
+        <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>
+        <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Esqueci minha senha</Button>
+        <p>
+          Ainda não tem login? <a href="/signup">Faça seu cadastro</a>
+        </p>
+      </form>
     </BackgroundModal>
   );
 };

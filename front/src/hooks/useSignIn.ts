@@ -10,6 +10,8 @@ export const useSignIn = () => {
     mutationFn: (user: UserSignInModel) => signIn(user),
     onSuccess(data) {
       dispatch({ type: "LOGIN", payload: data  })
-    } 
+    },
+    onError(error) {
+    }, 
   });
 };

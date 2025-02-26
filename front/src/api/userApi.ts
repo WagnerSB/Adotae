@@ -18,8 +18,8 @@ export async function signIn(user: UserSignInModel): Promise<OngResponse| undefi
        
         return {name, uuid, token};
     } catch (err) {
-        console.log('err :>> ', err);
-        
+        console.error("SignIn Error: ", err);
+        throw err;
     }
     
 }

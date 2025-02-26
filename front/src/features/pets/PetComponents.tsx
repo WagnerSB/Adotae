@@ -47,6 +47,9 @@ export const PetCardImage = styled.img`
   aspect-ratio: ${(props) => (props.isInfo ? "1.6" : "1")};
   object-fit: cover;
   border-radius: ${(props) => (props.isInfo ? "10px" : "0")};
+  &:hover {
+    cursor: pointer;
+  }
 `;
 
 // Componente da Informação do Pet
