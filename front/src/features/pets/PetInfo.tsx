@@ -69,12 +69,6 @@ const InfoDiv = styled.div`
     margin-top: 2rem;
   }
 `;
-// function capitalize(s: string){
-//   if (typeof str !== 'string') {
-//     return ''; // Retorna uma string vazia se o argumento não for uma string
-//   }
-//   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-// }
 
 export default function PetInfo() {
   const { uuid } = useParams();
@@ -129,10 +123,11 @@ export default function PetInfo() {
   );
 }
 
-function capitalizeWords(text) {
-  if (!text) return text; // Retorna o texto inalterado se estiver vazio
+export function capitalizeWords(text) {
+  if (!text) return text;
+  if (typeof text !== 'string') return ''; // Retorna uma string vazia se o argumento não for uma string
   return text
-    .split(" ") // Separa as palavras
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // Capitaliza a primeira letra de cada palavra
-    .join(" "); // Junta as palavras de volta
+    .split(" ")
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
 }

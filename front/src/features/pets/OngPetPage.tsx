@@ -21,7 +21,7 @@ const PetPage: React.FC = () => {
         <SimplePage title='Meus Pets'>
           <PetGrid>
           {pets?.map((pet) => (
-            <div>
+            <div key={pet._id}>
               <Pet pet={pet} editable={true} />
             </div>
               

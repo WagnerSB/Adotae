@@ -7,6 +7,7 @@ import {
   PetCardInfo,
   PetCardName,
 } from "./PetComponents";
+import { capitalizeWords } from './PetInfo';
 import { PencilIcon } from "@heroicons/react/24/outline";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
@@ -44,8 +45,8 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
       />
       {editable && <Icon />}
       <PetCardInfo>
-        <PetCardName>{pet?.nome}</PetCardName>
-        <PetCardGender>{pet?.sexo}</PetCardGender>
+        <PetCardName>{capitalizeWords(pet?.nome)}</PetCardName>
+        <PetCardGender>{capitalizeWords(pet?.sexo)}</PetCardGender>
       </PetCardInfo>
     </PetCard>
   );
