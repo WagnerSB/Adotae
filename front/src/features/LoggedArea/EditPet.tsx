@@ -106,7 +106,7 @@ useEffect(() => {
       if (response.ok) {
         const result = await response.json();
         alert("Cadastro atualizado com sucesso!");
-        navigate(`${uuid}/editar-pet`);
+        navigate(-1);
       } else {
         alert("Erro ao atualizar: " + response.statusText);
       }

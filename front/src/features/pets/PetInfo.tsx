@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import { PetCardImage } from "./PetComponents";
 import { useParams } from "react-router-dom";
 import Heading from "../utils/Heading";
@@ -47,6 +47,9 @@ const CustomImages = styled.img`
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 10px;
+  &:hover {
+    cursor: pointer;
+  }
 `;
 
 const OtherImages = styled.div`
@@ -70,37 +73,122 @@ const InfoDiv = styled.div`
   }
 `;
 
+const Modal = styled.div`
+  display: ${(props) => (props.show ? "flex" : "none")};
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+`;
+
+const ModalContent = styled.img`
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80%;
+`;
+
+const CloseButton = styled.span`
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  &:hover,
+  &:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+  }
+`;
+
+const NavButton = styled.button`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 1001;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+`;
+
+const PrevButton = styled(NavButton)`
+  left: 10px;
+`;
+
+const NextButton = styled(NavButton)`
+  right: 10px;
+`;
+
 export default function PetInfo() {
   const { uuid } = useParams();
-
   const pet = useFindPetByUuuid(String(uuid));
+  const [showModal, setShowModal] = useState(false);
+  const [modalImageIndex, setModalImageIndex] = useState(0);
+
+  const openModal = (index) => {
+    setModalImageIndex(index);
+    setShowModal(true);
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+    setModalImageIndex(0);
+  };
+
+  const nextImage = () => {
+    setModalImageIndex((prevIndex) => (prevIndex + 1) % (pet.data?.fotos?.length || 1));
+  };
+
+  const prevImage = () => {
+    setModalImageIndex((prevIndex) => (prevIndex - 1 + (pet.data?.fotos?.length || 1)) % (pet.data?.fotos?.length || 1));
+  };
+
+  const defaultImage = "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg";
+
+  const getImageSrc = (index) => {
+    if (pet.data?.fotos && pet.data?.fotos.length > 0) {
+      return pet.data.fotos[index];
+    }
+    return defaultImage;
+  };
 
   return (
     <StyledSimplePage>
       <Main>
         <div style={{ boxSizing: "border-box" }}>
-          
           <PetCardImage
-            src={
-              (
-                pet.data?.fotos && pet.data?.fotos.length > 0
-            ? pet.data?.fotos[0]: "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg")
-            }
-            alt={"ff"}
+            src={getImageSrc(0)}
+            alt={"Imagem do animal"}
             isInfo={true}
+            onClick={() => openModal(0)}
           ></PetCardImage>
-          <OtherImages>
-          {
-            pet.data?.fotos && pet.data?.fotos.length > 1
-            ? 
-            pet.data?.fotos.slice(1).map(foto=><CustomImages
-              src={foto}
-              alt={"ff"}
-            >
-            </CustomImages>)
-              :  null
-          }
-          </OtherImages>
+          {pet.data?.fotos && pet.data?.fotos.length > 1 && (
+            <OtherImages>
+              {pet.data?.fotos.slice(1).map((foto, index) => (
+                <CustomImages
+                  key={index}
+                  src={foto}
+                  alt={"Imagem secundária do animal"}
+                  onClick={() => openModal(index + 1)}
+                ></CustomImages>
+              ))}
+            </OtherImages>
+          )}
         </div>
         <InfoDiv>
           <Heading color="primary" margin="none">
@@ -119,6 +207,14 @@ export default function PetInfo() {
           <CustomTypography>{pet.data?.descricao}</CustomTypography>
         </InfoDiv>
       </Main>
+      {showModal && (
+        <Modal show={showModal} onClick={closeModal}>
+          <CloseButton onClick={closeModal}>&times;</CloseButton>
+          <PrevButton onClick={(e) => { e.stopPropagation(); prevImage(); }}>&#10094;</PrevButton>
+          <ModalContent src={getImageSrc(modalImageIndex)} alt="Imagem do animal ampliada" />
+          <NextButton onClick={(e) => { e.stopPropagation(); nextImage(); }}>&#10095;</NextButton>
+        </Modal>
+      )}
     </StyledSimplePage>
   );
 }
