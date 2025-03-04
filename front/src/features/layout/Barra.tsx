@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { theme } from "../utils/theme";
 
 
-interface ListaProps{
+interface ListaProps {
   isOpen: boolean;
 }
 
@@ -77,7 +77,7 @@ export const Navbar = styled.nav`
   padding: 0.1rem;
   background-color: ${theme.colors.onPrimaryContainer};
   color: ${theme.colors.onPrimary};
-  box-shadow: ${ theme.shadows.level2};
+  box-shadow: ${theme.shadows.level2};
 
 
 `;

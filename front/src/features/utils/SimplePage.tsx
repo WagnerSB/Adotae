@@ -31,14 +31,6 @@ const BackButton = styled.button`
   font: inherit;
   color: inherit;
   cursor: pointer;
-
-  @media (min-width: 768px) {
-    display: block;
-  }
-
-  @media (max-width: 768px) {
-    display: none;
-  }
 `;
 
 const StyledDiv = styled.div`
@@ -58,7 +50,7 @@ export default function SimplePage({
 }: SimplePage) {
   const navigate = useNavigate();
   return (
-     <StyledSimplePage color={color} {...props}>
+    <StyledSimplePage color={color} {...props}>
       <StyledDiv>
         <div
           style={{
@@ -70,7 +62,6 @@ export default function SimplePage({
             border: theme.borders.rounded,
           }}
         >
-          
           <BackButton onClick={() => navigate(-1)}>
             <ArrowLeftCircleIcon
               height={theme.sizes.xxlarge}
