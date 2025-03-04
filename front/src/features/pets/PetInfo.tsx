@@ -168,12 +168,12 @@ export default function PetInfo() {
   const [showModal, setShowModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
   const [ongName, setOngName] = useState("");
-
+  const BASE_URL = import.meta.env.VITE_BASE_URL;
   useEffect(() => {
     const fetchOngName = async () => {
       if (pet.data?.ONG) {
         try {
-          const response = await fetch(`http://localhost:3000/getOngName/${pet.data.ONG}`);
+          const response = await fetch(`${BASE_URL}getOngName/${pet.data.ONG}`);
           if (response.ok) {
             const result = await response.json();
             setOngName(result.name);
@@ -251,11 +251,11 @@ export default function PetInfo() {
               capitalizeWords(pet.data?.porte)}
           </Heading>
           <LocationDiv>
-            <MapPinIcon height={20} width={20} color="yellow"  style={{ marginRight: "0.5rem" }} />
+            <MapPinIcon height={20} width={20} color="yellow" style={{ marginRight: "0.5rem" }} />
             <CustomTypography>{pet.data?.local}</CustomTypography>
           </LocationDiv>
           <OngDiv>
-            <HomeIcon height={20} width={20}  color="yellow" style={{ marginRight: "0.5rem" }} />
+            <HomeIcon height={20} width={20} color="yellow" style={{ marginRight: "0.5rem" }} />
             <CustomTypography>{ongName}</CustomTypography>
           </OngDiv>
           <Heading variant="h6" color="primary">

@@ -1,7 +1,9 @@
 import { PetModel } from "../models/pet.model";
 import api from "./axiosconfig";
 
-export async function getPetByUuid(uuid: string): Promise<PetModel>{
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+export async function getPetByUuid(uuid: string): Promise<PetModel> {
   const response = await api.get<PetModel>(`read/${uuid}`);
   return response.data;
 };
@@ -15,13 +17,13 @@ export async function createPet(pet) {
   return response
 }
 
-export async function readPet(uuid: string):Promise<PetModel> {
+export async function readPet(uuid: string): Promise<PetModel> {
   const response = await api.get(`read/${uuid}`);
   return response.data
 }
 
 export async function findAllOngPets(uuid: string): Promise<PetModel[]> {
-  const test = await api.get<PetModel[]>(`http://localhost:3000/petsONG/${uuid}`);
+  const test = await api.get<PetModel[]>(`${BASE_URL}petsONG/${uuid}`);
   return test.data
 };
 

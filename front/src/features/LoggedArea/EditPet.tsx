@@ -27,19 +27,19 @@ export default function EditPet() {
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
   const navigate = useNavigate();
 
-useEffect(() => {
-  if (pet) {
-    setName(pet.nome);
-    setEspecie(pet.especie);
-    setSexo(pet.sexo);
-    setPorte(pet.porte);
-    setLocal(pet.local);
-    setTags(pet.tags || []);
-    setDescricao(pet.descricao);
-    setCastrado(pet.castrado);
-    setFotosBase64(pet.fotos)
-  }
-}, [pet]);
+  useEffect(() => {
+    if (pet) {
+      setName(pet.nome);
+      setEspecie(pet.especie);
+      setSexo(pet.sexo);
+      setPorte(pet.porte);
+      setLocal(pet.local);
+      setTags(pet.tags || []);
+      setDescricao(pet.descricao);
+      setCastrado(pet.castrado);
+      setFotosBase64(pet.fotos)
+    }
+  }, [pet]);
   const handleFotosChange = (event) => {
     setFotos(Array.from(event.target.files));
   };
@@ -92,9 +92,10 @@ useEffect(() => {
     const user = localStorage.getItem("user");
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
+    const BASE_URL = import.meta.env.VITE_BASE_URL;
 
     try {
-      const response = await fetch(`http://localhost:3000/update/${petuuid}`, {
+      const response = await fetch(`${BASE_URL}update/${petuuid}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
