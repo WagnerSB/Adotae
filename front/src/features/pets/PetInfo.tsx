@@ -86,6 +86,21 @@ const OngDiv = styled.div`
   margin-top: ${theme.sizes.xsmall};
 `;
 
+const TagsDiv = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: ${theme.sizes.small};
+`;
+
+const Tag = styled.span`
+  background-color: ${theme.colors.background};
+  color: ${theme.colors.primary};
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-size: ${theme.sizes.small};
+`;
+
 const Modal = styled.div`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
@@ -226,6 +241,14 @@ export default function PetInfo() {
             História de {capitalizeWords(pet.data?.nome)}
           </Heading>
           <CustomTypography>{pet.data?.descricao}</CustomTypography>
+          <Heading variant="h6" color="primary">
+            Detalhes sobre {capitalizeWords(pet.data?.nome)}
+          </Heading>
+          <TagsDiv>
+            {pet.data?.tags?.map((tag, index) => (
+              <Tag key={index}>{tag}</Tag>
+            ))}
+          </TagsDiv>
         </InfoDiv>
       </Main>
       {showModal && (
