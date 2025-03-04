@@ -17,10 +17,11 @@ export const Lista = styled.ul<ListaProps>`
   @media (max-width: 768px) {
     display: ${(props) => (props.isOpen ? "block" : "none")};
     position: absolute;
-    top: 50px;
+    top: 70px;
     left: 0;
     background-color: ${theme.colors.onPrimaryContainer};
     width: 100%;
+    z-index: 1;
   }
 `;
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { PetCardImage } from "./PetComponents";
 import { useParams } from "react-router-dom";
 import Heading from "../utils/Heading";
@@ -167,6 +167,27 @@ export default function PetInfo() {
   const pet = useFindPetByUuuid(String(uuid));
   const [showModal, setShowModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
+  const [ongName, setOngName] = useState("");
+
+  useEffect(() => {
+    const fetchOngName = async () => {
+      if (pet.data?.ONG) {
+        try {
+          const response = await fetch(`http://localhost:3000/getOngName/${pet.data.ONG}`);
+          if (response.ok) {
+            const result = await response.json();
+            setOngName(result.name);
+          } else {
+            console.error("Erro ao buscar o nome da ONG");
+          }
+        } catch (error) {
+          console.error("Erro ao buscar o nome da ONG:", error);
+        }
+      }
+    };
+
+    fetchOngName();
+  }, [pet.data?.ONG]);
 
   const openModal = (index) => {
     setModalImageIndex(index);
@@ -235,7 +256,7 @@ export default function PetInfo() {
           </LocationDiv>
           <OngDiv>
             <HomeIcon height={20} width={20}  color="yellow" style={{ marginRight: "0.5rem" }} />
-            <CustomTypography>{pet.data?.ONG}</CustomTypography>
+            <CustomTypography>{ongName}</CustomTypography>
           </OngDiv>
           <Heading variant="h6" color="primary">
             História de {capitalizeWords(pet.data?.nome)}

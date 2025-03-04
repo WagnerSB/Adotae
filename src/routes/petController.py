@@ -246,3 +246,12 @@ def petsONG(ong_id):
         return jsonify(documents_list)
     else:
         return jsonify({'error': 'Documents not found'}), 404
+
+
+@rotasPetController.route('/getOngName/<string:ong_id>', methods=['GET'])
+def ongName(ong_id):
+    document = db['ONGs'].find_one({'_id': ObjectId(ong_id)})
+    if document:
+        return jsonify({'name': document['ong_name']})
+    else:
+        return jsonify({'error': 'ONG não encontrada'}), 404
