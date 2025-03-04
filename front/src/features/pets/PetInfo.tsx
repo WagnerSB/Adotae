@@ -5,6 +5,7 @@ import Heading from "../utils/Heading";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 import { useFindPetByUuuid } from "../../hooks/usePet";
+import { MapPinIcon, HomeIcon } from "@heroicons/react/24/outline";
 
 const Main = styled.div`
   display: grid;
@@ -71,6 +72,18 @@ const InfoDiv = styled.div`
   @media (max-width: 768px) {
     margin-top: 2rem;
   }
+`;
+
+const LocationDiv = styled.div`
+  display: flex;
+  align-items: center;
+  margin-bottom: ${theme.sizes.small};
+`;
+
+const OngDiv = styled.div`
+  display: flex;
+  align-items: center;
+  margin-top: ${theme.sizes.xsmall};
 `;
 
 const Modal = styled.div`
@@ -201,6 +214,14 @@ export default function PetInfo() {
               " | " +
               capitalizeWords(pet.data?.porte)}
           </Heading>
+          <LocationDiv>
+            <MapPinIcon height={20} width={20} color="yellow"  style={{ marginRight: "0.5rem" }} />
+            <CustomTypography>{pet.data?.local}</CustomTypography>
+          </LocationDiv>
+          <OngDiv>
+            <HomeIcon height={20} width={20}  color="yellow" style={{ marginRight: "0.5rem" }} />
+            <CustomTypography>{pet.data?.ONG}</CustomTypography>
+          </OngDiv>
           <Heading variant="h6" color="primary">
             História de {capitalizeWords(pet.data?.nome)}
           </Heading>

@@ -6,7 +6,16 @@ import Button from "../utils/Button";
 import { InputLabel } from "../utils/InputLabel";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
+const ErrorBox = styled.div`
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+`;
 
 export default function AddPet() {
   const [name, setName] = useState("");
@@ -18,6 +27,7 @@ export default function AddPet() {
   const [local, setLocal] = useState("");
   const [fotos, setFotos] = useState([]);
   const [tags, setTags] = useState<string[]>([]);
+  const [errorMessage, setErrorMessage] = useState("");
   const handleFotosChange = (event) => {
     setFotos(event.target.files);
   };
@@ -71,12 +81,13 @@ export default function AddPet() {
             alert('Cadastro realizado com sucesso!');
             navigate(-1);
         } else {
-            console.error('Erro:', response.status, response.statusText);
-            alert('Erro ao cadastrar: ' + response.statusText);
+          const errorResult = await response.json();
+          // console.error('Erro:', response.status, errorResult.error);
+          setErrorMessage('Erro ao cadastrar: ' + errorResult.error);
         }
     } catch (error) {
         console.error('Erro ao enviar o formulário:', error);
-        alert('Erro ao enviar o formulário.');
+        setErrorMessage('Erro ao enviar o formulário.');
     }
 };
 
@@ -128,6 +139,7 @@ export default function AddPet() {
       <Input as={"textarea"} onChange={(e) => setDescricao(e.target.value)} />
       <InputLabel>Fotos:</InputLabel>
       <Input type="file" onChange={handleFotosChange} multiple />
+      {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
       <div style={{ marginTop: `${theme.sizes.small}` }}>
         <Button align="right" colorType="primary" variant="filled">
           Criar

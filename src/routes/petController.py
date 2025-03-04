@@ -29,6 +29,10 @@ def mongoToJson(document):
 @token_required
 def createDocument(user_id):
     data = request.json
+    if 'nome' not in data or 'especie' not in data or 'sexo' not in data or 'porte' not in data or 'local' not in data:
+        return jsonify({'error': 'Alguns campos estão faltando'}), 400
+    if data['nome'] == '' or data['especie'] == '' or data['sexo'] == '' or data['porte'] == '' or data['local'] == '':
+        return jsonify({'error': 'Preencha todos os campos obrigatórios (nome, espécie, sexo, porte e local)'}), 400
     data['ONG'] = user_id
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201

@@ -2,7 +2,7 @@ export interface PetModel{
     _id: string,
     descricao: string,
     castrado: string,
-    ong: string,
+    ONG: string,
     especie: string,
     local: string,
     nome: string,
