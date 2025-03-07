@@ -3,23 +3,23 @@ import { theme } from '../utils/theme';
 
 export const PetPageContainer = styled.div`
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: start;
   padding: 20px;
+  width: 100%;
 `;
 
 // Grid responsivo
 export const PetGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(1, 1fr); // 1 coluna por padrão (para mobile)
-  gap: 20px;
-  width: 100%;
-  max-width: 1200px; // Limita a largura da página
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(
-      5,
-      1fr
-    ); // 3 colunas a partir de tablets/desktops
+  justify-content: center;
+  @media (min-width: 600px) {
+    grid-template-columns: auto-fit, minmax(220px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
   }
 `;
 
@@ -32,9 +32,10 @@ export const PetCard = styled.div`
   box-shadow: ${theme.shadows.level1};
   transition: transform 0.3s;
   background-color: ${theme.colors.onPrimaryContainer};
-  margin: 10px;
   position: relative;
-
+  @media (max-width: 600px) {
+  margin-bottom:20px
+  }
   &:hover {
     box-shadow: ${theme.shadows.level2};
   }
@@ -72,4 +73,51 @@ export const PetCardName = styled.h2`
 export const PetCardGender = styled.p`
   font-size: 1rem;
   color: #555;
+`;
+
+
+export const PetFilterContainer = styled.div`
+  width: 100%;
+  max-width: 1200px;
+  background-color: ${theme.colors.onPrimaryContainer};
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 20px;
+`;
+
+export const FilterTitle = styled.h3`
+  color: ${theme.colors.primary};
+  margin-bottom: 1rem;
+`;
+
+export const FilterForm = styled.form`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+`;
+
+export const FilterInput = styled.select`
+  flex: 2.5;
+  padding: 0.5rem;
+  border: 1px solid ${theme.colors.primary};
+  border-radius: 5px;
+`;
+
+export const FilterButton = styled.button`
+  flex: 1;
+  background-color: ${theme.colors.primary};
+  color: ${theme.colors.onPrimaryContainer};
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  &:hover {
+    background-color: ${theme.colors.primaryContainer};
+  }
+  &:active {
+    background-color: ${theme.colors.primary};
+    transform: scale(0.98);
+    transition: transform 0.3s ease;
+  }
 `;

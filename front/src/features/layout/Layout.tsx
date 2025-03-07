@@ -35,12 +35,12 @@ export default function Layout() {
   return (
     <>
       <GlobalStyle />
-      <body>
+      <>
       <Header isOpen={isOpen} setIsOpen={setIsOpen}></Header>
       <BackgroundModal onClick={()=>setIsOpen(false)}>
         <Outlet />
       </BackgroundModal>
-      </body>
+      </>
     </>
   );
 }

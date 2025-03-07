@@ -75,9 +75,9 @@ const InfoDiv = styled.div`
 `;
 
 const LocationDiv = styled.div`
+  margin-top: ${theme.sizes.xsmall};
   display: flex;
   align-items: center;
-  margin-bottom: ${theme.sizes.small};
 `;
 
 const OngDiv = styled.div`
