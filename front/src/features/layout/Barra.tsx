@@ -45,9 +45,6 @@ export const ListItem = styled.li`
   }
 `;
 
-
-
-
 export const HamburgerIcon = styled.div`
   display: none;
   cursor: pointer;
@@ -77,10 +74,8 @@ export const Navbar = styled.nav`
   padding: 0.1rem;
   background-color: ${theme.colors.onPrimaryContainer};
   color: ${theme.colors.onPrimary};
-  box-shadow: ${theme.shadows.level2};
-
-
 `;
+
 export const BackgroundModal = styled.div`
   display: flex;
   align-items: center;
@@ -92,6 +87,6 @@ export const BackgroundModal = styled.div`
   
   @media (min-width: 768px) {
     margin: 2rem;
-}
+  }
 `;
 

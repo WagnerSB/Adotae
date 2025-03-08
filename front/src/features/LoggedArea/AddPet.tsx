@@ -58,7 +58,6 @@ export default function AddPet() {
       tags,
       fotos: base64Photos,
     };
-    // console.log('data :>> ', data);
 
     // Recupera o token do localStorage
     const user = localStorage.getItem('user'); // Certifique-se de que a chave é correta
@@ -82,7 +81,6 @@ export default function AddPet() {
         navigate(-1);
       } else {
         const errorResult = await response.json();
-        // console.error('Erro:', response.status, errorResult.error);
         setErrorMessage('Erro ao cadastrar: ' + errorResult.error);
       }
     } catch (error) {
@@ -108,23 +106,24 @@ export default function AddPet() {
             >
 
 
-              <option value="Cachorro">Cachorro</option>
-              <option value="Gato">Gato</option>
+              <option value="cachorro">Cachorro</option>
+              <option value="gato">Gato</option>
+              <option value="outro">Outro</option>
             </Input>
           </div>
           <div>
             <InputLabel>Porte:</InputLabel>
             <Input as={"select"} onChange={(e) => setPorte(e.target.value)}>
-              <option value="Pequeno">Pequeno</option>
-              <option value="Medio">Medio</option>
-              <option value="Grande">Grande</option>
+              <option value="pequeno">Pequeno</option>
+              <option value="medio">Médio</option>
+              <option value="grande">Grande</option>
             </Input>
           </div>
         </div>
         <InputLabel>Sexo:</InputLabel>
         <Input as={"select"} onChange={(e) => setSexo(e.target.value)}>
-          <option value="Masculino">Masculino</option>
-          <option value="Feminino">Feminino</option>
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
         </Input>
         <InputLabel>Castrado:</InputLabel>
         <Input as={"select"} onChange={(e) => setCastrado(e.target.value)}>

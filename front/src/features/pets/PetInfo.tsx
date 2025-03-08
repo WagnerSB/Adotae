@@ -90,7 +90,7 @@ const TagsDiv = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: ${theme.sizes.small};
+  margin-top: 0;
 `;
 
 const Tag = styled.span`
@@ -160,6 +160,28 @@ const PrevButton = styled(NavButton)`
 
 const NextButton = styled(NavButton)`
   right: 10px;
+`;
+
+const CustomButton = styled.button`
+  background-color: ${theme.colors.primary};
+  color: ${theme.colors.onPrimaryContainer};
+  font-weight: bold;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: ${theme.sizes.paragraph};
+  cursor: pointer;
+  width: 92%;
+  margin-top: 1rem;
+
+  &:hover {
+    background-color: ${theme.colors.primaryContainer};
+  }
+  &:active {
+    background-color: ${theme.colors.primary};
+    transform: scale(0.98);
+    transition: transform 0.3s ease;
+  }
 `;
 
 export default function PetInfo() {
@@ -262,7 +284,7 @@ export default function PetInfo() {
             História de {capitalizeWords(pet.data?.nome)}
           </Heading>
           <CustomTypography>{pet.data?.descricao}</CustomTypography>
-          <Heading variant="h6" color="primary">
+          <Heading variant="h6" color="primary" margin="xsmall">
             Detalhes sobre {capitalizeWords(pet.data?.nome)}
           </Heading>
           <TagsDiv>
@@ -270,6 +292,7 @@ export default function PetInfo() {
               <Tag key={index}>{tag}</Tag>
             ))}
           </TagsDiv>
+          <CustomButton>Quero Adotar</CustomButton>
         </InfoDiv>
       </Main>
       {showModal && (
