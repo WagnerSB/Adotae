@@ -5,6 +5,7 @@ const colorMapper = {
   onPrimary: "#2b5600",
   primaryContainer: "#55a802",
   onPrimaryContainer: "#ffffff",
+  subYellow: "#fae526",
 
   // Cores secundárias
   secondary: "#000000",
@@ -75,6 +76,7 @@ export const theme = {
     primary: colorMapper.primary,
     primaryDark: colorMapper.primaryDark,
     onPrimary: colorMapper.onPrimary,
+    subYellow: colorMapper.subYellow,
     primaryContainer: colorMapper.primaryContainer,
     onPrimaryContainer: colorMapper.onPrimaryContainer,
     secondary: colorMapper.secondary,

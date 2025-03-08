@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 
-
 interface ListaProps {
   isOpen: boolean;
 }
@@ -25,11 +24,17 @@ export const Lista = styled.ul<ListaProps>`
   }
 `;
 
-export const ListItem = styled.li`
+interface ListItemProps {
+  active: boolean;
+}
+
+export const ListItem = styled.li<ListItemProps>`
   margin: 1rem;
   color: ${theme.colors.onPrimary};
   background-color: transparent;
   cursor: pointer;
+  font-weight: ${(props) => (props.active ? "bold" : "normal")};
+  border-bottom: ${(props) => (props.active ? `3px solid ${theme.colors.subYellow}` : "none")};
 
   &:hover {
     text-shadow: ${theme.shadows.level5};
@@ -38,9 +43,7 @@ export const ListItem = styled.li`
   @media (max-width: 768px) {
     background-color: ${theme.colors.onPrimaryContainer};
     color: ${theme.colors.onPrimary};
-
     padding: 15px 0;
-
     text-align: center;
   }
 `;
@@ -89,4 +92,3 @@ export const BackgroundModal = styled.div`
     margin: 2rem;
   }
 `;
-

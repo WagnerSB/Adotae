@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { HamburgerIcon, Lista, ListItem, Navbar } from "./Barra";
-import { useNavigate } from "react-router-dom";
 import Typography from "../utils/Typography";
 import { useAuthContext } from "../../hooks/useAuth";
 import Heading from "../utils/Heading";
 
 export default function Header({ isOpen, setIsOpen }) {
   const navigate = useNavigate();
+  // Utiliza o location para definir em qual página está para estilizar
+  const location = useLocation();
   const { user, dispatch } = useAuthContext();
 
   const handleLogout = () => {
@@ -22,12 +23,12 @@ export default function Header({ isOpen, setIsOpen }) {
   return (
     <Navbar>
       <div
-        style={{ cursor: "pointer", backgroundColor:'transparent' }}
+        style={{ cursor: "pointer", backgroundColor: "transparent" }}
         onClick={() => {
           navigate("/");
         }}
       >
-      <Heading size="large">Adote um Pet</Heading>
+        <Heading size="large">Adote um Pet</Heading>
       </div>
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>
@@ -37,6 +38,7 @@ export default function Header({ isOpen, setIsOpen }) {
       {user ? (
         <Lista isOpen={isOpen}>
           <ListItem
+          active = {location.pathname === `/${user.uuid}`}
             onClick={() => {
               setIsOpen(false);
               navigate(`${user.uuid}`);
@@ -44,42 +46,59 @@ export default function Header({ isOpen, setIsOpen }) {
           >
             Meus Pets
           </ListItem>
-          <ListItem onClick={() => {
+          <ListItem
+          active = {location.pathname === `/blog`}
+            onClick={() => {
               navigate("blog");
               setIsOpen(false);
             }}
           >
-              Blog</ListItem>
-          <ListItem
-            onClick={handleLogout}
-          >
-            Sair
+            Blog
           </ListItem>
+          <ListItem onClick={handleLogout}>Sair</ListItem>
         </Lista>
       ) : (
         <Lista isOpen={isOpen}>
-          <ListItem onClick={() => {
-              navigate("quemsomos");
-              setIsOpen(false);
-            }}
-          >
-              Quem Somos</ListItem>
-          <ListItem onClick={() => setIsOpen(false)}>Quero Adotar</ListItem>
-          <ListItem onClick={() => {
-              navigate("queroajudar");
-              setIsOpen(false);
-            }}
-          >
-              Quero Ajudar</ListItem>
-          <ListItem onClick={() => {
-              navigate("blog");
-              setIsOpen(false);
-            }}
-          >
-              Blog</ListItem>
           <ListItem
+            active={location.pathname === "/quemsomos"}
             onClick={() => {
-              navigate("signin");
+              navigate("/quemsomos");
+              setIsOpen(false);
+            }}
+          >
+            Quem Somos
+          </ListItem>
+          <ListItem
+            active={location.pathname === "/"}
+            onClick={() => {
+              navigate("/");
+              setIsOpen(false);
+            }}
+          >
+            Quero Adotar
+          </ListItem>
+          <ListItem
+            active={location.pathname === "/queroajudar"}
+            onClick={() => {
+              navigate("/queroajudar");
+              setIsOpen(false);
+            }}
+          >
+            Quero Ajudar
+          </ListItem>
+          <ListItem
+            active={location.pathname === "/blog"}
+            onClick={() => {
+              navigate("/blog");
+              setIsOpen(false);
+            }}
+          >
+            Blog
+          </ListItem>
+          <ListItem
+            active={location.pathname === "/signin"}
+            onClick={() => {
+              navigate("/signin");
               setIsOpen(false);
             }}
           >
