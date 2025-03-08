@@ -48,7 +48,7 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
     <PetCard onClick={handleCardClick}>
       <PetCardImage
         src={
-          pet.fotos && pet.fotos.length > 0
+          pet.fotos && pet.fotos.length > 0 && pet.fotos[0] != null
             ? `${pet.fotos[0]}`
             : "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"
         }
