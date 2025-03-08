@@ -12,6 +12,7 @@ import { PencilIcon } from "@heroicons/react/24/outline";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 import { useNavigate } from "react-router-dom";
+
 interface PetCardProps {
   pet: PetModel;
   editable?: boolean;
@@ -33,8 +34,18 @@ const Icon = styled(PencilIcon)`
 
 export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
   const navigate = useNavigate();
+
+  const handleCardClick = () => {
+    navigate(`../${pet._id}/pet`);
+  };
+
+  const handleEditClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigate(`${pet._id}/pet`);
+  };
+
   return (
-    <PetCard onClick={() => navigate(`${pet._id}/pet`)}>
+    <PetCard onClick={handleCardClick}>
       <PetCardImage
         src={
           pet.fotos && pet.fotos.length > 0
@@ -43,7 +54,7 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
         }
         alt={pet.nome}
       />
-      {editable && <Icon />}
+      {editable && <Icon onClick={handleEditClick} />}
       <PetCardInfo>
         <PetCardName>{capitalizeWords(pet?.nome)}</PetCardName>
         <PetCardGender>{capitalizeWords(pet?.sexo)}</PetCardGender>

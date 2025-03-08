@@ -85,7 +85,6 @@ export default function EditPet() {
       sexo,
       tags,
       fotos: allPhotos,
-      fotosParaDeletar,
       castrado
     };
 

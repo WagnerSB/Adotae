@@ -33,6 +33,12 @@ def createDocument(user_id):
         return jsonify({'error': 'Alguns campos estão faltando'}), 400
     if data['nome'] == '' or data['especie'] == '' or data['sexo'] == '' or data['porte'] == '' or data['local'] == '':
         return jsonify({'error': 'Preencha todos os campos obrigatórios (nome, espécie, sexo, porte e local)'}), 400
+    
+    campos = ['especie', 'sexo', 'porte']
+    for campo in campos:
+        if campo in data:
+            data[campo] = data[campo].lower()
+
     data['ONG'] = user_id
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201

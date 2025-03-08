@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { findAllOngPets, findAllPets, getPetByUuid, readPet } from "../api/petApi";
+import { findAllOngPets, findAllPets, getPetByUuid, readPet, searchPets } from "../api/petApi";
 import { PetModel } from "../models/pet.model";
 
 export const useFindPetByUuuid = (uuid: string) => {
@@ -27,4 +27,13 @@ export const useReadPetByUuid = (uuid: string) => {
     queryKey: ["read-pet"],
     queryFn: () => readPet(uuid)
   })
-}
+};
+
+export const useSearchPets = (filters: { especie?: string; sexo?: string; porte?: string }) => {
+  const isEmptyFilters = !filters.especie && !filters.sexo && !filters.porte;
+  return useQuery<PetModel[]>({
+    queryKey: ["search-pets", filters],
+    // Busca todos os pets se os parâmetros estiverem vazios, se não faz a busca por parâmetros
+    queryFn: () => (isEmptyFilters ? findAllPets() : searchPets(filters)),
+  });
+};
