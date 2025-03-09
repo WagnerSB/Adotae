@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { theme } from "../utils/theme";
 import { useFindPetByUuuid } from "../../hooks/usePet";
 import { MapPinIcon, HomeIcon } from "@heroicons/react/24/outline";
+import ContactModal from "./ContactModal";
 
 const Main = styled.div`
   display: grid;
@@ -188,27 +189,27 @@ export default function PetInfo() {
   const { uuid } = useParams();
   const pet = useFindPetByUuuid(String(uuid));
   const [showModal, setShowModal] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
-  const [ongName, setOngName] = useState("");
+  const [ongInfo, setOngInfo] = useState({ "name": "", "phone": "", "email": "", "instagram": "" });
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   useEffect(() => {
-    const fetchOngName = async () => {
+    const fetchOngInfo = async () => {
       if (pet.data?.ONG) {
         try {
-          const response = await fetch(`${BASE_URL}getOngName/${pet.data.ONG}`);
+          const response = await fetch(`${BASE_URL}getOngInfo/${pet.data.ONG}`);
           if (response.ok) {
             const result = await response.json();
-            setOngName(result.name);
+            setOngInfo(result);
           } else {
-            console.error("Erro ao buscar o nome da ONG");
+            console.error("Erro ao buscar as informações da ONG");
           }
         } catch (error) {
-          console.error("Erro ao buscar o nome da ONG:", error);
+          console.error("Erro ao buscar as informações da ONG:", error);
         }
       }
     };
-
-    fetchOngName();
+    fetchOngInfo();
   }, [pet.data?.ONG]);
 
   const openModal = (index) => {
@@ -219,6 +220,14 @@ export default function PetInfo() {
   const closeModal = () => {
     setShowModal(false);
     setModalImageIndex(0);
+  };
+
+  const openContactModal = () => {
+    setShowContactModal(true);
+  };
+
+  const closeContactModal = () => {
+    setShowContactModal(false);
   };
 
   const nextImage = () => {
@@ -278,7 +287,7 @@ export default function PetInfo() {
           </LocationDiv>
           <OngDiv>
             <HomeIcon height={20} width={20} color="yellow" style={{ marginRight: "0.5rem" }} />
-            <CustomTypography>{ongName}</CustomTypography>
+            <CustomTypography>{ongInfo.name}</CustomTypography>
           </OngDiv>
           <Heading variant="h6" color="primary">
             História de {capitalizeWords(pet.data?.nome)}
@@ -292,7 +301,7 @@ export default function PetInfo() {
               <Tag key={index}>{tag}</Tag>
             ))}
           </TagsDiv>
-          <CustomButton>Quero Adotar</CustomButton>
+          <CustomButton onClick={openContactModal}>Quero Adotar</CustomButton>
         </InfoDiv>
       </Main>
       {showModal && (
@@ -303,6 +312,14 @@ export default function PetInfo() {
           <NextButton onClick={(e) => { e.stopPropagation(); nextImage(); }}>&#10095;</NextButton>
         </Modal>
       )}
+      <ContactModal
+        show={showContactModal}
+        onClose={closeContactModal}
+        ongName={ongInfo.name}
+        whatsapp={ongInfo.phone}
+        instagram={ongInfo.instagram}
+        email={ongInfo.email}
+      />
     </StyledSimplePage>
   );
 }

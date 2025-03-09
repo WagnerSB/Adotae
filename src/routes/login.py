@@ -95,6 +95,7 @@ def register():
     
     website = data.get('website')
     instagram = data.get('instagram')
+    phone = data.get('phone')
 
     if users.find_one({'email': email}):
         return jsonify({'error': 'Usuário já existe'}), 400
@@ -120,6 +121,7 @@ def register():
         'responsavel': responsavel,
         'cep': cep,
         'address': address,
+        'phone':phone,
         'verified': False
     }
     
@@ -151,5 +153,4 @@ def login():
     ong_name = user['ong_name']
     ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
-    # print("AAAAAA")
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
