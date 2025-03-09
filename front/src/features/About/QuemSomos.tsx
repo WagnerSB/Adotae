@@ -99,7 +99,6 @@ export default function quemSomos() {
         const result = await response.json();
         setOngsInfo(result.documents);
         setTotalDocuments(result.total_documents);
-        console.log("Docs: "+totalDocuments)
       } else {
         console.error("Erro ao buscar as informações da ONG");
       }

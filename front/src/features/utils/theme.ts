@@ -63,6 +63,7 @@ export const theme = {
     none: "0rem",
     xsmall: "0.75rem",
     small: "1rem",
+    xmedium: "1.25rem",
     medium: "1.5rem",
     large: "1.75rem",
     xlarge: "2rem",

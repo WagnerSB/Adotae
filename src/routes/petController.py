@@ -285,7 +285,8 @@ def getAllOngs():
             'name': doc.get('ong_name'),
             'email': (doc.get('email') or 'Não informado'),
             'instagram': (doc.get('instagram') or 'Não informado'),
-            'phone': (doc.get('phone') or 'Não informado')
+            'phone': (doc.get('phone') or 'Não informado'),
+            'address': (doc.get('address') or 'Não informado'),
         }, documents)
     )
 
