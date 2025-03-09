@@ -14,7 +14,6 @@ export const PetPageContainer = styled.div`
 export const PetGrid = styled.div`
   justify-content: center;
   @media (min-width: 600px) {
-    grid-template-columns: auto-fit, minmax(220px, 1fr));
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;

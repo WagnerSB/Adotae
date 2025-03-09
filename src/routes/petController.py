@@ -266,3 +266,32 @@ def ongName(ong_id):
         })
     else:
         return jsonify({'error': 'ONG não encontrada'}), 404
+    
+@rotasPetController.route('/getAllOngs', methods=['GET'])
+def getAllOngs():
+    page = int(request.args.get('page', 1))
+    per_page = int(request.args.get('per_page', 3))
+
+    # Obter o total de documentos para calcular a paginação
+    total_documents = db['ONGs'].count_documents({})
+
+    # Calcular o número de documentos a serem pulados
+    skip = (page - 1) * per_page
+
+    documents = db['ONGs'].find({}).skip(skip).limit(per_page)
+
+    documents_list = list(
+        map(lambda doc: {
+            'name': doc.get('ong_name'),
+            'email': (doc.get('email') or 'Não informado'),
+            'instagram': (doc.get('instagram') or 'Não informado'),
+            'phone': (doc.get('phone') or 'Não informado')
+        }, documents)
+    )
+
+    return jsonify({
+        'total_documents': total_documents,
+        'page': page,
+        'per_page': per_page,
+        'documents': documents_list
+    })
