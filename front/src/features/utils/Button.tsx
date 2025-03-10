@@ -1,6 +1,34 @@
 import styled from "styled-components";
 import { theme } from "./theme";
 
+export const PaginationButton = styled.button`
+  display:flex;
+  justify-content: center;
+  background-color: ${theme.colors.primary};
+  color: ${theme.colors.onPrimaryContainer};
+  font-weight: bold;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: ${theme.sizes.paragraph};
+  cursor: pointer;
+  margin: 0 1rem;
+
+  &:hover {
+    background-color: ${theme.colors.primaryContainer};
+  }
+  &:active {
+    background-color: ${theme.colors.primary};
+    transform: scale(0.98);
+    transition: transform 0.3s ease;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
 interface ButtonProps {
   variant?: "filled" | "outlined" | "disabled";
   colorType?: "primary" | "secondary" | "tertiary";

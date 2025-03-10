@@ -3,10 +3,11 @@ import Heading from "../utils/Heading";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 import { FaInstagram,  FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { PaginationButton } from '../utils/Button';
 
 const CustomTypography = styled.p`
   font-size: ${theme.sizes.paragraph};
-  margin: ${theme.sizes.small};
+  margin-top: ${theme.sizes.xsmall};
 `;
 
 const PageDiv = styled.div`
@@ -85,33 +86,6 @@ const OngName = styled.p`
   margin: 0.4rem 0;
 `;
 
-const PaginationButton = styled.button`
-  display:flex;
-  background-color: ${theme.colors.primary};
-  color: ${theme.colors.onPrimaryContainer};
-  font-weight: bold;
-  padding: 0.7rem 1rem;
-  border: none;
-  border-radius: 8px;
-  font-size: ${theme.sizes.paragraph};
-  cursor: pointer;
-  margin: 0 1rem;
-
-  &:hover {
-    background-color: ${theme.colors.primaryContainer};
-  }
-  &:active {
-    background-color: ${theme.colors.primary};
-    transform: scale(0.98);
-    transition: transform 0.3s ease;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-`;
-
 export default function QueroAjudar() {
   const [ongsInfo, setOngsInfo] = useState([{ "name": "", "phone": "", "email": "", "instagram": "" , "address": ""}]);
   const [page, setPage] = useState(1);
@@ -146,9 +120,9 @@ export default function QueroAjudar() {
   };
 
   return (
-    <PageDiv title='Quem somos?'>
+    <PageDiv>
       <Heading color="primary" margin="none">Você sabia que a Adote um Pet aceita doações?</Heading>
-      <CustomTypography>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex.</CustomTypography>
+      <CustomTypography style={{ marginBottom: theme.sizes.medium }}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex.</CustomTypography>
       <Heading size='xmedium' color="primary" margin="none">O que posso doar?</Heading>
       <CustomList>
         <li>Ração, sachês e petiscos</li>
