@@ -52,8 +52,12 @@ def searchDocuments():
     # Extrair parâmetros de consulta da URL
     page = int(request.args.get('page', 1))  # Página atual, padrão 1
     per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
+    ong = request.args.get('ong')
 
     query = {}
+    if ong:
+        query['ong'] = ong
+
     # Obter o total de documentos para calcular a paginação
     total_documents = collection.count_documents(query)
 

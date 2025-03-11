@@ -41,7 +41,6 @@ export default function Header({ isOpen, setIsOpen }) {
           active = {location.pathname === `/${user.uuid}/editar-pet`}
             onClick={() => {
               setIsOpen(false);
-              // navigate(`${user.uuid}`);
               navigate(`${user.uuid}/editar-pet`);
             }}
           >
@@ -50,13 +49,22 @@ export default function Header({ isOpen, setIsOpen }) {
           <ListItem
           active = {location.pathname === `/blog`}
             onClick={() => {
-              navigate("blog");
               setIsOpen(false);
+              navigate("blog");
             }}
           >
             Blog
           </ListItem>
-          <ListItem onClick={handleLogout}>Sair</ListItem>
+          <ListItem
+          active = {location.pathname === `/${user.uuid}/editar-post`}
+            onClick={() => {
+              setIsOpen(false);
+              navigate(`${user.uuid}/editar-post`);
+            }}
+          >
+            Meus Posts
+          </ListItem>
+          <ListItem active={false} onClick={handleLogout}>Sair</ListItem>
         </Lista>
       ) : (
         <Lista isOpen={isOpen}>

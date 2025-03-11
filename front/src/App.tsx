@@ -19,6 +19,7 @@ import QuemSomos from "./features/About/QuemSomos";
 import QueroAjudar from "./features/About/QueroAjudar";
 import AddBlogPost from "./features/blog/AddBlogPost";
 import EditBlogPost from "./features/blog/EditBlogPost";
+import OngBlog from "./features/blog/OngBlog";
 
 function App() {
   const { user } = useAuthContext();
@@ -37,6 +38,9 @@ function App() {
         { path: "/:uuid/novo-pet", element: <AddPet /> },
         { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
         { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
+        
+        { path: "/:uuid/editar-post", element: <OngBlog /> },
+
         {path: "/:uuid/pet", element: <PetInfo/>},
         { path: "/:uuid/novo-post", element: <AddBlogPost /> },
         { path: "/:uuid/editar-post", element: <EditBlogPost /> },
