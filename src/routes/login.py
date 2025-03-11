@@ -66,6 +66,21 @@ def hash_password(password):
 def check_password(stored_password, provided_password):
     return bcrypt.checkpw(provided_password.encode('utf-8'), stored_password)
 
+def onlyNumbers(content):
+    return re.sub('[^0-9]', '', content)
+
+def validateCNPJ(cnpj):
+    cnpj = onlyNumbers(cnpj)
+    if len(cnpj) != 14:
+        return False
+    return True
+
+def validateCEP(cep):
+    cep = onlyNumbers(cep)
+    if len(cep) != 8:
+        return False
+    return True
+
 def generate_token(user_id):
     expiration = datetime.datetime.utcnow() + datetime.timedelta(hours=1)
     token = jwt.encode({'user_id': user_id, 'exp': expiration}, SECRET_KEY, algorithm='HS256')
@@ -88,14 +103,26 @@ def register():
     password = data.get('password')
 
     ong_name = data.get('ong_name')
-    cnpj = data.get('cnpj')
+    cnpj = onlyNumbers(data.get('cnpj'))
     responsavel = data.get('responsavel')
-    cep = data.get('cep')
+    cep = onlyNumbers(data.get('cep'))
     address = data.get('address')
     
     website = data.get('website')
     instagram = data.get('instagram')
-    phone = data.get('phone')
+    phone = onlyNumbers(data.get('phone'))
+
+    if ong_name is None or ong_name == '':
+        return jsonify({'error': 'Nome da ONG não informado'}), 400
+
+    if responsavel is None or responsavel == '':
+        return jsonify({'error': 'Nome do responsável não informado'}), 400
+
+    if validateCEP(cep) == False:
+        return jsonify({'error': 'CEP inválido ou não informado'}), 400
+
+    if address is None or address == '':
+        return jsonify({'error': 'Endereço não informado'}), 400
 
     if users.find_one({'email': email}):
         return jsonify({'error': 'Usuário já existe'}), 400
@@ -108,7 +135,10 @@ def register():
     if check_password_strength(password) == False:
         return jsonify({'error': 'Senha fraca'}), 400
     
-    if users.find_one({'cnpj': cnpj}) or len(cnpj) < 14:
+    if users.find_one({'cnpj': cnpj}):
+        return jsonify({'error': 'CNPJ já utilizado'}), 400
+
+    if validateCNPJ(cnpj) == False:
         return jsonify({'error': 'CNPJ inválido'}), 400
     
     hashed_password = hash_password(password)
