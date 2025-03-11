@@ -37,7 +37,7 @@ export default function EditPet() {
       setTags(pet.tags || []);
       setDescricao(pet.descricao);
       setCastrado(pet.castrado);
-      setFotosBase64(pet.fotos)
+      setFotosBase64(pet.fotos || [])
     }
   }, [pet]);
   const handleFotosChange = (event) => {

@@ -153,6 +153,11 @@ const BlogPost = ({ image, title, date, text }) => {
   );
 };
 
+function stripHtml(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.body.textContent || "";
+}
+
 export default function Blog() {
   const [posts, setPosts] = useState([{"title": "", "content": "", "createdAt": "", "photo": ""}]);
   const [page, setPage] = useState(1);
@@ -187,7 +192,7 @@ export default function Blog() {
           image={post.photo || defaultImage}
           title={post.title}
           date={post.createdAt}
-          text={post.content}
+          text={stripHtml(post.content)}
         />
       ))}
     </PageDiv>

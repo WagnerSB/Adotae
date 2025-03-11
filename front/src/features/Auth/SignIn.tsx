@@ -71,7 +71,7 @@ const SignIn: React.FC = () => {
         />
         {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>
-        <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Esqueci minha senha</Button>
+        <Button style={{ width: "100%", marginTop: theme.sizes.medium , marginBottom: theme.sizes.small}}>Esqueci minha senha</Button>
         <p>
           Ainda não tem login? <a href="/signup">Faça seu cadastro</a>
         </p>
