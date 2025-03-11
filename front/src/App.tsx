@@ -17,6 +17,8 @@ import OngPetsPage from "./features/pets/OngPetPage";
 
 import QuemSomos from "./features/About/QuemSomos";
 import QueroAjudar from "./features/About/QueroAjudar";
+import AddBlogPost from "./features/blog/AddBlogPost";
+import EditBlogPost from "./features/blog/EditBlogPost";
 
 function App() {
   const { user } = useAuthContext();
@@ -36,7 +38,9 @@ function App() {
         { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
         { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
         {path: "/:uuid/pet", element: <PetInfo/>},
-
+        { path: "/:uuid/novo-post", element: <AddBlogPost /> },
+        { path: "/:uuid/editar-post", element: <EditBlogPost /> },
+        
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},
         

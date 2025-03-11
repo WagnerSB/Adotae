@@ -72,6 +72,7 @@ export default function Main() {
             color={theme.colors.onSurface}
           />
         }
+        onClick={() => navigate("novo-post")}
       />
       <CardLabel
         label="Editar postagens"
@@ -81,6 +82,7 @@ export default function Main() {
             color={theme.colors.onSurface}
           />
         }
+        onClick={() => navigate("editar-post")}
       />
     </SimplePage>
   );
