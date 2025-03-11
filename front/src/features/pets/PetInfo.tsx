@@ -282,11 +282,11 @@ export default function PetInfo() {
               capitalizeWords(pet.data?.porte)}
           </Heading>
           <LocationDiv>
-            <MapPinIcon height={20} width={20} color="yellow" style={{ marginRight: "0.5rem" }} />
+            <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
             <CustomTypography>{pet.data?.local}</CustomTypography>
           </LocationDiv>
           <OngDiv>
-            <HomeIcon height={20} width={20} color="yellow" style={{ marginRight: "0.5rem" }} />
+            <HomeIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
             <CustomTypography>{ongInfo.name}</CustomTypography>
           </OngDiv>
           <Heading variant="h6" color="primary">
