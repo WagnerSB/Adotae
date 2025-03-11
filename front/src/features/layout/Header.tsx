@@ -38,10 +38,11 @@ export default function Header({ isOpen, setIsOpen }) {
       {user ? (
         <Lista isOpen={isOpen}>
           <ListItem
-          active = {location.pathname === `/${user.uuid}`}
+          active = {location.pathname === `/${user.uuid}/editar-pet`}
             onClick={() => {
               setIsOpen(false);
-              navigate(`${user.uuid}`);
+              // navigate(`${user.uuid}`);
+              navigate(`${user.uuid}/editar-pet`);
             }}
           >
             Meus Pets
