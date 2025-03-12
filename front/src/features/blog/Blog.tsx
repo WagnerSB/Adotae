@@ -22,7 +22,7 @@ function stripHtml(html) {
 }
 
 export default function Blog() {
-  const [posts, setPosts] = useState([{"title": "", "content": "", "createdAt": "", "photo": ""}]);
+  const [posts, setPosts] = useState([{"_id": "", "title": "", "content": "", "createdAt": "", "photo": ""}]);
   const [page, setPage] = useState(1);
   const [totalDocuments, setTotalDocuments] = useState(0);
   const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -52,6 +52,7 @@ export default function Blog() {
       {posts.map((post, index)=>(
         <BlogPost 
           key={index}
+          id = {post._id}
           image={post.photo || defaultImage}
           title={post.title}
           date={post.createdAt}

@@ -20,6 +20,7 @@ import QueroAjudar from "./features/About/QueroAjudar";
 import AddBlogPost from "./features/blog/AddBlogPost";
 import EditBlogPost from "./features/blog/EditBlogPost";
 import OngBlog from "./features/blog/OngBlog";
+import ViewPost from "./features/blog/ViewPost";
 
 function App() {
   const { user } = useAuthContext();
@@ -42,6 +43,7 @@ function App() {
         { path: "/:uuid/editar-post", element: <OngBlog /> },
 
         {path: "/:uuid/pet", element: <PetInfo/>},
+        { path: "blog/visualizar-postagem/:id", element: <ViewPost /> },
         { path: "/:uuid/novo-post", element: <AddBlogPost /> },
         { path: "/:uuid/editar-post", element: <EditBlogPost /> },
         

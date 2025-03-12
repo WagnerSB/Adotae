@@ -129,8 +129,12 @@ const BlogPost = ({ id, image, title, date, text, editable = false }) => {
     navigate(`${id}`);
   };
 
+  const handleViewClick = () => {
+    navigate(`../blog/visualizar-postagem/${id}`);
+  };
+
   return (
-    <BlogBox>
+    <BlogBox onClick={handleViewClick}>
       {editable && <Icon onClick={handleEditClick} />}
       {windowWidth > 600 ? (
         <>
