@@ -29,7 +29,7 @@ def mongoToJson(document):
 def createDocument(user_id):
     created_at = datetime.datetime.now()
     data = request.json
-    data['ONG'] = user_id
+    data['ong'] = user_id
     data['createdAt'] = created_at
     data['updatedAt'] = created_at
     result = collection.insert_one(data)
@@ -83,7 +83,7 @@ def searchDocuments():
 @token_required
 def updateDocument(user_id, id):
     data = request.json
-    data['ONG'] = user_id
+    data['ong'] = user_id
     updated_at = datetime.datetime.now()
     data['updatedAt'] = updated_at
 
@@ -95,7 +95,7 @@ def updateDocument(user_id, id):
         return jsonify({'error': 'Document not found'}), 404
 
     # Verifica se o user_id corresponde ao autor do documento
-    if user_id != document.get('ONG'):
+    if user_id != document.get('ong'):
         return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
 
     # Faz o update caso o user_id seja o mesmo
@@ -118,7 +118,7 @@ def deleteDocument(user_id, id):
         return jsonify({'error': 'Document not found'}), 404
 
     # Verifica se o user_id corresponde ao autor do documento
-    if user_id != document.get('ONG'):
+    if user_id != document.get('ong'):
         return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
 
     # Deleta o documento caso o user_id seja o mesmo

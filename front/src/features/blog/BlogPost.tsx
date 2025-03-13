@@ -83,7 +83,8 @@ const BlogText = styled.p`
 
 const BlogImage = styled.img`
   height: 9rem;
-  width: 12rem;
+  width: auto;
+  aspect-ratio:1.5;
   object-fit: cover;
   border-radius: 6px;
   margin-right: 1rem;
