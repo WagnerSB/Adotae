@@ -45,7 +45,7 @@ function App() {
         {path: "/:uuid/pet", element: <PetInfo/>},
         { path: "blog/visualizar-postagem/:id", element: <ViewPost /> },
         { path: "/:uuid/novo-post", element: <AddBlogPost /> },
-        { path: "/:uuid/editar-post", element: <EditBlogPost /> },
+        { path: "/:uuid/editar-post/:postUuid", element: <EditBlogPost /> },
         
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},

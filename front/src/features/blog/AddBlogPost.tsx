@@ -36,11 +36,6 @@ const Button = styled.button`
 
 export default function AddBlogPost() {
   const editorRef = useRef(null);
-  const log = () => {
-    if (editorRef.current) {
-      console.log(editorRef.current.getContent());
-    }
-  };
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const navigate = useNavigate();
@@ -58,7 +53,6 @@ export default function AddBlogPost() {
     const post = { title, content };
 
     try {
-      console.dir(post);
       const response = await fetch(`${BASE_URL}createBlog`, {
         method: 'POST',
         headers: {
@@ -97,13 +91,8 @@ export default function AddBlogPost() {
             height: 600,
             menubar: 'edit insert format tools table help',
             language: 'pt_BR',
-            plugins: 'preview importcss searchreplace autolink autosave save directionality visualblocks visualchars fullscreen image link media table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons accordion',
-            toolbar: 'undo redo | save | accordion | blocks fontfamily fontsizeinput | bold italic underline strikethrough forecolor backcolor | align numlist bullist | link image | table media | lineheight outdent indent | removeformat | charmap emoticons | fullscreen preview',
-            autosave_ask_before_unload: true,
-            autosave_interval: '30s',
-            autosave_prefix: '{path}{query}-{id}-',
-            autosave_restore_when_empty: false,
-            autosave_retention: '2m',
+            plugins: 'preview importcss searchreplace autolink directionality visualblocks visualchars fullscreen image link media table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons accordion',
+            toolbar: 'undo redo | accordion | blocks fontfamily fontsizeinput | bold italic underline strikethrough forecolor backcolor | align numlist bullist | link image | table media | lineheight outdent indent | removeformat | charmap emoticons | fullscreen preview',
             image_advtab: true,
             promotion: false,
             branding: false,
