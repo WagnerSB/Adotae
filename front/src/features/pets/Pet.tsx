@@ -8,7 +8,7 @@ import {
   PetCardName,
 } from "./PetComponents";
 import { capitalizeWords } from './PetInfo';
-import { PencilIcon } from "@heroicons/react/24/outline";
+import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
 import { useNavigate } from "react-router-dom";
@@ -29,11 +29,31 @@ const Icon = styled(PencilIcon)`
   top: 10px;
   right: 10px;
   border: ${theme.borders.rounded};
-  box-shadow: ${theme.shadows.level1};
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
+
+const DeleteIcon = styled(TrashIcon)`
+  cursor: pointer;
+  height: 1.5rem;
+  width: 1.5rem;
+  padding: 0.3rem;
+  color: ${theme.colors.error};
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border: ${theme.borders.rounded};
+  background-color: ${theme.colors.onPrimaryContainer};
+  border-color:  ${theme.colors.error};
+  &:hover {
+    transform: scale(1.1);
+  }
+  `;
 
 export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
   const navigate = useNavigate();
+  const BASE_URL = import.meta.env.VITE_BASE_URL;
 
   const handleCardClick = () => {
     navigate(`../${pet._id}/pet`);
@@ -42,6 +62,35 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
   const handleEditClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     navigate(`${pet._id}/pet`);
+  };
+
+  const handleDeleteClick = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const confirmDelete = window.confirm("Tem certeza que deseja excluir este PET? Essa ação não poderá ser desfeita!");
+    if (confirmDelete) {
+      try {
+        const user = localStorage.getItem('user');
+        const parsedUser = JSON.parse(user);
+        const token = parsedUser.token;
+
+        const response = await fetch(`${BASE_URL}delete/${pet._id}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-access-token': token
+          }
+        });
+
+        if (response.ok) {
+          navigate(0);
+        } else {
+          console.error('Erro ao excluir a postagem');
+        }
+
+      } catch (error) {
+        console.error('Erro ao excluir a postagem: ', error);
+      }
+    }
   };
 
   return (
@@ -55,6 +104,7 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
         alt={pet.nome}
       />
       {editable && <Icon onClick={handleEditClick} />}
+      {editable && <DeleteIcon onClick={handleDeleteClick} />}
       <PetCardInfo>
         <PetCardName>{capitalizeWords(pet?.nome)}</PetCardName>
         <PetCardGender>{capitalizeWords(pet?.sexo)}</PetCardGender>

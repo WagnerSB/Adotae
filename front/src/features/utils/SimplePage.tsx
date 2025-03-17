@@ -59,7 +59,8 @@ export default function SimplePage({
             alignItems: "center", // Centraliza verticalmente os itens
             gap: "1rem",
             marginBottom: theme.sizes.xsmall,
-            border: theme.borders.rounded,
+            border: `1px solid ${theme.colors.outline};`,
+            borderRadius: '4px'
           }}
         >
           <BackButton onClick={() => navigate(-1)}>
