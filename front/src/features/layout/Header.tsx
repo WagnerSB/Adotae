@@ -36,9 +36,9 @@ export default function Header({ isOpen, setIsOpen }) {
         <div></div>
       </HamburgerIcon>
       {user ? (
-        <Lista isOpen={isOpen}>
+        <Lista $isOpen={isOpen}>
           <ListItem
-          active = {location.pathname === `/${user.uuid}/editar-pet`}
+          $active = {location.pathname === `/${user.uuid}/editar-pet`}
             onClick={() => {
               setIsOpen(false);
               navigate(`${user.uuid}/editar-pet`);
@@ -56,7 +56,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Blog
           </ListItem>
           <ListItem
-          active = {location.pathname === `/${user.uuid}/editar-post`}
+          $active = {location.pathname === `/${user.uuid}/editar-post`}
             onClick={() => {
               setIsOpen(false);
               navigate(`${user.uuid}/editar-post`);
@@ -64,12 +64,13 @@ export default function Header({ isOpen, setIsOpen }) {
           >
             Meus Posts
           </ListItem>
-          <ListItem active={false} onClick={handleLogout}>Sair</ListItem>
+          <ListItem 
+          $active={false} onClick={handleLogout}>Sair</ListItem>
         </Lista>
       ) : (
-        <Lista isOpen={isOpen}>
+        <Lista $isOpen={isOpen}>
           <ListItem
-            active={location.pathname === "/quemsomos"}
+            $active={location.pathname === "/quemsomos"}
             onClick={() => {
               navigate("/quemsomos");
               setIsOpen(false);
@@ -78,7 +79,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Quem Somos
           </ListItem>
           <ListItem
-            active={location.pathname === "/"}
+            $active={location.pathname === "/"}
             onClick={() => {
               navigate("/");
               setIsOpen(false);
@@ -87,7 +88,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Quero Adotar
           </ListItem>
           <ListItem
-            active={location.pathname === "/queroajudar"}
+            $active={location.pathname === "/queroajudar"}
             onClick={() => {
               navigate("/queroajudar");
               setIsOpen(false);
@@ -96,7 +97,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Quero Ajudar
           </ListItem>
           <ListItem
-            active={location.pathname === "/blog"}
+            $active={location.pathname === "/blog"}
             onClick={() => {
               navigate("/blog");
               setIsOpen(false);
@@ -105,7 +106,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Blog
           </ListItem>
           <ListItem
-            active={location.pathname === "/signin"}
+            $active={location.pathname === "/signin"}
             onClick={() => {
               navigate("/signin");
               setIsOpen(false);

@@ -21,6 +21,7 @@ const AddPetCard = styled.div`
   cursor: pointer;
   transition: transform 0.3s;
   margin-top: 2rem;
+  margin-bottom: 2rem;
   &:hover {
     transform: scale(1.05);
   }

@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { theme } from "../utils/theme";
 
 interface ListaProps {
-  isOpen: boolean;
+  $isOpen: boolean;
 }
 
 export const Lista = styled.ul<ListaProps>`
@@ -14,7 +14,7 @@ export const Lista = styled.ul<ListaProps>`
   background-color: transparent;
 
   @media (max-width: 768px) {
-    display: ${(props) => (props.isOpen ? "block" : "none")};
+    display: ${(props) => (props.$isOpen ? "block" : "none")};
     position: absolute;
     top: 70px;
     left: 0;
@@ -25,7 +25,7 @@ export const Lista = styled.ul<ListaProps>`
 `;
 
 interface ListItemProps {
-  active: boolean;
+  $active: boolean;
 }
 
 export const ListItem = styled.li<ListItemProps>`
@@ -33,8 +33,8 @@ export const ListItem = styled.li<ListItemProps>`
   color: ${theme.colors.onPrimary};
   background-color: transparent;
   cursor: pointer;
-  font-weight: ${(props) => (props.active ? "bold" : "normal")};
-  border-bottom: ${(props) => (props.active ? `3px solid ${theme.colors.subYellow}` : "none")};
+  font-weight: ${(props) => (props.$active ? "bold" : "normal")};
+  border-bottom: ${(props) => (props.$active ? `3px solid ${theme.colors.subYellow}` : "none")};
 
   &:hover {
     text-shadow: ${theme.shadows.level5};
