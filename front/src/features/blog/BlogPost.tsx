@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { styled } from "styled-components";
 import { theme } from "../utils/theme";
 import Heading from "../utils/Heading";
-import { PencilIcon } from "@heroicons/react/24/outline";
+import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
 
 const BlogBox = styled.div`
@@ -57,6 +57,7 @@ const BlogTitle = styled.h2`
   font-size: ${theme.sizes.medium};
   margin: 0;
   color: ${theme.colors.primary};
+  cursor: pointer;
 `;
 
 const BlogDate = styled.p`
@@ -88,6 +89,7 @@ const BlogImage = styled.img`
   object-fit: cover;
   border-radius: 6px;
   margin-right: 1rem;
+  cursor: pointer;
 `;
 
 const Icon = styled(PencilIcon)`
@@ -101,8 +103,27 @@ const Icon = styled(PencilIcon)`
   top: 10px;
   right: 10px;
   border: ${theme.borders.rounded};
-  box-shadow: ${theme.shadows.level1};
+  &:hover {
+    transform: scale(1.1);
+    }
+  
 `;
+
+const DeleteIcon = styled(TrashIcon)`
+  cursor: pointer;
+  height: 1.5rem;
+  width: 1.5rem;
+  padding: 0.3rem;
+  color: ${theme.colors.error};
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border: ${theme.borders.rounded};
+  border-color:  ${theme.colors.error};
+  &:hover {
+    transform: scale(1.1);
+  }
+  `;
 
 // Time stamp para data ex: 2024-10-15T14:37:42.105+00:00 -> 15 de outubro de 2024
 function formatDate(dateString: string | Date) {
@@ -113,6 +134,7 @@ function formatDate(dateString: string | Date) {
 const BlogPost = ({ id, image, title, date, text, editable = false }) => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const navigate = useNavigate();
+  const BASE_URL = import.meta.env.VITE_BASE_URL;
 
   useEffect(() => {
     const handleResize = () => {
@@ -130,18 +152,50 @@ const BlogPost = ({ id, image, title, date, text, editable = false }) => {
     navigate(`${id}`);
   };
 
+  const handleDeleteClick = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const confirmDelete = window.confirm("Tem certeza que deseja excluir esta postagem? Essa ação não poderá ser desfeita!");
+    if(confirmDelete) {
+      try {
+        const user = localStorage.getItem('user');
+        const parsedUser = JSON.parse(user);
+        const token = parsedUser.token;
+
+        const response = await fetch(`${BASE_URL}deleteBlog/${id}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-access-token': token
+          }
+        });
+
+        if (response.ok) {
+          navigate(0);
+        } else {
+          console.error('Erro ao excluir a postagem');
+        }
+
+      } catch (error) {
+        console.error('Erro ao excluir a postagem: ', error);
+      }
+    }
+
+
+  } 
+
   const handleViewClick = () => {
     navigate(`../blog/visualizar-postagem/${id}`);
   };
 
   return (
-    <BlogBox onClick={handleViewClick}>
+    <BlogBox>
       {editable && <Icon onClick={handleEditClick} />}
+      {editable && <DeleteIcon onClick={handleDeleteClick} />}
       {windowWidth > 600 ? (
         <>
-          <BlogImage src={image} alt={title} />
+          <BlogImage src={image} alt={title} onClick={handleViewClick}/>
           <BlogContent>
-            <Heading size="xmedium" color="primary" margin="none" style={{ textAlign: 'justify' }}>
+            <Heading size="xmedium" color="primary" margin="none" style={{ textAlign: 'justify', cursor: 'pointer' } }onClick={handleViewClick}>
               {title}
             </Heading>
             <BlogDate>{formatDate(date)}</BlogDate>
@@ -151,7 +205,7 @@ const BlogPost = ({ id, image, title, date, text, editable = false }) => {
       ) : (
         <>
           <BlogHeader>
-            <BlogImage src={image} alt={title} />
+            <BlogImage src={image} alt={title} onClick={handleViewClick}/>
             <BlogTitleDate>
               <BlogTitle>{title}</BlogTitle>
               <BlogDate>{formatDate(date)}</BlogDate>
