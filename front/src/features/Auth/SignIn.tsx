@@ -35,7 +35,7 @@ const SignIn: React.FC = () => {
       {
         onSuccess: (data) => {
           if (data && data.uuid) {
-            navigate(`/${data.uuid}`);
+            navigate(`/`);
             dispatch({ type: "LOGIN", payload: data });
           } else {
             setErrorMessage("Unexpected response from server");
@@ -73,7 +73,7 @@ const SignIn: React.FC = () => {
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>
         <Button style={{ width: "100%", marginTop: theme.sizes.medium , marginBottom: theme.sizes.small}}>Esqueci minha senha</Button>
         <p>
-          Ainda não tem login? <a href="/signup">Faça seu cadastro</a>
+          Ainda não tem login? <u><b><a href="/signup">Faça seu cadastro</a></b></u>
         </p>
       </form>
     </BackgroundModal>

@@ -34,10 +34,18 @@ const Button = styled.button`
   }
 `;
 
+const Label = styled.label`
+  font-size: 0.8rem;
+  color: #000;
+  display: block;
+  margin-bottom: 0;
+`;
+
 export default function AddBlogPost() {
   const editorRef = useRef(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [photo, setPhoto] = useState('');
   const navigate = useNavigate();
   const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -45,12 +53,28 @@ export default function AddBlogPost() {
     setContent(content);
   };
 
+  const handleFotosChange = (event) => {
+    const file = event.target.files[0];
+    
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const foto = String(reader.result);
+        setPhoto(foto);
+      };
+      reader.onerror = (error) => {
+        console.error("Erro ao ler o arquivo:", error);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const user = localStorage.getItem('user');
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
-    const post = { title, content };
+    const post = { title, content, photo};
 
     try {
       const response = await fetch(`${BASE_URL}createBlog`, {
@@ -63,7 +87,7 @@ export default function AddBlogPost() {
       });
 
       if (response.ok) {
-        navigate('/blog');
+        navigate(-1);
       } else {
         console.error('Erro ao adicionar a postagem');
       }
@@ -81,6 +105,13 @@ export default function AddBlogPost() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
+        />
+        <Label htmlFor="file-upload">Insira aqui a foto que aparecerá junto ao título (opcional):</Label>
+        <Input
+          type="file"
+          id="file-upload"
+          onChange={handleFotosChange}
+          accept="image/*"
         />
         <Editor
           tinymceScriptSrc='/tinymce/tinymce.min.js'

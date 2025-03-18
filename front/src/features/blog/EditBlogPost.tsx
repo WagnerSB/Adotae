@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import SimplePage from '../utils/SimplePage';
 import { Editor } from '@tinymce/tinymce-react';
+import { TrashIcon } from "@heroicons/react/24/outline";
 import styled from 'styled-components';
 import { theme } from '../utils/theme';
 
@@ -34,16 +35,40 @@ const Button = styled.button`
   }
 `;
 
-export default function AddBlogPost() {
+const Label = styled.label`
+  font-size: 0.8rem;
+  color: #000;
+  display: block;
+  margin-bottom: 0;
+`;
+
+export default function EditBlogPost() {
   const { postUuid } = useParams();
   const editorRef = useRef(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [previousContent, setPrevivousContent] = useState('');
+  const [photo, setPhoto] = useState('');
+  const [photoToDelete, setPhotoToDelete] = useState(false);
+  const [newPhoto, setNewPhoto] = useState('');
   const navigate = useNavigate();
   const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-  const readBlogPost = async (postUUID : string | undefined) => {
+  const handleFotosChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setNewPhoto(reader.result);
+      };
+      reader.onerror = (error) => {
+        console.error('Erro ao ler o arquivo:', error);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const readBlogPost = async (postUUID: string | undefined) => {
     try {
       const response = await fetch(`${BASE_URL}readBlog/${postUUID}`, {
         method: 'GET',
@@ -56,7 +81,8 @@ export default function AddBlogPost() {
         const result = await response.json();
         setTitle(result.title);
         setPrevivousContent(result.content);
-        
+        setPhoto(result.photo);
+
       } else {
         console.error('Erro ao editar a postagem');
       }
@@ -68,18 +94,18 @@ export default function AddBlogPost() {
   const handleEditorChange = (content) => {
     setContent(content);
   };
-  
-  useEffect(()=>{
+
+  useEffect(() => {
     readBlogPost(postUuid);
-  },[]);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const user = localStorage.getItem('user');
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
-    const post = { title, content };
-    
+    const post = { title, content, photo: newPhoto || (photoToDelete ? null : photo) };
+
     try {
       const response = await fetch(`${BASE_URL}updateBlog/${postUuid}`, {
         method: 'PUT',
@@ -97,7 +123,7 @@ export default function AddBlogPost() {
       }
     } catch (error) {
       console.error('Erro ao buscar a postagem:', error);
-    }    
+    }
   };
 
   return (
@@ -110,11 +136,46 @@ export default function AddBlogPost() {
           onChange={(e) => setTitle(e.target.value)}
           required
         />
+        {photo && !photoToDelete && (
+          <div style={{ position: 'relative', width: '14rem', height: '14rem' }}>
+            <img src={photo} alt="Pet" style={{ width: 'auto', height: '14rem', objectFit: 'cover' }} />
+            <TrashIcon
+              style={{
+                position: "absolute",
+                top: "5px",
+                left: "5px",
+                cursor: "pointer"
+              }}
+              onClick={() => setPhotoToDelete(true)}
+              height={20}
+              color="red"
+            />
+          </div>
+        )}
+
+        {
+          !photoToDelete ? (
+            <div>
+              <Label htmlFor="file-upload">Escolha uma nova imagem (opcional)</Label>
+              <Input type="file" id="file-upload" onChange={handleFotosChange} accept="image/*" />
+            </div>
+          ) : (
+            <>
+              <Label htmlFor="file-upload">Insira aqui a foto que aparecerá junto ao título (opcional):</Label>
+              <Input
+                type="file"
+                id="file-upload"
+                onChange={handleFotosChange}
+                accept="image/*"
+              />
+            </>
+          )
+        }
         <Editor
           tinymceScriptSrc='/tinymce/tinymce.min.js'
           licenseKey='gpl'
           onInit={(_evt, editor) => editorRef.current = editor}
-          initialValue= {previousContent}
+          initialValue={previousContent}
           init={{
             height: 600,
             menubar: 'edit insert format tools table help',

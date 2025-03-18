@@ -47,7 +47,7 @@ export default function Header({ isOpen, setIsOpen }) {
             Meus Pets
           </ListItem>
           <ListItem
-          active = {location.pathname === `/blog`}
+          $active = {location.pathname === `/blog`}
             onClick={() => {
               setIsOpen(false);
               navigate("blog");
