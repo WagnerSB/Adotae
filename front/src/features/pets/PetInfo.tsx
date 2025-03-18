@@ -272,7 +272,7 @@ export default function PetInfo() {
         </div>
         <InfoDiv>
           <Heading color="primary" margin="none">
-            {pet.data?.nome}
+            {capitalizeWords(pet.data?.nome)}
           </Heading>
           <Heading variant="h6" color="secondary" margin="none">
             {capitalizeWords(pet.data?.especie) +
