@@ -5,9 +5,12 @@ import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
 import styled from "styled-components";
-
 import { UserModel } from "../../models/user.model";
 import { signUp } from "../../api/userApi";
+
+import  SignUpModal  from "./SignUpSuccess";
+
+import { useNavigate } from "react-router-dom";
 
 const BackgroundModal = styled.div`
   display: flex;
@@ -32,15 +35,14 @@ const FormGrid = styled.form`
   }
 `;
 
-const FullWidth = styled.div`
-  grid-column: span 3;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-
-  @media (max-width: 768px) {
-    grid-column: span 1;
-  }
+const ErrorBox = styled.div`
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  text-align: center;
 `;
 
 function SignUp() {
@@ -58,29 +60,45 @@ function SignUp() {
     instagram: "",
   });
 
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const openModal = () => {
+    setShowSuccessModal(true);
+  };
+
+  const closeModal = () => {
+    setShowSuccessModal(false);
+  };
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const validateForm = () => {
+    setErrorMessage(""); // Resetando erro antes da validação
     const requiredFields = ["nomeONG", "cnpj", "nomeResponsavel", "cep", "endereco", "telefone", "email", "senha", "confirmarSenha"];
-    for (const field of requiredFields) {
+    const fieldNames = ["Nome da ONG", "CNPJ", "Nome do Responsável", "CEP", "Endereço", "Telefone para contato", "Email", "Senha", "Confirme a Senha"];
+    
+    for (let i = 0; i < requiredFields.length; i++) {
+      const field = requiredFields[i];
       if (!formData[field as keyof typeof formData].trim()) {
-        alert(`O campo "${field}" é obrigatório!`);
+        setErrorMessage(`O campo "${fieldNames[i]}" é obrigatório!`);
         return false;
       }
     }
+    
 
     if (formData.senha !== formData.confirmarSenha) {
-      alert("As senhas não conferem");
+      setErrorMessage("As senhas não conferem");
       return false;
     }
 
     return true;
   };
 
-
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validateForm()) {
       return;
@@ -99,7 +117,14 @@ function SignUp() {
       instagram: formData.instagram,
     };
 
-    signUp(user).then((response) => {console.log(response)});
+    try {
+      const result = await signUp(user);
+      setShowSuccessModal(true);
+
+    } catch (error) {
+      // console.dir(error);
+      setErrorMessage(error.response.data.error + ". Tente novamente.");
+    }
   };
 
   return (
@@ -152,11 +177,16 @@ function SignUp() {
           <InputLabel>Instagram:</InputLabel>
           <Input name="instagram" placeholder="Digite o username (caso possua)" onChange={handleChange} />
         </div>
+
         <div>
           <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>
             Criar conta
           </Button>
           <p>*Novos cadastros passam por uma validação. Entraremos em contato.</p>
+
+          {/* Exibir a mensagem de erro se existir */}
+          {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
+          {showSuccessModal && (<SignUpModal show={showSuccessModal} onClose={closeModal}></SignUpModal>)}
         </div>
       </FormGrid>
     </BackgroundModal>
