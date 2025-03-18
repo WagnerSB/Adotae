@@ -2,20 +2,23 @@ import { PetPageContainer, PetGrid, PetFilterContainer, FilterTitle, FilterForm,
 import { useSearchPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
 import { useState } from "react";
+import TagFilter from "../utils/TagFilter";
 
 const PetPage: React.FC = () => {
   const [filters, setFilters] = useState({
     especie: "",
     sexo: "",
     porte: "",
-    nome: ""
+    nome: "",
+    tags: []
   });
 
   const [appliedFilters, setAppliedFilters] = useState({
     especie: "",
     sexo: "",
     porte: "",
-    nome: ""
+    nome: "",
+    tags: []
   });
 
   const { data: pets, isLoading, isError } = useSearchPets(appliedFilters);
@@ -65,6 +68,7 @@ const PetPage: React.FC = () => {
           </FilterInput>
           </div>
           <div className="search-row">
+          <TagFilter tags={filters.tags} setTags={(tags) => setFilters((prevFilters) => ({ ...prevFilters, tags }))} />
           <SearchContainer>
             <SearchInput
               type="text"
@@ -73,7 +77,6 @@ const PetPage: React.FC = () => {
               value={filters.nome}
               onChange={handleFilterChange}
             />
-            {/* <SearchButton type="submit">Buscar</SearchButton> */}
           <FilterButton type="submit">Buscar</FilterButton>
           </SearchContainer>
           </div>

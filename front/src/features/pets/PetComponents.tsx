@@ -91,7 +91,7 @@ export const FilterTitle = styled.h3`
 export const FilterForm = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: 1rem;
   width: 100%;
 
   .filter-row {
@@ -120,7 +120,7 @@ export const SearchContainer = styled.div`
   align-items: center;
   width: 100%;
   max-width: 1200px;
-  `;
+`;
   
   export const SearchInput = styled.input`
   padding: 0.5rem;

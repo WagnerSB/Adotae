@@ -105,7 +105,7 @@ const Tag = styled.span`
 const Modal = styled.div`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
-  z-index: 1000;
+  z-index: 1;
   left: 0;
   top: 0;
   width: 100%;
@@ -148,8 +148,7 @@ const NavButton = styled.button`
   font-size: 2rem;
   padding: 1rem;
   cursor: pointer;
-  z-index: 1001;
-
+  z-index: 2;
   &:hover {
     background-color: rgba(0, 0, 0, 0.8);
   }
