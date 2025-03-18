@@ -58,6 +58,9 @@ const BlogTitle = styled.h2`
   margin: 0;
   color: ${theme.colors.primary};
   cursor: pointer;
+  @media (max-width: 600px) {
+    margin-top: 1rem;
+  }
 `;
 
 const BlogDate = styled.p`
@@ -76,7 +79,10 @@ const BlogText = styled.p`
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: justify;
-
+  @media (max-width: 600px) {
+    margin-bottom: 2rem;
+  }
+  
   @media (min-width: 600px) {
     -webkit-line-clamp: 3;
   }
@@ -90,6 +96,8 @@ const BlogImage = styled.img`
   border-radius: 6px;
   margin-right: 1rem;
   cursor: pointer;
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
 `;
 
 const Icon = styled(PencilIcon)`
