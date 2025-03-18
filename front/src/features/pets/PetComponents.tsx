@@ -22,7 +22,6 @@ export const PetGrid = styled.div`
   }
 `;
 
-
 // Componente do Card
 export const PetCard = styled.div`
   width: 220px;
@@ -75,7 +74,6 @@ export const PetCardGender = styled.p`
   color: #555;
 `;
 
-
 export const PetFilterContainer = styled.div`
   width: 100%;
   max-width: 1200px;
@@ -92,15 +90,45 @@ export const FilterTitle = styled.h3`
 
 export const FilterForm = styled.form`
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 1.6rem;
+  width: 100%;
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+  }
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
 `;
 
 export const FilterInput = styled.select`
-  flex: 2.5;
+  flex: 1;
   padding: 0.5rem;
   border: 1px solid ${theme.colors.primary};
   border-radius: 5px;
+`;
+
+export const SearchContainer = styled.div`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  `;
+  
+  export const SearchInput = styled.input`
+  padding: 0.5rem;
+  width: 100%;
+  border: 1px solid ${theme.colors.primary};
+  border-radius: 5px;
+  font-size: 1rem;
+  margin-right: 1rem;
 `;
 
 export const FilterButton = styled.button`
@@ -108,7 +136,7 @@ export const FilterButton = styled.button`
   background-color: ${theme.colors.primary};
   color: ${theme.colors.onPrimaryContainer};
   font-weight: bold;
-  padding: 0.5rem 1rem;
+  padding: 0.63rem 1rem;
   border: none;
   border-radius: 5px;
   cursor: pointer;

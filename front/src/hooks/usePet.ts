@@ -29,8 +29,8 @@ export const useReadPetByUuid = (uuid: string) => {
   })
 };
 
-export const useSearchPets = (filters: { especie?: string; sexo?: string; porte?: string }) => {
-  const isEmptyFilters = !filters.especie && !filters.sexo && !filters.porte;
+export const useSearchPets = (filters: { especie?: string; sexo?: string; porte?: string; nome?: string }) => {
+  const isEmptyFilters = !filters.especie && !filters.sexo && !filters.porte && !filters.nome;
   return useQuery<PetModel[]>({
     queryKey: ["search-pets", filters],
     // Busca todos os pets se os parâmetros estiverem vazios, se não faz a busca por parâmetros

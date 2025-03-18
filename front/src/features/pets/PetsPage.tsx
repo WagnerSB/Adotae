@@ -1,4 +1,4 @@
-import { PetPageContainer, PetGrid, PetFilterContainer, FilterTitle, FilterForm, FilterInput, FilterButton } from "./PetComponents";
+import { PetPageContainer, PetGrid, PetFilterContainer, FilterTitle, FilterForm, FilterInput, FilterButton, SearchContainer, SearchInput } from "./PetComponents";
 import { useSearchPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
 import { useState } from "react";
@@ -8,12 +8,14 @@ const PetPage: React.FC = () => {
     especie: "",
     sexo: "",
     porte: "",
+    nome: ""
   });
 
   const [appliedFilters, setAppliedFilters] = useState({
     especie: "",
     sexo: "",
     porte: "",
+    nome: ""
   });
 
   const { data: pets, isLoading, isError } = useSearchPets(appliedFilters);
@@ -43,6 +45,7 @@ const PetPage: React.FC = () => {
       <PetFilterContainer>
         <FilterTitle>Filtros</FilterTitle>
         <FilterForm onSubmit={handleFilterSubmit}>
+        <div className="filter-row">
           <FilterInput name="especie" value={filters.especie} onChange={handleFilterChange}>
             <option value="">Espécie</option>
             <option value="cachorro">Cachorro</option>
@@ -60,7 +63,20 @@ const PetPage: React.FC = () => {
             <option value="medio">Médio</option>
             <option value="grande">Grande</option>
           </FilterInput>
-          <FilterButton type="submit">Aplicar</FilterButton>
+          </div>
+          <div className="search-row">
+          <SearchContainer>
+            <SearchInput
+              type="text"
+              name="nome"
+              placeholder="Buscar por nome"
+              value={filters.nome}
+              onChange={handleFilterChange}
+            />
+            {/* <SearchButton type="submit">Buscar</SearchButton> */}
+          <FilterButton type="submit">Buscar</FilterButton>
+          </SearchContainer>
+          </div>
         </FilterForm>
       </PetFilterContainer>
       <PetGrid>

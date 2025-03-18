@@ -4,6 +4,8 @@ from pymongo import MongoClient
 from bson.objectid import ObjectId
 from routes.login import token_required
 from functools import wraps
+import unicodedata
+
 
 import os
 
@@ -18,6 +20,11 @@ db = client['PETs']
 
 # Selecionar a coleção 'PETS'
 collection = db['Pets']
+
+# Função para remover acentos
+def remove_acentos(texto):
+    nfkd = unicodedata.normalize('NFKD', texto)
+    return ''.join([c for c in nfkd if not unicodedata.combining(c)])
 
 # Função para formatar documentos MongoDB para JSON
 def mongoToJson(document):
@@ -98,6 +105,7 @@ def searchDocuments():
     especie = request.args.get('especie')
     sexo = request.args.get('sexo')
     porte = request.args.get('porte')
+    nome = request.args.get('nome')
     page = int(request.args.get('page', 1))  # Página atual, padrão 1
     per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
     tags = request.args.getlist('tags')
@@ -111,6 +119,10 @@ def searchDocuments():
     'local': local,
     'porte': porte
     }.items() if v}
+
+    if nome:
+        # 'i' torna a busca case-insensitive
+        query['nome'] = {'$regex': nome, '$options': 'i'} 
 
     if tags:
         query['tags'] = {'$all': tags}
