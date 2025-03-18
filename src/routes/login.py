@@ -99,7 +99,7 @@ def decode_token(token):
 def register():
     data = request.get_json()
     
-    email = data.get('email')
+    email = data.get('email').lower()
     password = data.get('password')
 
     ong_name = data.get('ong_name')
@@ -168,12 +168,10 @@ def register():
 def login():
     data = request.get_json()
 
-    email = data.get('email')
+    email = data.get('email').lower()
     password = data.get('password')
-    # print(data)
 
     user = users.find_one({'email': email})
-    # print(user)
     if not user or not check_password(user['password'], password):
         return jsonify({'error': 'Invalid credentials'}), 401
     
