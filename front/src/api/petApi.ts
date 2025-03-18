@@ -27,13 +27,14 @@ export async function findAllOngPets(uuid: string): Promise<PetModel[]> {
   return test.data
 };
 
-export async function searchPets(filters: { especie?: string; sexo?: string; porte?: string; nome?: string }): Promise<PetModel[]> {
+export async function searchPets(filters: { especie?: string; sexo?: string; porte?: string; nome?: string; tags?: [string] }): Promise<PetModel[]> {
   const params = new URLSearchParams();
 
   if (filters.especie) params.append("especie", filters.especie);
   if (filters.sexo) params.append("sexo", filters.sexo);
   if (filters.porte) params.append("porte", filters.porte);
   if (filters.nome) params.append("nome", filters.nome.trim());
+  if (filters.tags) filters.tags?.forEach(tag => params.append("tags", tag));
 
   const response = await api.get<PetModel[]>(`search?${params.toString()}`);
   return response.data.documents;

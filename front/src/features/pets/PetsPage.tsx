@@ -68,8 +68,8 @@ const PetPage: React.FC = () => {
           </FilterInput>
           </div>
           <div className="search-row">
-          <TagFilter tags={filters.tags} setTags={(tags) => setFilters((prevFilters) => ({ ...prevFilters, tags }))} />
           <SearchContainer>
+          <TagFilter tags={filters.tags} setTags={(tags) => setFilters((prevFilters) => ({ ...prevFilters, tags }))} />
             <SearchInput
               type="text"
               name="nome"

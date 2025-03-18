@@ -7,9 +7,9 @@ const TagContainer = styled.div`
   align-items: center;
   justify-content: center;
   text-align: center;
-  width: 10rem;
   margin-right: 1rem;
   height: 2.2rem;
+  flex: 1;
   border: 1px solid #ccc;
   border-radius: 5px;
   cursor: pointer;
@@ -144,7 +144,7 @@ export default function TagFilter({ tags, setTags }) {
   };
 
   return (
-    <div style={{ zIndex: 3}}>
+    <div style={{ zIndex: 3, flex: 1.3}}>
       <TagContainer onClick={() => setIsModalOpen(true)}>
         <span>Adicionar Tags</span>
       </TagContainer>

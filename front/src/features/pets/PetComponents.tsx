@@ -98,6 +98,7 @@ export const FilterForm = styled.form`
     display: flex;
     flex-wrap: wrap;
     gap: 1.6rem;
+    margin: 0 0.5rem;
   }
 
   .search-row {
@@ -117,12 +118,15 @@ export const FilterInput = styled.select`
 
 export const SearchContainer = styled.div`
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   width: 100%;
   max-width: 1200px;
+  margin: 0 0.5rem;
 `;
   
   export const SearchInput = styled.input`
+  flex: 7;
   padding: 0.5rem;
   width: 100%;
   border: 1px solid ${theme.colors.primary};
@@ -132,11 +136,11 @@ export const SearchContainer = styled.div`
 `;
 
 export const FilterButton = styled.button`
-  flex: 1;
+  flex: 2;
   background-color: ${theme.colors.primary};
   color: ${theme.colors.onPrimaryContainer};
   font-weight: bold;
-  padding: 0.63rem 1rem;
+  font-size: 0.9rem;
   border: none;
   border-radius: 5px;
   cursor: pointer;
