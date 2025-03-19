@@ -3,6 +3,7 @@ import { useSearchPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
 import { useState } from "react";
 import TagFilter from "../utils/TagFilter";
+import Pagination from "../utils/Pagination";
 
 const PetPage: React.FC = () => {
   const [filters, setFilters] = useState({
@@ -21,7 +22,8 @@ const PetPage: React.FC = () => {
     tags: []
   });
 
-  const { data: pets, isLoading, isError } = useSearchPets(appliedFilters);
+  const [page, setPage] = useState(1);
+  const { data: pets, isLoading, isError } = useSearchPets(appliedFilters, page);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -85,6 +87,7 @@ const PetPage: React.FC = () => {
       <PetGrid>
         {Array.isArray(pets) && pets.map((pet) => <Pet pet={pet} key={pet?._id} />)}
       </PetGrid>
+      <Pagination/>
     </PetPageContainer>
   );
 };
