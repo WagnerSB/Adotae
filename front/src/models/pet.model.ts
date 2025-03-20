@@ -12,3 +12,10 @@ export interface PetModel{
     path: string,
     fotos: string[]
 }
+
+export interface SearchPetModel{
+    documents: [PetModel],
+    page: number,
+    per_page: number,
+    total_documents: number
+}

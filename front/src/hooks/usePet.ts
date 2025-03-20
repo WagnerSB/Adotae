@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { findAllOngPets, findAllPets, getPetByUuid, readPet, searchPets } from "../api/petApi";
-import { PetModel } from "../models/pet.model";
+import { PetModel, SearchPetModel } from "../models/pet.model";
 
 export const useFindPetByUuuid = (uuid: string) => {
   return useQuery({
@@ -30,8 +30,8 @@ export const useReadPetByUuid = (uuid: string) => {
 };
 
 export const useSearchPets = (filters: { especie?: string; sexo?: string; porte?: string; nome?: string; tags?: [string] }, page : number) => {
-  return useQuery<PetModel[]>({
-    queryKey: ["search-pets", filters],
+  return useQuery<SearchPetModel>({
+    queryKey: ["search-pets", filters, page],
     queryFn: () => (searchPets(filters, page)),
   });
 };

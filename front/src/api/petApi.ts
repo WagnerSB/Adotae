@@ -1,4 +1,4 @@
-import { PetModel } from "../models/pet.model";
+import { PetModel, SearchPetModel } from "../models/pet.model";
 import api from "./axiosconfig";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -27,7 +27,7 @@ export async function findAllOngPets(uuid: string): Promise<PetModel[]> {
   return test.data
 };
 
-export async function searchPets(filters: { especie?: string; sexo?: string; porte?: string; nome?: string; tags?: [string] }, page: number): Promise<PetModel[]> {
+export async function searchPets(filters: { especie?: string; sexo?: string; porte?: string; nome?: string; tags?: [string] }, page: number): Promise<SearchPetModel> {
   const params = new URLSearchParams();
 
   if (page) params.append("page", String(page));
@@ -37,6 +37,6 @@ export async function searchPets(filters: { especie?: string; sexo?: string; por
   if (filters.nome) params.append("nome", filters.nome.trim());
   if (filters.tags) filters.tags?.forEach(tag => params.append("tags", tag));
 
-  const response = await api.get<PetModel[]>(`search?${params.toString()}`);
-  return response.data.documents;
+  const response = await api.get<SearchPetModel>(`search?${params.toString()}`);
+  return response.data;
 };

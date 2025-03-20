@@ -1,7 +1,7 @@
 import { PetPageContainer, PetGrid, PetFilterContainer, FilterTitle, FilterForm, FilterInput, FilterButton, SearchContainer, SearchInput } from "./PetComponents";
 import { useSearchPets } from "../../hooks/usePet";
 import { Pet } from "./Pet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TagFilter from "../utils/TagFilter";
 import Pagination from "../utils/Pagination";
 
@@ -23,7 +23,8 @@ const PetPage: React.FC = () => {
   });
 
   const [page, setPage] = useState(1);
-  const { data: pets, isLoading, isError } = useSearchPets(appliedFilters, page);
+  const { data: { documents: pets = [], page: pg, per_page, total_documents } = {}, isLoading, isError } = useSearchPets(appliedFilters, page);
+  const paginationInfo = { page: pg, per_page, total_documents };
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -38,9 +39,9 @@ const PetPage: React.FC = () => {
     setAppliedFilters(filters);
   };
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
+  // if (isLoading) {
+  //   return <div>Loading...</div>;
+  // }
   if (isError) {
     return <div>Error loading pets</div>;
   }
@@ -84,10 +85,18 @@ const PetPage: React.FC = () => {
           </div>
         </FilterForm>
       </PetFilterContainer>
-      <PetGrid>
+      {!isLoading ? 
+      (<PetGrid>
         {Array.isArray(pets) && pets.map((pet) => <Pet pet={pet} key={pet?._id} />)}
-      </PetGrid>
-      <Pagination/>
+      </PetGrid>) : (
+        <p>Carregando...</p>
+      )}
+      <Pagination
+        totalDocuments = {paginationInfo.total_documents}
+        perPage = {paginationInfo.per_page}
+        currentPage = {page}
+        setPage = {setPage}
+      />
     </PetPageContainer>
   );
 };

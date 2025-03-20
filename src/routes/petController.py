@@ -106,12 +106,11 @@ def searchDocuments():
     sexo = request.args.get('sexo')
     porte = request.args.get('porte')
     nome = request.args.get('nome')
-    page = int(request.args.get('page', 1))  # Página atual, padrão 1
-    per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
+    page = int(request.args.get('page', 1))
+    per_page = 25
     tags = request.args.getlist('tags')
     
 
-    # Construir a consulta MongoDB com base nos parâmetros se eles existirem
     query = {k: v for k, v in {
     'especie': especie,
     'sexo': sexo,
@@ -138,7 +137,17 @@ def searchDocuments():
     documents = collection.find(query).skip(skip).limit(per_page)
 
     # Converter documentos para JSON
-    documents_list = [mongoToJson(doc) for doc in documents]
+    # documents_list = [mongoToJson(doc) for doc in documents]
+    documents_list = list(
+    map(lambda doc: {
+        '_id': str(doc.get('_id')),
+        'ONG': doc.get('ONG'),
+        'nome': doc.get('nome'),
+        'sexo': doc.get('sexo'),
+        'porte': doc.get('porte'),
+        'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
+    }, documents)
+    )
 
     # Responder com os documentos e informações de paginação
     return jsonify({
