@@ -107,7 +107,7 @@ def searchDocuments():
     porte = request.args.get('porte')
     nome = request.args.get('nome')
     page = int(request.args.get('page', 1))
-    per_page = 25
+    per_page = 20
     tags = request.args.getlist('tags')
     
 

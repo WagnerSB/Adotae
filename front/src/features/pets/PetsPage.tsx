@@ -6,25 +6,34 @@ import TagFilter from "../utils/TagFilter";
 import Pagination from "../utils/Pagination";
 
 const PetPage: React.FC = () => {
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState(() => {
+    const savedFilters = localStorage.getItem('filters');
+    return savedFilters ? JSON.parse(savedFilters) : {
     especie: "",
     sexo: "",
     porte: "",
     nome: "",
     tags: []
+    };
   });
 
-  const [appliedFilters, setAppliedFilters] = useState({
-    especie: "",
-    sexo: "",
-    porte: "",
-    nome: "",
-    tags: []
+  const [appliedFilters, setAppliedFilters] = useState(filters);
+
+  const [page, setPage] = useState(() => {
+    const savedPage = localStorage.getItem('page');
+    return savedPage ? JSON.parse(savedPage) : 1;
   });
 
-  const [page, setPage] = useState(1);
   const { data: { documents: pets = [], page: pg, per_page, total_documents } = {}, isLoading, isError } = useSearchPets(appliedFilters, page);
   const paginationInfo = { page: pg, per_page, total_documents };
+
+  useEffect(() => {
+    localStorage.setItem('filters', JSON.stringify(filters));
+  }, [filters]);
+
+  useEffect(() => {
+    localStorage.setItem('page', JSON.stringify(page));
+  }, [page]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -36,14 +45,12 @@ const PetPage: React.FC = () => {
 
   const handleFilterSubmit = (event) => {
     event.preventDefault();
+    setPage(1);
     setAppliedFilters(filters);
   };
 
-  // if (isLoading) {
-  //   return <div>Loading...</div>;
-  // }
   if (isError) {
-    return <div>Error loading pets</div>;
+    return <div>Erro ao buscar pets</div>;
   }
 
   return (
