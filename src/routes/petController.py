@@ -134,10 +134,9 @@ def searchDocuments():
     skip = (page - 1) * per_page
 
     # Consultar documentos com filtros e paginação
-    documents = collection.find(query).skip(skip).limit(per_page)
+    documents = collection.find(query).skip(skip).limit(per_page).sort('_id',-1)
 
     # Converter documentos para JSON
-    # documents_list = [mongoToJson(doc) for doc in documents]
     documents_list = list(
     map(lambda doc: {
         '_id': str(doc.get('_id')),
