@@ -22,10 +22,13 @@ export async function readPet(uuid: string): Promise<PetModel> {
   return response.data
 }
 
-export async function findAllOngPets(uuid: string): Promise<PetModel[]> {
-  const test = await api.get<PetModel[]>(`${BASE_URL}petsONG/${uuid}`);
-  return test.data
-};
+export async function findAllOngPets(uuid: string, page: number): Promise<SearchPetModel> {
+  const params = new URLSearchParams();
+  params.append("page", String(page));
+
+  const response = await api.get<SearchPetModel>(`${BASE_URL}petsONG/${uuid}?${params.toString()}`);
+  return response.data;
+}
 
 export async function searchPets(filters: { especie?: string; sexo?: string; porte?: string; nome?: string; tags?: [string] }, page: number): Promise<SearchPetModel> {
   const params = new URLSearchParams();

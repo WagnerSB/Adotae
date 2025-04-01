@@ -6,6 +6,8 @@ import SimplePage from '../utils/SimplePage';
 import styled from 'styled-components';
 import { theme } from '../utils/theme';
 import { FaPlusCircle } from 'react-icons/fa';
+import { useState } from 'react';
+import Pagination from '../utils/Pagination';
 
 const AddPetCard = styled.div`
   display: flex;
@@ -39,7 +41,9 @@ const AddPetText = styled.p`
 
 const PetPage: React.FC = () => {
   const { uuid } = useParams();
-  const { data: pets, isLoading, error } = useFindPetsByOng(uuid);
+  const [page, setPage] = useState(1);
+  const { data: { documents: pets = [], page: pg, per_page, total_documents } = {}, isLoading, error } = useFindPetsByOng(uuid || "", page);
+  const paginationInfo = { page: pg, per_page, total_documents };
   const navigate = useNavigate();
 
   if (isLoading) return <p>Carregando...</p>;
@@ -58,6 +62,12 @@ const PetPage: React.FC = () => {
           </div>
         ))}
       </PetGrid>
+      <Pagination
+        totalDocuments={paginationInfo.total_documents}
+        perPage={paginationInfo.per_page}
+        currentPage={page}
+        setPage={setPage}
+      />
     </SimplePage>
   );
 };

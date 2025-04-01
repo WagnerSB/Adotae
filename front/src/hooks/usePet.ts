@@ -16,10 +16,11 @@ return useQuery<PetModel[]>({
   });
 };
 
-export const useFindPetsByOng = (uuid: string) => {
-  return useQuery<PetModel[]>({
-    queryKey: ["petsOng"],
-    queryFn: ()=> findAllOngPets(uuid)   });
+export const useFindPetsByOng = (uuid: string, page: number) => {
+  return useQuery<SearchPetModel>({
+    queryKey: ["petsOng", uuid, page],
+    queryFn: () => findAllOngPets(uuid, page),
+  });
 };
 
 export const useReadPetByUuid = (uuid: string) => {

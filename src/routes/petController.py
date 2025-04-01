@@ -257,10 +257,19 @@ def deleteDocument(user_id, id):
 
 @rotasPetController.route('/petsONG/<string:ong_id>', methods=['GET'])
 def petsONG(ong_id):
-    documents = collection.find({'ONG': ong_id})
+    page = int(request.args.get('page', 1))
+    per_page = 19
+
+    skip = (page - 1) * per_page
+
+    query = {'ONG': ong_id}
+    total_documents = collection.count_documents(query)
+
+    documents = collection.find(query).skip(skip).limit(per_page)
     documents_list = list(
     map(lambda doc: {
         '_id': str(doc.get('_id')),
+        'ONG': doc.get('ONG'),
         'nome': doc.get('nome'),
         'sexo': doc.get('sexo'),
         'porte': doc.get('porte'),
@@ -269,7 +278,12 @@ def petsONG(ong_id):
     )
     
     if documents_list:
-        return jsonify(documents_list)
+        return jsonify({
+        'total_documents': total_documents,
+        'page': page,
+        'per_page': per_page,
+        'documents': documents_list
+        })
     else:
         return jsonify({'error': 'Documents not found'}), 404
 
