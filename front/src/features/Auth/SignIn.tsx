@@ -28,10 +28,9 @@ const SignIn: React.FC = () => {
   const navigate = useNavigate();
   const userLogin = useSignIn();
 
-  const handleForgotPassword = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleForgotPassword = async () => {
     navigate('/reset');
-  }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -46,7 +45,8 @@ const SignIn: React.FC = () => {
             setErrorMessage("Unexpected response from server");
           }
         },
-        onError: (err) => {
+        onError: (error) => {
+          const err = error as { response?: {status: number}}
           if (err.response && err.response.status === 401) {
             setErrorMessage("Usuário ou senha incorretos");
           } else if (err.response && err.response.status === 403) {
@@ -78,7 +78,8 @@ const SignIn: React.FC = () => {
         />
         {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>
-        <Button style={{ width: "100%", marginTop: theme.sizes.medium, marginBottom: theme.sizes.small }} onClick={handleForgotPassword}>Esqueci minha senha</Button>
+        <Button style={{ width: "100%", marginTop: theme.sizes.medium, marginBottom: theme.sizes.small }} 
+        onClick={handleForgotPassword}>Esqueci minha senha</Button>
           <p style={{paddingTop: 10}}>
             Ainda não tem login? <u><b><a href="/signup">Faça seu cadastro</a></b></u>
           </p>

@@ -10,7 +10,7 @@ interface HeadingProps {
   font?: keyof typeof theme.fonts;
   weight?: keyof typeof theme.weights;
   margin?: keyof typeof theme.sizes;
-  align?: "left" | "center" | "right"; // Prop to control text alignment
+  align?: "left" | "center" | "right";
   children?: React.ReactNode;
 }
 
@@ -22,7 +22,7 @@ const HeadingBase = styled.span.withConfig({
   color: ${(props) => getColor(props.color)};
   font-family: ${(props) => getFont(props.font)};
   font-weight: ${(props) => getFontWeigth(props.weight)};
-   margin: ${(props) => getFontSize(props.margin)} 0;
+  margin: ${(props) => getFontSize(props.margin)} 0;
   background-color: transparent;
 `;
 

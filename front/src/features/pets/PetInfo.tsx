@@ -103,7 +103,7 @@ const Tag = styled.span`
 `;
 
 const Modal = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== "show", // Filtra a propriedade `show`
+  shouldForwardProp: (prop) => prop !== "show",
 })<{ show: boolean }>`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;

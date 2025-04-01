@@ -4,7 +4,10 @@ import { theme } from "../utils/theme";
 import Heading from "../utils/Heading";
 import { useNavigate } from "react-router-dom";
 import Button from "../utils/Button";
-const Modal = styled.div`
+
+const Modal = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "show",
+})<{ show: boolean }>`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
   z-index: 1000;
@@ -40,8 +43,14 @@ const CustomTypography = styled.p`
   margin: ${theme.sizes.small};
 `;
 
-const SignUpModal = ({ show, onClose }) => {
+interface SignUpModalProps {
+  show: boolean,
+  onClose: ()=> void;
+}
+
+const SignUpModal: React.FC<SignUpModalProps> = ({ show, onClose }) => {
     const navigate = useNavigate();
+
     return (
         <Modal show={show} onClick={onClose}>
             <ContactModalContent onClick={(e) => e.stopPropagation()}>

@@ -25,17 +25,18 @@ export default function AddPet() {
   const [porte, setPorte] = useState("pequeno");
   const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
-  const [fotos, setFotos] = useState([]);
+  const [fotos, setFotos] = useState<File[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [errorMessage, setErrorMessage] = useState("");
-  const handleFotosChange = (event) => {
-    setFotos(event.target.files);
+  const handleFotosChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+    setFotos(Array.from(event.target.files));
+  }
   };
   const navigate = useNavigate();
 
-  const enviarFormulario = async (event) => {
+  const enviarFormulario = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // console.log({ name, especie, porte, sexo, tags}); 
 
     const photoPromises = Array.from(fotos).map(file => {
       return new Promise((resolve, reject) => {
@@ -60,8 +61,12 @@ export default function AddPet() {
     };
 
     // Recupera o token do localStorage
-    const user = localStorage.getItem('user'); // Certifique-se de que a chave é correta
-    const parsedUser = JSON.parse(user); // Analisa a string para um objeto
+    const user = localStorage.getItem('user');
+    if (!user) {
+      setErrorMessage('Usuário não autenticado. Por favor, faça login novamente.');
+      return;
+    }
+    const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
     const BASE_URL = import.meta.env.VITE_BASE_URL;
     try {

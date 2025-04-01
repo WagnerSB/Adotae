@@ -12,10 +12,10 @@ export async function findAllPets(): Promise<PetModel[]> {
   return test.data
 };
 
-export async function createPet(pet) {
-  const response = await api.post(`create`, pet)
-  return response
-}
+// export async function createPet(pet: PetModel) {
+//   const response = await api.post(`create`, pet)
+//   return response
+// }
 
 export async function readPet(uuid: string): Promise<PetModel> {
   const response = await api.get(`read/${uuid}`);

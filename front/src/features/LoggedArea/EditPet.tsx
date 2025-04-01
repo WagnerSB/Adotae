@@ -21,7 +21,7 @@ export default function EditPet() {
   const [porte, setPorte] = useState("");
   const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
-  const [fotos, setFotos] = useState([]);
+  const [fotos, setFotos] = useState<File[]>([]);
   const [fotosBase64, setFotosBase64] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
@@ -40,8 +40,10 @@ export default function EditPet() {
       setFotosBase64(pet.fotos || [])
     }
   }, [pet]);
-  const handleFotosChange = (event) => {
-    setFotos(Array.from(event.target.files));
+  const handleFotosChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      setFotos(Array.from(event.target.files));
+    }
   };
 
   const handleDeletePhoto = (foto: any) => {
@@ -89,6 +91,10 @@ export default function EditPet() {
     };
 
     const user = localStorage.getItem("user");
+    if (!user) {
+      alert('Usuário não autenticado. Por favor, faça login novamente.');
+      return;
+    }
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
     const BASE_URL = import.meta.env.VITE_BASE_URL;

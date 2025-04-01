@@ -132,8 +132,8 @@ export default function QueroAjudar() {
         <li>Brinquedos</li>
         <li>Quantias em dinheiro (PIX ou transferência)</li>
       </CustomList>
-      <Heading size="medium" color="primary" margin="none" style={{"padding-top":"1rem"}}>Para fazer qualquer doação, entre em contato com as ONGs parceiras!</Heading>
-      <CustomTypography style={{"padding-bottom":"1rem"}}>Por questões de segurança, chaves PIX e informações para transferência bancária não serão disponibilizadas em nosso site.</CustomTypography>
+      <Heading size="medium" color="primary" margin="none" style={{paddingTop:"1rem"}}>Para fazer qualquer doação, entre em contato com as ONGs parceiras!</Heading>
+      <CustomTypography style={{paddingBottom:"1rem"}}>Por questões de segurança, chaves PIX e informações para transferência bancária não serão disponibilizadas em nosso site.</CustomTypography>
       <ContactInfo>
         <PaginationButton onClick={handlePreviousPage} disabled={page === 1}>
           <FaArrowLeft size={20} />

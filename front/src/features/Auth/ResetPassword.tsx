@@ -44,7 +44,7 @@ const ResetPassword: React.FC = () => {
     }
 
     try {
-      const response = await resetPassword(email, token, newPassword);
+      const response = await resetPassword(email || "", token || "", newPassword);
 
       if (response.status === 200) {
         openModal();
@@ -77,7 +77,7 @@ const ResetPassword: React.FC = () => {
           autoComplete="new-password"
         />
 
-        {error && <Typography variant="error">{error}</Typography>}
+        {error && <Typography>{error}</Typography>}
 
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Confirmar</Button>
       </form>

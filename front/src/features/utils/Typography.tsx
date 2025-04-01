@@ -4,6 +4,7 @@ import { theme } from "./theme";
 import styled from "styled-components";
 
 interface TypographyProps {
+  variant?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   size?: keyof typeof theme.sizes;
   margin?: keyof typeof theme.sizes;
   color?: keyof typeof theme.colors;
@@ -15,7 +16,7 @@ interface TypographyProps {
 
 const TypographyBase = styled.span.withConfig({
   shouldForwardProp: (prop) =>
-    !["size", "color", "font", "weight", "margin", "align"].includes(prop),
+    !["size", "color", "font", "weight", "margin"].includes(prop),
 })<TypographyProps>`
   font-size: ${(props) => getFontSize(props.size)};
   color: ${(props) => getColor(props.color)};

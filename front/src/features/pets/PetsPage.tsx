@@ -35,15 +35,15 @@ const PetPage: React.FC = () => {
     localStorage.setItem('page', JSON.stringify(page));
   }, [page]);
 
-  const handleFilterChange = (e) => {
+  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFilters((prevFilters) => ({
+    setFilters((prevFilters: typeof filters) => ({
       ...prevFilters,
       [name]: value
     }));
   };
 
-  const handleFilterSubmit = (event) => {
+  const handleFilterSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setPage(1);
     setAppliedFilters(filters);
@@ -79,7 +79,7 @@ const PetPage: React.FC = () => {
           </div>
           <div className="search-row">
           <SearchContainer>
-          <TagFilter tags={filters.tags} setTags={(tags) => setFilters((prevFilters) => ({ ...prevFilters, tags }))} />
+          <TagFilter tags={filters.tags} setTags={(tags: [string]) => setFilters((prevFilters: typeof filters) => ({ ...prevFilters, tags }))} />
             <SearchInput
               type="text"
               name="nome"

@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { theme } from "./theme";
+import React from "react";
 
 export const PaginationButton = styled.button`
   display:flex;
@@ -30,11 +31,13 @@ export const PaginationButton = styled.button`
 `;
 
 interface ButtonProps {
+  onClick?: () => void;
   variant?: "filled" | "outlined" | "disabled";
   colorType?: "primary" | "secondary" | "tertiary";
   align?: "left" | "center" | "right";
   children?: React.ReactNode;
   disabled?: boolean;
+  style?: React.CSSProperties;
 }
 
 const ButtonWrapper = styled.div.withConfig({

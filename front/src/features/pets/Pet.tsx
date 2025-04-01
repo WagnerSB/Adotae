@@ -70,7 +70,7 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
     if (confirmDelete) {
       try {
         const user = localStorage.getItem('user');
-        const parsedUser = JSON.parse(user);
+        const parsedUser = JSON.parse(user || "");
         const token = parsedUser.token;
 
         const response = await fetch(`${BASE_URL}delete/${pet._id}`, {

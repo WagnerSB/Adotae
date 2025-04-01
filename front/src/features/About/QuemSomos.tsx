@@ -65,7 +65,7 @@ export default function quemSomos() {
   const [totalDocuments, setTotalDocuments] = useState(0);
   const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-  const fetchGetAllOngs = async (page) => {
+  const fetchGetAllOngs = async (page: number) => {
     try {
       const response = await fetch(`${BASE_URL}getAllOngs?page=${page}`);
       if (response.ok) {
@@ -102,9 +102,9 @@ export default function quemSomos() {
           <FaArrowLeft size={20} />
         </PaginationButton>
         {ongsInfo.map((ong, index)=>(
-            <ContactItemDiv>
+            <ContactItemDiv key={index}>
             <OngName>{ong.name}</OngName>
-            <ContactItem key={index}>
+            <ContactItem>
               <FaInstagram size={25} color={theme.colors.primary}/>
               <CustomTypographyB>{ong.instagram}</CustomTypographyB>
             </ContactItem>

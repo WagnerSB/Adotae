@@ -122,7 +122,6 @@ function SignUp() {
       setShowSuccessModal(true);
 
     } catch (error) {
-      // console.dir(error);
       setErrorMessage(error.response.data.error + ". Tente novamente.");
     }
   };
