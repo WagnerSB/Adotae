@@ -182,3 +182,56 @@ def login():
     ong_uuid = str(user['_id'])
     token = generate_token(str(user['_id']))
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
+
+@rotasLogin.route('/password_forgot', methods=['POST'])
+def forgot_password():
+    data = request.get_json()
+
+    email = data.get('email').lower()
+
+    user = users.find_one({'email': email})
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+
+    if user:
+        token = os.urandom(20).hex()
+        salt = bcrypt.gensalt()
+        hashed_token = bcrypt.hashpw(token.encode('utf-8'), salt)
+        users.update_one({'email': email}, {'$set': {'reset_token': hashed_token}})
+        
+        print(token)
+        # send email with token
+        
+
+    return jsonify({'message': 'Email sent'}), 200
+
+@rotasLogin.route('/password_reset', methods=['POST'])
+def reset_password():
+    data = request.get_json()
+
+    email = data.get('email', '').strip().lower()
+    token = data.get('reset_token')
+    new_password = data.get('new_password')
+
+    if not email or not token or not new_password:
+        return jsonify({'error': 'Email, token e nova senha são obrigatórios'}), 400
+
+    user = users.find_one({'email': email})
+
+    if not user:
+        return jsonify({'error': 'Usuário não encontrado'}), 404
+
+    if not user.get('reset_token'):
+        return jsonify({'error': 'Nenhum token de redefinição encontrado'}), 400
+
+    if not bcrypt.checkpw(token.encode(), user['reset_token']):
+        return jsonify({'error': 'Token inválido'}), 401
+
+    if not check_password_strength(new_password):
+        return jsonify({'error': 'Senha fraca'}), 400
+
+    hashed_password = hash_password(new_password)
+
+    users.update_one({'email': email}, {'$set': {'password': hashed_password}, '$unset': {'reset_token': ""}})
+    
+    return jsonify({'message': 'Senha atualizada com sucesso'}), 200

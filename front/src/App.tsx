@@ -22,6 +22,8 @@ import EditBlogPost from "./features/blog/EditBlogPost";
 import OngBlog from "./features/blog/OngBlog";
 import ViewPost from "./features/blog/ViewPost";
 
+import ForgotPassword from "./features/Auth/ForgotPassword";
+
 function App() {
   const { user } = useAuthContext();
   const router = createBrowserRouter([
@@ -49,6 +51,7 @@ function App() {
         
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},
+        {path: "/reset", element: <ForgotPassword />}
         
       ],
     },
