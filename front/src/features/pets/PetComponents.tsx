@@ -13,7 +13,7 @@ export const PetPageContainer = styled.div`
 // Grid responsivo
 export const PetGrid = styled.div`
   justify-content: center;
-  margin-bottom: 5rem;
+  margin-bottom: 2rem;
   @media (min-width: 600px) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

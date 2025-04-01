@@ -6,8 +6,8 @@ const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  margin-top: 20px;
+  padding-bottom: 20px;
+  padding-top: 10px;
 `;
 
 const PaginationList = styled.ul`

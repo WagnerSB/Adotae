@@ -19,7 +19,7 @@ const GlobalStyle = createGlobalStyle`
     color: ${theme.colors.onSurface};
     background-color: ${theme.colors.surfaceVariant};
     height: 100%;
-    width: 100%;
+    width: auto;
     display: flex;
     flex-direction: column;
   }
