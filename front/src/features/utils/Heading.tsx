@@ -14,7 +14,10 @@ interface HeadingProps {
   children?: React.ReactNode;
 }
 
-const HeadingBase = styled.span<HeadingProps>`
+const HeadingBase = styled.span.withConfig({
+  shouldForwardProp: (prop) =>
+    !["size", "color", "font", "weight", "margin", "align"].includes(prop),
+})<HeadingProps>`
   font-size: ${(props) => getFontSize(props.size)};
   color: ${(props) => getColor(props.color)};
   font-family: ${(props) => getFont(props.font)};
@@ -26,9 +29,9 @@ const HeadingBase = styled.span<HeadingProps>`
 const Heading = ({
   variant = "h1",
   size,
-  color = theme.colors.onSurface,
-  font = theme.fonts.primary,
-  weight = theme.weights.bold,
+  color = "onSurface",
+  font = "primary",
+  weight = "bold",
   margin,
   align = "left",
   children,
@@ -37,7 +40,7 @@ const Heading = ({
   const Element = variant as keyof JSX.IntrinsicElements;
 
   // Define size based on variant if not provided
-  const defaultSize = {
+  const defaultSize: Record<"h1" | "h2" | "h3" | "h4" | "h5" | "h6", keyof typeof theme.sizes> = {
     h1: "xxxlarge",
     h2: "xxlarge",
     h3: "xlarge",

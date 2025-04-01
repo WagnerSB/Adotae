@@ -159,15 +159,15 @@ function SignUp() {
         </div>
         <div>
           <InputLabel>Email:</InputLabel>
-          <Input name="email" placeholder="Digite seu e-mail" onChange={handleChange} />
+          <Input name="email" placeholder="Digite seu e-mail" onChange={handleChange} autoComplete="email"/>
         </div>
         <div>
           <InputLabel>Senha:</InputLabel>
-          <Input name="senha" type="password" placeholder="Crie sua senha" onChange={handleChange} />
+          <Input name="senha" type="password" placeholder="Crie sua senha" onChange={handleChange} autoComplete="new-password"/>
         </div>
         <div>
           <InputLabel>Confirme a Senha:</InputLabel>
-          <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} />
+          <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} autoComplete="new-password"/>
         </div>
         <div>
           <InputLabel>Website:</InputLabel>

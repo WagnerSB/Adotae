@@ -4,8 +4,19 @@ import { theme } from "../utils/theme";
 import Heading from "../utils/Heading";
 import { FaWhatsapp, FaInstagram, FaEnvelope } from "react-icons/fa";
 
+interface ContactModalProps {
+  show: boolean;
+  onClose: () => void;
+  ongName: string;
+  whatsapp: string;
+  instagram: string;
+  email: string;
+}
 
-const Modal = styled.div`
+
+const Modal = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "show", // Filtra a propriedade `show`
+})<{ show: boolean }>`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
   z-index: 1000;
@@ -100,7 +111,7 @@ const CustomTypographyB = styled.p`
   margin-right: 1.2rem;
 `;
 
-const ContactModal = ({ show, onClose, ongName, whatsapp, instagram, email }) => {
+const ContactModal: React.FC<ContactModalProps> = ({ show, onClose, ongName, whatsapp, instagram, email }) => {
     const handleWhatsappClick = () => {
         // Verifica se o whatsapp só contém digítos
         if (whatsapp && (/^\d+$/.test(whatsapp))) {

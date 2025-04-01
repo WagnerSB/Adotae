@@ -42,7 +42,9 @@ export const PetCard = styled.div`
 `;
 
 // Componente da Imagem
-export const PetCardImage = styled.img`
+export const PetCardImage = styled.img.withConfig({
+  shouldForwardProp: (prop) => prop !== "isInfo",
+})<{ isInfo?: boolean }>`
   width: 100%;
   height: auto;
   aspect-ratio: ${(props) => (props.isInfo ? "1.6" : "1")};

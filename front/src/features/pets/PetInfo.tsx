@@ -102,7 +102,9 @@ const Tag = styled.span`
   font-size: ${theme.sizes.small};
 `;
 
-const Modal = styled.div`
+const Modal = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "show", // Filtra a propriedade `show`
+})<{ show: boolean }>`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
   z-index: 1;
@@ -211,7 +213,7 @@ export default function PetInfo() {
     fetchOngInfo();
   }, [pet.data?.ONG]);
 
-  const openModal = (index) => {
+  const openModal = (index:number) => {
     setModalImageIndex(index);
     setShowModal(true);
   };
@@ -239,7 +241,7 @@ export default function PetInfo() {
 
   const defaultImage = "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg";
 
-  const getImageSrc = (index) => {
+  const getImageSrc = (index:number) => {
     if (pet.data?.fotos && pet.data?.fotos.length > 0) {
       return pet.data.fotos[index];
     }
@@ -271,14 +273,14 @@ export default function PetInfo() {
         </div>
         <InfoDiv>
           <Heading color="primary" margin="none">
-            {capitalizeWords(pet.data?.nome)}
+            {capitalizeWords(pet.data?.nome || "")}
           </Heading>
           <Heading variant="h6" color="secondary" margin="none">
-            {capitalizeWords(pet.data?.especie) +
+            {capitalizeWords(pet.data?.especie || "") +
               " | " +
-              capitalizeWords(pet.data?.sexo) +
+              capitalizeWords(pet.data?.sexo || "") +
               " | " +
-              capitalizeWords(pet.data?.porte)}
+              capitalizeWords(pet.data?.porte || "")}
           </Heading>
           <LocationDiv>
             <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
@@ -289,11 +291,11 @@ export default function PetInfo() {
             <CustomTypography>{ongInfo.name}</CustomTypography>
           </OngDiv>
           <Heading variant="h6" color="primary">
-            História de {capitalizeWords(pet.data?.nome)}
+            História de {capitalizeWords(pet.data?.nome || "")}
           </Heading>
           <CustomTypography>{pet.data?.descricao}</CustomTypography>
           <Heading variant="h6" color="primary" margin="xsmall">
-            Detalhes sobre {capitalizeWords(pet.data?.nome)}
+            Detalhes sobre {capitalizeWords(pet.data?.nome || "")}
           </Heading>
           <TagsDiv>
             {pet.data?.tags?.map((tag, index) => (
@@ -323,7 +325,7 @@ export default function PetInfo() {
   );
 }
 
-export function capitalizeWords(text) {
+export function capitalizeWords(text: string) {
   if (!text) return text;
   if (typeof text !== 'string') return ''; // Retorna uma string vazia se o argumento não for uma string
   return text

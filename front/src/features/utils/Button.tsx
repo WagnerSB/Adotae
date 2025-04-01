@@ -33,10 +33,14 @@ interface ButtonProps {
   variant?: "filled" | "outlined" | "disabled";
   colorType?: "primary" | "secondary" | "tertiary";
   align?: "left" | "center" | "right";
+  children?: React.ReactNode;
   disabled?: boolean;
 }
 
-const ButtonWrapper = styled.div<ButtonProps>`
+const ButtonWrapper = styled.div.withConfig({
+shouldForwardProp: (prop) =>
+  !["variant", "colorType", "align"].includes(prop),
+})<ButtonProps>`
   display: flex;
   justify-content: ${(props) =>
     props.align === "center"
@@ -47,7 +51,10 @@ const ButtonWrapper = styled.div<ButtonProps>`
   width: 100%;
 `;
 
-const FlexButton = styled.button<ButtonProps>`
+const FlexButton = styled.button.withConfig({
+  shouldForwardProp: (prop) =>
+    !["variant", "colorType", "align"].includes(prop),
+})<ButtonProps>`
   background-color: ${(props) => {
     if (props.variant === "outlined" || props.variant === "disabled")
       return props.theme.colors.surface;

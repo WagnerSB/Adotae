@@ -8,25 +8,28 @@ interface TypographyProps {
   margin?: keyof typeof theme.sizes;
   color?: keyof typeof theme.colors;
   font?: keyof typeof theme.fonts;
-  weigth?: keyof typeof theme.weights;
+  weight?: keyof typeof theme.weights;
   isTitle?: boolean;
   children?: React.ReactNode;
 }
 
-const TypographyBase = styled.span<TypographyProps>`
+const TypographyBase = styled.span.withConfig({
+  shouldForwardProp: (prop) =>
+    !["size", "color", "font", "weight", "margin", "align"].includes(prop),
+})<TypographyProps>`
   font-size: ${(props) => getFontSize(props.size)};
   color: ${(props) => getColor(props.color)};
   font-family: ${(props) => getFont(props.font)};
-  font-weight: ${(props) => getFontWeigth(props.weigth)};
+  font-weight: ${(props) => getFontWeigth(props.weight)};
   background-color: transparent;
   margin: ${(props) => getFontSize(props.margin)} 0;
 `;
 
 const Typography = ({
   size = "medium",
-  color = theme.colors.onSurface,
-  font = theme.fonts.primary,
-  weigth = theme.weights.regular,
+  color = "onSurface",
+  font = "primary",
+  weight = "regular",
   isTitle = false,
   margin,
   children,
@@ -39,7 +42,7 @@ const Typography = ({
         color={color}
         size={size}
         font={font}
-        weigth={weigth}
+        weight={weight}
         margin={margin}
       >
         {children}

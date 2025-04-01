@@ -67,12 +67,14 @@ const SignIn: React.FC = () => {
         <Input
           placeholder="Digite seu e-mail"
           onChange={(e) => setEmail(e.target.value)}
+          autoComplete="email"
         />
         <InputLabel>Senha:</InputLabel>
         <Input
           placeholder="Digite sua senha"
           type="password"
           onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password"
         />
         {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>

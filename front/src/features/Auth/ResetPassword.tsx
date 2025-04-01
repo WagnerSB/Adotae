@@ -65,6 +65,7 @@ const ResetPassword: React.FC = () => {
           placeholder="Digite sua nova senha"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
+          autoComplete="new-password"
         />
 
         <InputLabel>Confirmar Senha:</InputLabel>
@@ -73,6 +74,7 @@ const ResetPassword: React.FC = () => {
           placeholder="Confirme sua nova senha"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
+          autoComplete="new-password"
         />
 
         {error && <Typography variant="error">{error}</Typography>}
