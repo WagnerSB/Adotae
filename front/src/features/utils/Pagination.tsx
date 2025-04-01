@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { theme } from './theme';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
+import React from 'react';
 
 const PaginationContainer = styled.div`
   display: flex;
@@ -92,17 +93,23 @@ const PaginationItem = styled.li`
     background-color: ${theme.colors.primary};
   }
 `;
+interface PaginationProps {
+  totalDocuments: number;
+  perPage: number;
+  currentPage: number;
+  setPage: (page: number) => void;
+}
 
-const Pagination = ({ totalDocuments, perPage, currentPage, setPage }) => {
-  const totalPages = parseInt(Math.ceil(totalDocuments / perPage));
-  const handlePageChange = (pg: string) => {
+const Pagination: React.FC<PaginationProps> = ({ totalDocuments, perPage, currentPage, setPage }) => {
+  const totalPages: number = Math.ceil(totalDocuments / perPage);
+  const handlePageChange = (pg: string | number) => {
     if (pg === '+') {
       setPage(Math.min(currentPage + 1, totalPages));
     }
     else if (pg === '-') {
       setPage(Math.max(currentPage - 1, 1));
     } else {
-      setPage(pg);
+      setPage(Number(pg));
     }
   }
 

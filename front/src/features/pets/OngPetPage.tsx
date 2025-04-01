@@ -63,8 +63,8 @@ const PetPage: React.FC = () => {
         ))}
       </PetGrid>
       <Pagination
-        totalDocuments={paginationInfo.total_documents}
-        perPage={paginationInfo.per_page}
+        totalDocuments={paginationInfo.total_documents ?? 0}
+        perPage={paginationInfo.per_page ?? 20}
         currentPage={page}
         setPage={setPage}
       />

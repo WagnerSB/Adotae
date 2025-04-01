@@ -42,19 +42,19 @@ const Label = styled.label`
 `;
 
 export default function AddBlogPost() {
-  const editorRef = useRef(null);
+  const editorRef = useRef<Editor['editor'] | null>(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [photo, setPhoto] = useState('');
   const navigate = useNavigate();
   const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-  const handleEditorChange = (content) => {
+  const handleEditorChange = (content: string) => {
     setContent(content);
   };
 
-  const handleFotosChange = (event) => {
-    const file = event.target.files[0];
+  const handleFotosChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     
     if (file) {
       const reader = new FileReader();
@@ -69,9 +69,13 @@ export default function AddBlogPost() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const user = localStorage.getItem('user');
+    if (!user) {
+      alert('Usuário não autenticado. Por favor, faça login novamente.');
+      return;
+    }
     const parsedUser = JSON.parse(user);
     const token = parsedUser.token;
     const post = { title, content, photo};
@@ -134,18 +138,21 @@ export default function AddBlogPost() {
               var input = document.createElement('input');
               input.setAttribute('type', 'file');
               input.setAttribute('accept', 'image/*');
-              input.onchange = function () {
-                var file = this.files[0];
+              input.onchange = function (event: Event) {
+                const target = event.target as HTMLInputElement;
+                const file = target.files?.[0];
+                if(file){
                 var reader = new FileReader();
                 reader.onload = function () {
                   var id = 'blobid' + (new Date()).getTime();
                   var blobCache = tinymce.activeEditor.editorUpload.blobCache;
-                  var base64 = reader.result.split(',')[1];
-                  var blobInfo = blobCache.create(id, file, base64);
+                  var base64 = reader.result?.toString().split(',')[1];
+                  var blobInfo = blobCache.create(id, file, base64 || '');
                   blobCache.add(blobInfo);
                   cb(blobInfo.blobUri(), { title: file.name });
                 };
                 reader.readAsDataURL(file);
+                }
               };
               input.click();
             },

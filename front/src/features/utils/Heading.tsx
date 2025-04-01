@@ -12,6 +12,7 @@ interface HeadingProps {
   margin?: keyof typeof theme.sizes;
   align?: "left" | "center" | "right";
   children?: React.ReactNode;
+  style?: React.CSSProperties;
 }
 
 const HeadingBase = styled.span.withConfig({

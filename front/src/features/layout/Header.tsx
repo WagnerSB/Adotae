@@ -1,10 +1,15 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { HamburgerIcon, Lista, ListItem, Navbar } from "./Barra";
-import Typography from "../utils/Typography";
 import { useAuthContext } from "../../hooks/useAuth";
 import Heading from "../utils/Heading";
 
-export default function Header({ isOpen, setIsOpen }) {
+
+interface HeaderProps {
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean)=> void;
+}
+
+const Header: React.FC<HeaderProps> = ({ isOpen, setIsOpen }) => {
   const navigate = useNavigate();
   // Utiliza o location para definir em qual página está para estilizar
   const location = useLocation();
@@ -119,3 +124,6 @@ export default function Header({ isOpen, setIsOpen }) {
     </Navbar>
   );
 }
+
+
+export default Header;

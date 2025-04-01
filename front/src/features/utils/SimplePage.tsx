@@ -1,8 +1,6 @@
 import React from "react";
 import styled from "styled-components";
 import { theme } from "./theme";
-import { getColor } from "./themeUtils";
-import Typography from "./Typography";
 import { ArrowLeftCircleIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
 import Heading from "./Heading";
@@ -21,7 +19,7 @@ const StyledSimplePage = styled.div<SimplePage>`
   align-items: left;
   justify-content: center;
   border-radius: 10px;
-  box-shadow: ${(props) => theme.shadows.level1};
+  box-shadow: ${theme.shadows.level1};
 `;
 
 const BackButton = styled.button`
@@ -43,20 +41,19 @@ const StyledDiv = styled.div`
 `;
 
 export default function SimplePage({
-  color,
   children,
   title,
   ...props
 }: SimplePage) {
   const navigate = useNavigate();
   return (
-    <StyledSimplePage color={color} {...props}>
+    <StyledSimplePage {...props}>
       <StyledDiv>
         <div
           style={{
             display: "flex",
             justifyContent: "flex-start",
-            alignItems: "center", // Centraliza verticalmente os itens
+            alignItems: "center",
             gap: "1rem",
             marginBottom: theme.sizes.xsmall,
             border: `none`,

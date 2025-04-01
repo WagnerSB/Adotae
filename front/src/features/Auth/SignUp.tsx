@@ -10,8 +10,6 @@ import { signUp } from "../../api/userApi";
 
 import  SignUpModal  from "./SignUpSuccess";
 
-import { useNavigate } from "react-router-dom";
-
 const BackgroundModal = styled.div`
   display: flex;
   flex-direction: column;
@@ -72,12 +70,12 @@ function SignUp() {
     setShowSuccessModal(false);
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const validateForm = () => {
-    setErrorMessage(""); // Resetando erro antes da validação
+    setErrorMessage("");
     const requiredFields = ["nomeONG", "cnpj", "nomeResponsavel", "cep", "endereco", "telefone", "email", "senha", "confirmarSenha"];
     const fieldNames = ["Nome da ONG", "CNPJ", "Nome do Responsável", "CEP", "Endereço", "Telefone para contato", "Email", "Senha", "Confirme a Senha"];
     
@@ -121,8 +119,11 @@ function SignUp() {
       const result = await signUp(user);
       setShowSuccessModal(true);
 
-    } catch (error) {
-      setErrorMessage(error.response.data.error + ". Tente novamente.");
+    } catch (err) {
+      const error = err as {response?: {data?: {error: string}}}
+      if (error.response && error.response.data){
+        setErrorMessage(error.response.data.error + ". Tente novamente.");
+    }
     }
   };
 
