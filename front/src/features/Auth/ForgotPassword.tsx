@@ -1,29 +1,25 @@
 import React, { FormEvent, useState } from "react";
-import { useSignIn } from "../../hooks/useSignIn";
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../../hooks/useAuth";
+import styled from "styled-components";
 import Input from "../utils/Input";
 import Button from "../utils/Button";
 import Typography from "../utils/Typography";
-import { useNavigate } from "react-router-dom";
-import { useAuthContext } from "../../hooks/useAuth";
-import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
-import { theme } from "../utils/theme";
+import Heading from "../utils/Heading";
 import { BackgroundModal } from './loginElements';
-import styled from "styled-components";
+import { theme } from "../utils/theme";
 
-const ErrorBox = styled.div`
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 10px;
-  margin-top: 10px;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-`;
+import { forgotPassword } from "../../api/forgotPasswordApi";
 
+
+// Componente SignIn de Recuperação de Senha
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const navigate = useNavigate();
+  const { dispatch } = useAuthContext();
 
   const openModal = () => {
     setShowSuccessModal(true);
@@ -33,20 +29,15 @@ const SignIn: React.FC = () => {
     setShowSuccessModal(false);
   };
 
-  const { dispatch } = useAuthContext();
-  const navigate = useNavigate();
-
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
- 
+
     try {
-      const result = await signUp(user);
-      setShowSuccessModal(true);
+        const response = await forgotPassword(email);
+        setShowSuccessModal(true);
 
     } catch (error) {
-      // console.dir(error);
-      setErrorMessage("Tente novamente.");
+
     }
   };
 
@@ -57,11 +48,21 @@ const SignIn: React.FC = () => {
         <InputLabel>E-mail:</InputLabel>
         <Input
           placeholder="Digite seu e-mail"
+          value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
+
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Avançar</Button>
-        <br></br><p>Enviaremos um código de verificação para seu email.</p>
+        <br />
+        <p>Enviaremos um código de verificação para seu e-mail.</p>
+
+        {showSuccessModal && (
+          <div>
+            <Typography variant="h2">E-mail enviado!</Typography>
+            <p>Verifique sua caixa de entrada para recuperar a senha.</p>
+            <Button onClick={closeModal}>Fechar</Button>
+          </div>
+        )}
       </form>
     </BackgroundModal>
   );

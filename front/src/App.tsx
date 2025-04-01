@@ -23,6 +23,7 @@ import OngBlog from "./features/blog/OngBlog";
 import ViewPost from "./features/blog/ViewPost";
 
 import ForgotPassword from "./features/Auth/ForgotPassword";
+import ResetPassword from "./features/Auth/ResetPassword";
 
 function App() {
   const { user } = useAuthContext();
@@ -51,7 +52,8 @@ function App() {
         
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},
-        {path: "/reset", element: <ForgotPassword />}
+        {path: "/reset", element: <ForgotPassword />},
+        {path: "/reset_password", element: <ResetPassword />}
         
       ],
     },

@@ -10,6 +10,11 @@ import re
 from dotenv import load_dotenv
 from email_validator import validate_email, EmailNotValidError
 
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+
 
 load_dotenv()
 
@@ -164,6 +169,7 @@ def register():
 
     return jsonify({'message': 'Usuário registrado com sucesso'}), 201
 
+
 @rotasLogin.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
@@ -183,6 +189,7 @@ def login():
     token = generate_token(str(user['_id']))
     return jsonify({'token': token, 'name': ong_name, 'uuid': ong_uuid}), 200
 
+
 @rotasLogin.route('/password_forgot', methods=['POST'])
 def forgot_password():
     data = request.get_json()
@@ -190,16 +197,20 @@ def forgot_password():
     email = data.get('email').lower()
 
     user = users.find_one({'email': email})
-    if not user:
-        return jsonify({'error': 'User not found'}), 404
+    # if not user:
+    #     print("User not found")
+    #     return jsonify({'error': 'User not found'}), 404
 
     if user:
         token = os.urandom(20).hex()
         salt = bcrypt.gensalt()
         hashed_token = bcrypt.hashpw(token.encode('utf-8'), salt)
         users.update_one({'email': email}, {'$set': {'reset_token': hashed_token}})
+
+        reset_link = f"http://localhost:5173/reset_password?token={token}&email={email}"
+        # reset_link = f"http://localhost:5173/reset_password"
         
-        print(token)
+        send_email(email, reset_link)
         # send email with token
         
 
@@ -235,3 +246,32 @@ def reset_password():
     users.update_one({'email': email}, {'$set': {'password': hashed_password}, '$unset': {'reset_token': ""}})
     
     return jsonify({'message': 'Senha atualizada com sucesso'}), 200
+
+
+def send_email(email, reset_link):
+    sender_email = os.getenv('SENDER_EMAIL')
+    sender_password = os.getenv('SENDER_PASSWORD')
+    
+    # Definir o conteúdo do e-mail
+    subject = "Redefinição de Senha"
+    body = f"Olá,\n\nVocê solicitou a redefinição de sua senha. Clique no link abaixo para redefinir a sua senha:\n\n{reset_link}\n\nSe você não solicitou a redefinição de senha, por favor, ignore este e-mail."
+    
+    # Criando o objeto do e-mail
+    message = MIMEMultipart()
+    message['From'] = sender_email
+    message['To'] = email
+    message['Subject'] = subject
+    
+    # Corpo do e-mail
+    message.attach(MIMEText(body, 'plain'))
+    
+    try:
+        server = smtplib.SMTP('smtp.gmail.com', 587)  # Conectar ao servidor SMTP do Gmail
+        server.starttls()  # Usar TLS para segurança
+        server.login(sender_email, sender_password)  # Fazer login
+        text = message.as_string()  # Converter a mensagem em formato de string
+        server.sendmail(sender_email, email, text)  # Enviar o e-mail
+        server.quit()  # Fechar a conexão com o servidor
+        print(f"E-mail enviado para {email} com sucesso!")
+    except Exception as e:
+        print(f"Erro ao enviar e-mail: {e}")
