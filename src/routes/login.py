@@ -10,18 +10,23 @@ import re
 from dotenv import load_dotenv
 from email_validator import validate_email, EmailNotValidError
 
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
-
-
+from flask_mail import Mail, Message
 
 load_dotenv()
 
 rotasLogin = Blueprint('login', __name__)
 
+# Configuração Flask mail para enviar email
+app = Flask(__name__)
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_USERNAME'] = os.getenv('SENDER_EMAIL')
+app.config['MAIL_PASSWORD'] = os.getenv('SENDER_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('SENDER_EMAIL')
+mail = Mail(app)
 
-#app = Flask(__name__)
 
 # Configuração do MongoDB
 URL = os.getenv('URL')
@@ -208,10 +213,8 @@ def forgot_password():
         users.update_one({'email': email}, {'$set': {'reset_token': hashed_token}})
 
         reset_link = f"http://localhost:5173/reset_password?token={token}&email={email}"
-        # reset_link = f"http://localhost:5173/reset_password"
         
         send_email(email, reset_link)
-        # send email with token
         
 
     return jsonify({'message': 'Email sent'}), 200
@@ -249,29 +252,13 @@ def reset_password():
 
 
 def send_email(email, reset_link):
-    sender_email = os.getenv('SENDER_EMAIL')
-    sender_password = os.getenv('SENDER_PASSWORD')
-    
-    # Definir o conteúdo do e-mail
-    subject = "Redefinição de Senha"
-    body = f"Olá,\n\nVocê solicitou a redefinição de sua senha. Clique no link abaixo para redefinir a sua senha:\n\n{reset_link}\n\nSe você não solicitou a redefinição de senha, por favor, ignore este e-mail."
-    
-    # Criando o objeto do e-mail
-    message = MIMEMultipart()
-    message['From'] = sender_email
-    message['To'] = email
-    message['Subject'] = subject
-    
-    # Corpo do e-mail
-    message.attach(MIMEText(body, 'plain'))
-    
     try:
-        server = smtplib.SMTP('smtp.gmail.com', 587)  # Conectar ao servidor SMTP do Gmail
-        server.starttls()  # Usar TLS para segurança
-        server.login(sender_email, sender_password)  # Fazer login
-        text = message.as_string()  # Converter a mensagem em formato de string
-        server.sendmail(sender_email, email, text)  # Enviar o e-mail
-        server.quit()  # Fechar a conexão com o servidor
-        print(f"E-mail enviado para {email} com sucesso!")
+        with app.app_context():
+            msg = Message(
+                subject="Redefinição de Senha",
+                recipients=[email],
+                body=f"Olá,\n\nVocê solicitou a redefinição de sua senha. Clique no link abaixo para redefinir a sua senha:\n\n{reset_link}\n\nSe você não solicitou a redefinição de senha, por favor, ignore este e-mail."
+            )
+            mail.send(msg)
     except Exception as e:
         print(f"Erro ao enviar e-mail: {e}")

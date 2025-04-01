@@ -1,7 +1,6 @@
 import React, { FormEvent, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { resetPassword } from "../../api/forgotPasswordApi"; // Supondo que você tenha uma função de API
-import styled from "styled-components";
+import { resetPassword } from "../../api/forgotPasswordApi";
 import Input from "../utils/Input";
 import Button from "../utils/Button";
 import Typography from "../utils/Typography";
@@ -22,14 +21,13 @@ const ResetPassword: React.FC = () => {
   const token = searchParams.get("token");
   const email = searchParams.get("email");
 
-  // Função para abrir o modal de sucesso
   const openModal = () => {
     setShowSuccessModal(true);
   };
 
   const closeModal = () => {
     setShowSuccessModal(false);
-    navigate("/login"); // Redireciona o usuário para a página de login
+    navigate("/signin"); // Redireciona o usuário para a página de login
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -46,10 +44,8 @@ const ResetPassword: React.FC = () => {
     }
 
     try {
-      // Supondo que a função resetPassword envie a requisição para o servidor
       const response = await resetPassword(email, token, newPassword);
 
-      // Caso a senha seja redefinida com sucesso, mostramos o modal
       if (response.status === 200) {
         openModal();
       }

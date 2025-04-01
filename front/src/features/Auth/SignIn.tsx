@@ -28,6 +28,11 @@ const SignIn: React.FC = () => {
   const navigate = useNavigate();
   const userLogin = useSignIn();
 
+  const handleForgotPassword = async (e: FormEvent) => {
+    e.preventDefault();
+    navigate('/reset');
+  }
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     userLogin.mutate(
@@ -71,7 +76,7 @@ const SignIn: React.FC = () => {
         />
         {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Entrar</Button>
-        <Button style={{ width: "100%", marginTop: theme.sizes.medium, marginBottom: theme.sizes.small }}>Esqueci minha senha</Button>
+        <Button style={{ width: "100%", marginTop: theme.sizes.medium, marginBottom: theme.sizes.small }} onClick={handleForgotPassword}>Esqueci minha senha</Button>
           <p style={{paddingTop: 10}}>
             Ainda não tem login? <u><b><a href="/signup">Faça seu cadastro</a></b></u>
           </p>
