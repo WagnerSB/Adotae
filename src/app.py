@@ -4,6 +4,7 @@ from flask_cors import CORS
 from routes.petController import rotasPetController
 from routes.blogController import rotasBlogController
 from routes.login import rotasLogin
+from routes.profileController import rotasProfileController
 app = Flask(__name__)
 
 
@@ -17,7 +18,7 @@ def download_images(filename):
 app.register_blueprint(rotasPetController)
 app.register_blueprint(rotasLogin)
 app.register_blueprint(rotasBlogController)
-
+app.register_blueprint(rotasProfileController)
 
 if __name__ == '__main__':
     app.run(debug=True, port=3000)
