@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 import { theme } from '../utils/theme';
 import BlogPost from './BlogPost';
+import Spinner from '../utils/Spinner';
 
 const PageDiv = styled.div`
   padding: 2rem;
@@ -25,10 +26,12 @@ export default function Blog() {
   const [posts, setPosts] = useState([{"_id": "", "title": "", "content": "", "createdAt": "", "photo": ""}]);
   const [page, setPage] = useState(1);
   const [totalDocuments, setTotalDocuments] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   const defaultImage = 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg'
 
   const fetchGetAllPosts = async (page) => {
+    setIsLoading(true);
     try {
       const response = await fetch(`${BASE_URL}searchBlog?page=${page}`);
       if (response.ok) {
@@ -40,6 +43,8 @@ export default function Blog() {
       }
     } catch (error) {
       console.error("Erro ao buscar as informações da ONG:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -49,7 +54,8 @@ export default function Blog() {
 
   return (
     <PageDiv>
-      {posts.map((post, index)=>(
+      {!isLoading ? (
+      posts.map((post, index)=>(
         <BlogPost 
           key={index}
           id = {post._id}
@@ -58,7 +64,9 @@ export default function Blog() {
           date={post.createdAt}
           text={stripHtml(post.content)}
         />
-      ))}
+      ))) : (
+        <Spinner/>
+      )}
     </PageDiv>
   );
 }

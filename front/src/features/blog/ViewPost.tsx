@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { theme } from '../utils/theme';
+import Spinner from '../utils/Spinner';
 
 const PostContainer = styled.div`
   padding: 2rem;
@@ -72,7 +73,7 @@ const ViewPost: React.FC = () => {
     fetchPost(id);
   }, [id]);
 
-  if (isLoading) return <p>Carregando...</p>;
+  if (isLoading) return <Spinner/>;
   if (error) return <p>{error}</p>;
 
   return (

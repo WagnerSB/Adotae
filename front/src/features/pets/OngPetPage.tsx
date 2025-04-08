@@ -8,6 +8,7 @@ import { theme } from '../utils/theme';
 import { FaPlusCircle } from 'react-icons/fa';
 import { useState } from 'react';
 import Pagination from '../utils/Pagination';
+import Spinner from '../utils/Spinner';
 
 const AddPetCard = styled.div`
   display: flex;
@@ -44,7 +45,7 @@ const PetPage: React.FC = () => {
   const paginationInfo = { page: pg, per_page, total_documents };
   const navigate = useNavigate();
 
-  if (isLoading) return <p>Carregando...</p>;
+  if (isLoading) return <Spinner/>;
   if (error) return <p>Erro ao carregar pets.</p>;
 
   return (

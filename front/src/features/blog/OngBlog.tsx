@@ -5,6 +5,7 @@ import { theme } from '../utils/theme';
 import SimplePage from '../utils/SimplePage';
 import { FaPlusCircle } from 'react-icons/fa';
 import BlogPost from './BlogPost';
+import Spinner from '../utils/Spinner';
 
 const AddPostCard = styled.div`
   display: flex;
@@ -76,7 +77,7 @@ const OngBlog: React.FC = () => {
     fetchGetAllPosts(uuid);
   }, [uuid]);
 
-  if (isLoading) return <p>Carregando...</p>;
+  if (isLoading) return <Spinner/>;
   if (error) return <p>{error}</p>;
 
   return (

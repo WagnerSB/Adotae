@@ -144,13 +144,13 @@ export default function TagFilter({ tags, setTags }) {
   };
 
   return (
-    <div style={{ zIndex: 3, flex: 1.3}}>
+    <div style={{ flex: 1.3}}>
       <TagContainer onClick={() => setIsModalOpen(true)}>
         <span>Adicionar Tags</span>
       </TagContainer>
 
       {isModalOpen && (
-        <ModalOverlay>
+        <ModalOverlay style={{ zIndex: 1}}>
           <ModalContent>
             <CloseButton onClick={() => setIsModalOpen(false)}>&times;</CloseButton>
             <h3 style={{marginBottom: '0.5rem'}}>Tags</h3>

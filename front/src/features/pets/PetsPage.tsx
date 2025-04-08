@@ -4,6 +4,7 @@ import { Pet } from "./Pet";
 import { useState, useEffect } from "react";
 import TagFilter from "../utils/TagFilter";
 import Pagination from "../utils/Pagination";
+import Spinner from "../utils/Spinner";
 
 const PetPage: React.FC = () => {
   const [filters, setFilters] = useState(() => {
@@ -96,7 +97,7 @@ const PetPage: React.FC = () => {
       (<PetGrid>
         {Array.isArray(pets) && pets.map((pet) => <Pet pet={pet} key={pet?._id} />)}
       </PetGrid>) : (
-        <p>Carregando...</p>
+        <Spinner/>
       )}
       <Pagination
         totalDocuments = {paginationInfo.total_documents ?? 0}
