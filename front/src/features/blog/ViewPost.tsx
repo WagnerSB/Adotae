@@ -39,6 +39,10 @@ const PostContent = styled.div`
   font-size: ${theme.sizes.paragraph};
   color: ${theme.colors.secondary};
   line-height: 1.6;
+
+  img {
+    max-width: 100%;
+  }
 `;
 
 const ViewPost: React.FC = () => {

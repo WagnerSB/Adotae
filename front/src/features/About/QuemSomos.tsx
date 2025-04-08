@@ -95,7 +95,10 @@ export default function quemSomos() {
   return (
     <PageDiv>
       <Heading color="primary" margin="none">Quem Somos?</Heading>
-      <CustomTypography>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex.</CustomTypography>
+      <CustomTypography>O Adote um Pet é um projeto criado em 2024 dentro da disciplina Práticas Curriculares em Sociedade do IFSul – Campus Passo Fundo. Nosso propósito é apoiar ONGs e protetores de animais no processo de adoção, oferecendo uma plataforma centralizada para divulgar pets que aguardam um novo lar.
+      Sabemos que encontrar um animal para adoção pode ser um desafio tanto para quem busca um companheiro quanto para quem trabalha no resgate e cuidado desses animais. Por isso, desenvolvemos este site para reunir informações de forma organizada, facilitando a conexão entre adotantes e instituições que abrigam os pets.
+      Acreditamos que a tecnologia pode ser uma grande aliada na causa animal, promovendo adoções responsáveis e ajudando a transformar vidas – tanto de animais quanto de pessoas. Se você está em busca de um amigo de quatro patas ou deseja apoiar essa iniciativa, junte-se a nós nessa missão!
+      </CustomTypography>
       <Heading size="medium" color="primary" margin="none">Acompanhe-nos e as nossas ONGS parceiras!</Heading>
       <ContactInfo>
       <PaginationButton onClick={handlePreviousPage} disabled={page === 1}>
