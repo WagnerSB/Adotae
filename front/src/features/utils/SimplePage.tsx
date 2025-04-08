@@ -12,11 +12,10 @@ interface SimplePage {
 
 const StyledSimplePage = styled.div<SimplePage>`
   background-color: ${theme.colors.onPrimaryContainer};
-  width: 100%;
-  padding: 2rem;
+  width: 90%;
+  padding-top: 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: left;
   justify-content: center;
   border-radius: 10px;
   box-shadow: ${theme.shadows.level1};

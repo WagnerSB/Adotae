@@ -14,16 +14,14 @@ const AddPetCard = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 220px;
-  height: 220px;
+  width: 216px;
+  height: 290px;
   border-radius: 10px;
   border: 2px dashed ${theme.colors.primary};
   background-color: ${theme.colors.onPrimaryContainer};
   color: ${theme.colors.primary};
   cursor: pointer;
   transition: transform 0.3s;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
   &:hover {
     transform: scale(1.05);
   }
@@ -51,7 +49,7 @@ const PetPage: React.FC = () => {
 
   return (
     <SimplePage title='Meus Pets'>
-      <PetGrid style={{"marginTop":"1rem"}}>
+      <PetGrid style={{"marginTop":"1rem", "justifyContent":"center"}}>
         <AddPetCard onClick={() => navigate(`./../novo-pet`)}>
           <AddPetIcon />
           <AddPetText>Adicionar novo PET</AddPetText>

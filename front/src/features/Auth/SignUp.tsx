@@ -8,7 +8,7 @@ import styled from "styled-components";
 import { UserModel } from "../../models/user.model";
 import { signUp } from "../../api/userApi";
 
-import  SignUpModal  from "./SignUpSuccess";
+import SignUpModal from "./SignUpSuccess";
 
 const BackgroundModal = styled.div`
   display: flex;
@@ -17,16 +17,20 @@ const BackgroundModal = styled.div`
   justify-content: center;
   border-radius: 8px;
   background-color: ${theme.colors.onPrimaryContainer};
-  padding: 2% 10%;
+  padding-top: 2%;
+  padding-bottom: 4%;
+  padding-left: 3%;
+  padding-right: 3%;
+
 `;
 
 const FormGrid = styled.form`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(4, auto);
-  gap: ${theme.sizes.medium};
+  grid-template-columns: repeat(3, 300px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 25px;
   width: 100%;
-  max-width: 800px;
+  max-width: 1100px;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -78,7 +82,7 @@ function SignUp() {
     setErrorMessage("");
     const requiredFields = ["nomeONG", "cnpj", "nomeResponsavel", "cep", "endereco", "telefone", "email", "senha", "confirmarSenha"];
     const fieldNames = ["Nome da ONG", "CNPJ", "Nome do Responsável", "CEP", "Endereço", "Telefone para contato", "Email", "Senha", "Confirme a Senha"];
-    
+
     for (let i = 0; i < requiredFields.length; i++) {
       const field = requiredFields[i];
       if (!formData[field as keyof typeof formData].trim()) {
@@ -86,7 +90,7 @@ function SignUp() {
         return false;
       }
     }
-    
+
 
     if (formData.senha !== formData.confirmarSenha) {
       setErrorMessage("As senhas não conferem");
@@ -120,16 +124,16 @@ function SignUp() {
       setShowSuccessModal(true);
 
     } catch (err) {
-      const error = err as {response?: {data?: {error: string}}}
-      if (error.response && error.response.data){
+      const error = err as { response?: { data?: { error: string } } }
+      if (error.response && error.response.data) {
         setErrorMessage(error.response.data.error + ". Tente novamente.");
-    }
+      }
     }
   };
 
   return (
     <BackgroundModal>
-      <Heading align="center" variant="h1">
+      <Heading align="center" variant="h1" margin="small">
         Ainda não tem login? Cadastre-se!*
       </Heading>
       <FormGrid onSubmit={handleSubmit}>
@@ -159,15 +163,15 @@ function SignUp() {
         </div>
         <div>
           <InputLabel>Email:</InputLabel>
-          <Input name="email" placeholder="Digite seu e-mail" onChange={handleChange} autoComplete="email"/>
+          <Input name="email" placeholder="Digite seu e-mail" onChange={handleChange} autoComplete="email" />
         </div>
         <div>
           <InputLabel>Senha:</InputLabel>
-          <Input name="senha" type="password" placeholder="Crie sua senha" onChange={handleChange} autoComplete="new-password"/>
+          <Input name="senha" type="password" placeholder="Crie sua senha" onChange={handleChange} autoComplete="new-password" />
         </div>
         <div>
           <InputLabel>Confirme a Senha:</InputLabel>
-          <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} autoComplete="new-password"/>
+          <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} autoComplete="new-password" />
         </div>
         <div>
           <InputLabel>Website:</InputLabel>
@@ -179,10 +183,12 @@ function SignUp() {
         </div>
 
         <div>
-          <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>
+          <Button style={{ width: "100%", marginTop: "45px" }}>
             Criar conta
           </Button>
-          <p>*Novos cadastros passam por uma validação. Entraremos em contato.</p>
+          <p style={{ fontSize: '12px', marginTop:"10px"}}>
+            *Novos cadastros passam por uma validação. Entraremos em contato.
+          </p>
 
           {/* Exibir a mensagem de erro se existir */}
           {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
