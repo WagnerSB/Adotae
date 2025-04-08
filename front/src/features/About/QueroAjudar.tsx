@@ -122,7 +122,12 @@ export default function QueroAjudar() {
   return (
     <PageDiv>
       <Heading color="primary" margin="none">Você sabia que a Adote um Pet aceita doações?</Heading>
-      <CustomTypography style={{ marginBottom: theme.sizes.medium }}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin pellentesque nulla sed egestas. Fusce pellentesque lacinia scelerisque. Etiam est elit, mattis in efficitur id, malesuada vel erat. Ut ac ex massa. Nulla vel tempor urna. In hac habitasse platea dictumst. Aliquam posuere nisi elit, ac dapibus lacus maximus eget. Suspendisse porttitor lorem dui, ac porttitor felis rutrum a. Nulla at neque nisl. Ut ut mollis ex.</CustomTypography>
+      <CustomTypography style={{ marginBottom: theme.sizes.medium }}>Se você deseja fazer a diferença na vida de animais que aguardam um
+       lar, existem várias formas de contribuir com o Adote um Pet e as ONGs parceiras. Sua ajuda é fundamental para garantir
+        que esses pets tenham os cuidados necessários enquanto esperam por uma família. Se preferir, você também pode 
+        contribuir financeiramente para ajudar nas despesas com alimentação, vacinas, castrações e outros cuidados 
+        veterinários. Cada contribuição, por menor que seja, faz toda a diferença! Juntos, podemos proporcionar mais 
+        conforto e dignidade para esses animais enquanto eles aguardam por uma adoção responsável.</CustomTypography>
       <Heading size='xmedium' color="primary" margin="none">O que posso doar?</Heading>
       <CustomList>
         <li>Ração, sachês e petiscos</li>

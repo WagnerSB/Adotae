@@ -125,8 +125,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ show, onClose, ongName, wha
         <Modal show={show} onClick={onClose}>
             <ContactModalContent onClick={(e) => e.stopPropagation()}>
                 <Heading color="primary" margin="none">Quer Adotar?</Heading>
-                <CustomTypography>Para prosseguir com o processo de adoção ou saber mais informações sobre o animal, entre em contato com a ONG responsável!</CustomTypography>
-                <Heading size="medium" color="primary" margin="none">{ongName}</Heading>
+                <CustomTypography style={{width:"96%"}}>Para prosseguir com o processo de adoção ou saber mais informações sobre o animal, entre em contato com a ONG responsável!</CustomTypography>
+                <Heading size="medium" color="primary" margin="xsmall">{ongName}</Heading>
                 <ContactInfo>
                     <ContactItem>
                         <FaWhatsapp size={25} color="green" />
@@ -141,7 +141,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ show, onClose, ongName, wha
                         <CustomTypographyB>{email}</CustomTypographyB>
                     </ContactItem>
                 </ContactInfo>
-                <CustomButton onClick={handleWhatsappClick}>Prosseguir para Whatsapp
+                <CustomButton style={{marginTop:"1.5rem"}} onClick={handleWhatsappClick}>Prosseguir para Whatsapp
                     <FaWhatsapp size={25} color={theme.colors.onPrimaryContainer} />
                 </CustomButton>
             </ContactModalContent>

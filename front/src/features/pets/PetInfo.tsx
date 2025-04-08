@@ -174,7 +174,7 @@ const CustomButton = styled.button`
   font-size: ${theme.sizes.paragraph};
   cursor: pointer;
   width: 92%;
-  margin-top: 1rem;
+  margin-top: 1.6rem;
 
   &:hover {
     background-color: ${theme.colors.primaryContainer};
@@ -275,7 +275,7 @@ export default function PetInfo() {
           <Heading color="primary" margin="none">
             {capitalizeWords(pet.data?.nome || "")}
           </Heading>
-          <Heading variant="h6" color="secondary" margin="none">
+          <Heading variant="h6" color="secondary" margin="xsmall">
             {capitalizeWords(pet.data?.especie || "") +
               " | " +
               capitalizeWords(pet.data?.sexo || "") +
@@ -284,7 +284,7 @@ export default function PetInfo() {
           </Heading>
           <LocationDiv>
             <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
-            <CustomTypography>{pet.data?.local}</CustomTypography>
+            <CustomTypography>{capitalizeWords(pet.data?.local || "")}</CustomTypography>
           </LocationDiv>
           <OngDiv>
             <HomeIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
@@ -293,16 +293,16 @@ export default function PetInfo() {
           <Heading variant="h6" color="primary">
             História de {capitalizeWords(pet.data?.nome || "")}
           </Heading>
-          <CustomTypography>{pet.data?.descricao}</CustomTypography>
-          <Heading variant="h6" color="primary" margin="xsmall">
+          <CustomTypography style={{paddingRight:"1rem"}}>{pet.data?.descricao}</CustomTypography>
+          <Heading variant="h6" color="primary">
             Detalhes sobre {capitalizeWords(pet.data?.nome || "")}
           </Heading>
-          <TagsDiv>
+          <TagsDiv style={{width:"96%"}}>
             {pet.data?.tags?.map((tag, index) => (
               <Tag key={index}>{tag}</Tag>
             ))}
           </TagsDiv>
-          <CustomButton onClick={openContactModal}>Quero Adotar</CustomButton>
+          <CustomButton style={{ width: "96%"}} onClick={openContactModal}>Quero Adotar</CustomButton>
         </InfoDiv>
       </Main>
       {showModal && (
