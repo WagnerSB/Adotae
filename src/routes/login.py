@@ -31,6 +31,7 @@ mail = Mail(app)
 
 # Configuração do MongoDB
 URL = os.getenv('URL')
+FRONT_URL = os.getenv('FRONT_URL')
 client = MongoClient(URL)
 db = client['PETs']
 users = db['ONGs']
@@ -210,7 +211,7 @@ def forgot_password():
         hashed_token = bcrypt.hashpw(token.encode('utf-8'), salt)
         users.update_one({'email': email}, {'$set': {'reset_token': hashed_token}})
 
-        reset_link = f"http://localhost:5173/reset_password?token={token}&email={email}"
+        reset_link = f"{FRONT_URL}reset_password?token={token}&email={email}"
         try:
             send_email(email, reset_link)
         except Exception as e:
