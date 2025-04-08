@@ -202,9 +202,6 @@ def forgot_password():
     email = data.get('email').lower()
 
     user = users.find_one({'email': email})
-    # if not user:
-    #     print("User not found")
-    #     return jsonify({'error': 'User not found'}), 404
 
     if user:
         token = os.urandom(20).hex()
@@ -213,8 +210,12 @@ def forgot_password():
         users.update_one({'email': email}, {'$set': {'reset_token': hashed_token}})
 
         reset_link = f"http://localhost:5173/reset_password?token={token}&email={email}"
-        
-        send_email(email, reset_link)
+        try:
+            send_email(email, reset_link)
+        except Exception as e:
+            return jsonify({'message': f'Erro ao enviar email'}), 500
+    else:
+        return jsonify({'message': f'Erro ao enviar email'}), 502
         
 
     return jsonify({'message': 'Email sent'}), 200
@@ -261,4 +262,4 @@ def send_email(email, reset_link):
             )
             mail.send(msg)
     except Exception as e:
-        print(f"Erro ao enviar e-mail: {e}")
+        raise Exception(e)

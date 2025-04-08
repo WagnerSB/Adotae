@@ -11,15 +11,15 @@ import { BackgroundModal } from './loginElements';
 import { theme } from "../utils/theme";
 
 import { forgotPassword } from "../../api/forgotPasswordApi";
+import Spinner from "../utils/Spinner";
 
 
 // Componente SignIn de Recuperação de Senha
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-
-  const navigate = useNavigate();
-  const { dispatch } = useAuthContext();
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const openModal = () => {
     setShowSuccessModal(true);
@@ -27,17 +27,27 @@ const SignIn: React.FC = () => {
 
   const closeModal = () => {
     setShowSuccessModal(false);
+    setErrorMessage(null);
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     try {
-        const response = await forgotPassword(email);
-        setShowSuccessModal(true);
+      setLoading(true);
+
+      const response = await forgotPassword(email);
+      setLoading(false);
+      if (response.status === 200) {
+        openModal();
+        setErrorMessage(null);
+      } else {
+        setErrorMessage("Houve um erro ao enviar o e-mail. Tente novamente.");
+      }
 
     } catch (error) {
-
+      setLoading(false);
+      setErrorMessage("Houve um erro ao enviar o e-mail. Por favor, tente novamente mais tarde.");
     }
   };
 
@@ -51,14 +61,22 @@ const SignIn: React.FC = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-
+        {loading && <Spinner/>}
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Avançar</Button>
         <br />
-        <p>Enviaremos um código de verificação para seu e-mail.</p>
+        {(!loading && (!showSuccessModal && !errorMessage)) &&
+        <p>Enviaremos um código de verificação para seu e-mail.</p>}
+        
+
+        {errorMessage && (
+          <div style={{ marginTop: theme.sizes.small, maxWidth: "380px" }}>
+            <Typography color = "error" size="small" >{errorMessage}</Typography>
+          </div>
+        )}
 
         {showSuccessModal && (
-          <div>
-            <Typography variant="h2">E-mail enviado!</Typography>
+          <div style={{ marginTop: theme.sizes.small, maxWidth: "380px", textAlign: "center"}}>
+            <Typography size="medium">E-mail enviado!</Typography>
             <p>Verifique sua caixa de entrada para recuperar a senha.</p>
             <Button onClick={closeModal}>Fechar</Button>
           </div>
