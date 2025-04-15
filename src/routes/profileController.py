@@ -39,42 +39,47 @@ def update_ong(current_user):
     fields_to_update = {}
     fields_to_unset = {}
 
-    if 'ong_name' in data:
-        if data['ong_name']:
-            fields_to_update['ong_name'] = data['ong_name']
+    if 'ong_name' in data and data['ong_name']:
+        fields_to_update['ong_name'] = data['ong_name']
+    else:
+        return jsonify({'error': 'Nome da ONG não pode ser vazio'}), 400
 
-    if 'responsavel' in data:
-        if data['responsavel']:
-            fields_to_update['responsavel'] = data['responsavel']
+    if 'responsavel' in data and data['responsavel']:
+        fields_to_update['responsavel'] = data['responsavel']
+    else:
+        return jsonify({'error': 'Responsável não pode ser vazio'}), 400
 
-    if 'cep' in data:
-        if data['cep']:
-            cep = onlyNumbers(data['cep'])
-            if not validateCEP(cep):
-                return jsonify({'error': 'CEP inválido'}), 400
-            fields_to_update['cep'] = cep
+    if 'cep' in data and data['cep']:
+        cep = onlyNumbers(data['cep'])
+        if not validateCEP(cep):
+            return jsonify({'error': 'CEP inválido'}), 400
+        fields_to_update['cep'] = cep
+    else:
+        return jsonify({'error': 'CEP não pode ser vazio'}), 400
 
-    if 'address' in data:
-        if data['address']:
-            fields_to_update['address'] = data['address']
+    if 'address' in data and data['address']:
+        fields_to_update['address'] = data['address']
+    else:
+        return jsonify({'error': 'Endereço não pode ser vazio'}), 400
+    
+    if 'website' in data and data['website']:
+        fields_to_update['website'] = data['website']
+    else:
+        fields_to_unset['website'] = ""
 
-    if 'website' in data:
-        if data['website']:
-            fields_to_update['website'] = data['website']
-        else:
-            fields_to_unset['website'] = ""
+    if 'instagram' in data and data['instagram']:
+        fields_to_update['instagram'] = data['instagram']
+    else:
+        fields_to_unset['instagram'] = ""
 
-    if 'instagram' in data:
-        if data['instagram']:
-            fields_to_update['instagram'] = data['instagram']
-        else:
-            fields_to_unset['instagram'] = ""
-
-    if 'phone' in data:
-        if data['phone']:
+    if 'phone' in data and data['phone']:
             phone = onlyNumbers(data['phone'])
+            if not phone:
+                return jsonify({'error': 'Telefone inválido'}), 400
             fields_to_update['phone'] = phone
-
+    else:
+        return jsonify({'error': 'Telefone não pode ser vazio'}), 400
+    
     if not fields_to_update and not fields_to_unset:
         return jsonify({'error': 'Nenhuma informação válida para atualizar ou remover'}), 400
 
@@ -88,4 +93,18 @@ def update_ong(current_user):
 
     return jsonify({'message': 'Informações atualizadas com sucesso'}), 200
 
-# 
+@rotasProfileController.route('/get_ong/<string:ong_id>', methods=['GET'])
+@token_required
+def get_ong_by_id(current_user, ong_id):
+    try:
+        ong = users.find_one({'_id': ObjectId(ong_id)}, {'password': 0})
+        if not ong:
+            return jsonify({'error': 'ONG não encontrada'}), 404
+
+        # Converta ObjectId para string
+        ong['_id'] = str(ong['_id'])
+
+        return jsonify(ong), 200
+
+    except Exception as e:
+        return jsonify({'error': 'ID inválido ou erro interno', 'details': str(e)}), 400
