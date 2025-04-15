@@ -27,6 +27,8 @@ import ResetPassword from "./features/Auth/ResetPassword";
 
 import Profile from "./features/LoggedArea/Profile";
 import NotFound from "./features/NotFound";
+import VerifyToken from "./features/Auth/VerifyToken";
+
 
 function App() {
   const { user } = useAuthContext();
@@ -41,16 +43,17 @@ function App() {
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
-        { path: "/:uuid/novo-pet", element: <AddPet /> },
-        { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
-        { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
         
-        { path: "/:uuid/editar-post", element: <OngBlog /> },
+        { path: "/:uuid/novo-pet", element: <VerifyToken><AddPet /></VerifyToken> },
+        { path: "/:uuid/editar-pet/:petuuid/pet", element: <VerifyToken><EditPet /></VerifyToken> },
+        { path: "/:uuid/editar-pet", element: <VerifyToken><OngPetsPage /></VerifyToken> },
+        
+        { path: "/:uuid/editar-post", element: <VerifyToken><OngBlog /></VerifyToken> },
 
         {path: "/:uuid/pet", element: <PetInfo/>},
         { path: "blog/visualizar-postagem/:id", element: <ViewPost /> },
-        { path: "/:uuid/novo-post", element: <AddBlogPost /> },
-        { path: "/:uuid/editar-post/:postUuid", element: <EditBlogPost /> },
+        { path: "/:uuid/novo-post", element: <VerifyToken><AddBlogPost /></VerifyToken> },
+        { path: "/:uuid/editar-post/:postUuid", element: <VerifyToken><EditBlogPost /></VerifyToken> },
         
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},
