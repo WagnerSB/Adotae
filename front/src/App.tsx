@@ -26,6 +26,7 @@ import ForgotPassword from "./features/Auth/ForgotPassword";
 import ResetPassword from "./features/Auth/ResetPassword";
 
 import Profile from "./features/LoggedArea/Profile";
+import NotFound from "./features/NotFound";
 
 function App() {
   const { user } = useAuthContext();
@@ -40,7 +41,6 @@ function App() {
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
-        { path: "/:uuid", element: <Main /> },
         { path: "/:uuid/novo-pet", element: <AddPet /> },
         { path: "/:uuid/editar-pet/:petuuid/pet", element: <EditPet /> },
         { path: "/:uuid/editar-pet", element: <OngPetsPage /> },
@@ -58,6 +58,7 @@ function App() {
         {path: "/reset_password", element: <ResetPassword />},
         
         {path: "/profile", element: !user ? <SignIn /> : <Profile/>},
+        {path: "*", element: <NotFound />}
 
       ],
     },

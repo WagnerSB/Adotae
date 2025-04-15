@@ -59,7 +59,7 @@ const OngBlog: React.FC = () => {
   const defaultImage = 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg';
 
   const [page, setPage] = useState(() => {
-    const savedPage = localStorage.getItem('page');
+    const savedPage = localStorage.getItem('blog_page');
     return savedPage ? JSON.parse(savedPage) : 1;
   });
 
@@ -88,6 +88,7 @@ const OngBlog: React.FC = () => {
 
   useEffect(() => {
     fetchGetAllPosts(uuid, page);
+    localStorage.setItem('blog_page', JSON.stringify(page))
   }, [uuid, page]);
 
   if (isLoading) return <Spinner/>;
