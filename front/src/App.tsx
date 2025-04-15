@@ -25,6 +25,8 @@ import ViewPost from "./features/blog/ViewPost";
 import ForgotPassword from "./features/Auth/ForgotPassword";
 import ResetPassword from "./features/Auth/ResetPassword";
 
+import Profile from "./features/LoggedArea/Profile";
+
 function App() {
   const { user } = useAuthContext();
   const router = createBrowserRouter([
@@ -53,8 +55,10 @@ function App() {
         {path: "/quemsomos", element: <QuemSomos />},
         {path: "/queroajudar", element: <QueroAjudar />},
         {path: "/reset", element: <ForgotPassword />},
-        {path: "/reset_password", element: <ResetPassword />}
+        {path: "/reset_password", element: <ResetPassword />},
         
+        {path: "/profile", element: !user ? <SignIn /> : <Profile/>},
+
       ],
     },
   ]);

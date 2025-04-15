@@ -5,6 +5,7 @@ import { theme } from '../utils/theme';
 import SimplePage from '../utils/SimplePage';
 import { FaPlusCircle } from 'react-icons/fa';
 import BlogPost from './BlogPost';
+import Pagination from '../utils/Pagination';
 import Spinner from '../utils/Spinner';
 
 const AddPostCard = styled.div`
@@ -57,12 +58,24 @@ const OngBlog: React.FC = () => {
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   const defaultImage = 'https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg';
 
-  const fetchGetAllPosts = async (uuid: string | undefined) => {
+  const [page, setPage] = useState(() => {
+    const savedPage = localStorage.getItem('page');
+    return savedPage ? JSON.parse(savedPage) : 1;
+  });
+
+  const [perPage, setPerPage] = useState(2)
+
+  const [totalDocuments, setTotalDocuments] = useState(0);
+
+
+  const fetchGetAllPosts = async (uuid: string | undefined, page: string | undefined) => {
     try {
-      const response = await fetch(`${BASE_URL}searchBlog?ong=${uuid}`);
+      const response = await fetch(`${BASE_URL}searchBlog?ong=${uuid}&page=${page}`);
       if (response.ok) {
         const result = await response.json();
         setPosts(result.documents);
+        setTotalDocuments(result.total_documents);
+        setPerPage(result.per_page);
       } else {
         setError("Erro ao buscar as postagens da ONG");
       }
@@ -74,8 +87,8 @@ const OngBlog: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchGetAllPosts(uuid);
-  }, [uuid]);
+    fetchGetAllPosts(uuid, page);
+  }, [uuid, page]);
 
   if (isLoading) return <Spinner/>;
   if (error) return <p>{error}</p>;
@@ -97,6 +110,12 @@ const OngBlog: React.FC = () => {
             editable={true}
           />
         ))}
+        <Pagination
+          totalDocuments = {totalDocuments ?? 0}
+          perPage = {perPage ?? 20}
+          currentPage = {page}
+          setPage = {setPage}
+        />
       </PageDiv>
   );
 };
