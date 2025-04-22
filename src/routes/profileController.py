@@ -108,3 +108,17 @@ def get_ong_by_id(current_user, ong_id):
 
     except Exception as e:
         return jsonify({'error': 'ID inválido ou erro interno', 'details': str(e)}), 400
+
+
+
+@rotasProfileController.route('/get_ongs_unverified/', methods=['GET'])
+@token_required
+def get_ongs_unverified(current_user):
+
+    unverified_ongs = list(users.find({'verified': False}))
+
+    for ong in unverified_ongs:
+        ong['_id'] = str(ong['_id'])
+        ong['password'] = 0
+    
+    return jsonify(unverified_ongs), 200
