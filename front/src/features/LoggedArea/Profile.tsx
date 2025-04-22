@@ -5,6 +5,7 @@ import Button from "../utils/Button";
 import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
+import { useNavigate } from "react-router-dom";
 
 const BackgroundModal = styled.div`
   display: flex;
@@ -40,6 +41,7 @@ const ErrorBox = styled.div`
 `;
 
 function EditProfile() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     nomeONG: "",
     nomeResponsavel: "",
@@ -150,7 +152,7 @@ function EditProfile() {
   return (
     <BackgroundModal>
       <Heading align="center" variant="h1" margin="small">
-        Editar Perfil
+        Perfil da ONG
       </Heading>
       <FormGrid onSubmit={handleSubmit}>
         <div>
@@ -180,6 +182,15 @@ function EditProfile() {
         <div>
           <InputLabel>Instagram:</InputLabel>
           <Input name="instagram" value={formData.instagram} onChange={handleChange} />
+        </div>
+
+        <div>
+          <InputLabel>Senha:</InputLabel>
+          <Button 
+              style={{ width: "100%", backgroundColor: "#f0f0f0", color: "#000" }}
+              onClick={() => {navigate("/change_password")}}>
+                Alterar senha
+            </Button>
         </div>
 
         <div>

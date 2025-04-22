@@ -24,6 +24,7 @@ import ViewPost from "./features/blog/ViewPost";
 
 import ForgotPassword from "./features/Auth/ForgotPassword";
 import ResetPassword from "./features/Auth/ResetPassword";
+import ChangePassword from "./features/Auth/ChangePassword";
 
 import Profile from "./features/LoggedArea/Profile";
 import NotFound from "./features/NotFound";
@@ -59,7 +60,7 @@ function App() {
         {path: "/queroajudar", element: <QueroAjudar />},
         {path: "/reset", element: <ForgotPassword />},
         {path: "/reset_password", element: <ResetPassword />},
-        
+        {path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken>},
         {path: "/profile", element: !user ? <SignIn /> : <Profile/>},
         {path: "*", element: <NotFound />}
 
