@@ -12,7 +12,9 @@ const CustomTypography = styled.p`
 
 const PageDiv = styled.div`
   background-color: ${theme.colors.onPrimaryContainer};
-  padding: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 2rem;
   border-radius: 10px;
   text-align: center;
   color: ${theme.colors.secondary};
@@ -64,13 +66,16 @@ const ContactItemDiv = styled.div`
   display: flex;
   flex-direction: column;
   align-items: left;
-  margin: 0.5rem;
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-bottom: 1rem;
 `;
 
 const ContactItem = styled.div`
   display: flex;
   align-items: center;
-  margin-top: 0.2rem;
+  min-height: 3rem;
 `;
 
 const CustomTypographyB = styled.p`
@@ -122,13 +127,13 @@ export default function QueroAjudar() {
   return (
     <PageDiv>
       <Heading color="primary" margin="none">Você sabia que a Adote um Pet aceita doações?</Heading>
-      <CustomTypography style={{ marginBottom: theme.sizes.medium }}>Se você deseja fazer a diferença na vida de animais que aguardam um
+      <CustomTypography style={{ textAlign: "justify" }}>Se você deseja fazer a diferença na vida de animais que aguardam um
        lar, existem várias formas de contribuir com o Adote um Pet e as ONGs parceiras. Sua ajuda é fundamental para garantir
         que esses pets tenham os cuidados necessários enquanto esperam por uma família. Se preferir, você também pode 
         contribuir financeiramente para ajudar nas despesas com alimentação, vacinas, castrações e outros cuidados 
         veterinários. Cada contribuição, por menor que seja, faz toda a diferença! Juntos, podemos proporcionar mais 
         conforto e dignidade para esses animais enquanto eles aguardam por uma adoção responsável.</CustomTypography>
-      <Heading size='xmedium' color="primary" margin="none">O que posso doar?</Heading>
+      <Heading size='xmedium' color="primary" margin="none" style={{ marginTop: "1.5rem"}}>O que posso doar?</Heading>
       <CustomList>
         <li>Ração, sachês e petiscos</li>
         <li>Roupas para cachorros e gatos</li>
@@ -137,8 +142,8 @@ export default function QueroAjudar() {
         <li>Brinquedos</li>
         <li>Quantias em dinheiro (PIX ou transferência)</li>
       </CustomList>
-      <Heading size="medium" color="primary" margin="none" style={{paddingTop:"1rem"}}>Para fazer qualquer doação, entre em contato com as ONGs parceiras!</Heading>
-      <CustomTypography style={{paddingBottom:"1rem"}}>Por questões de segurança, chaves PIX e informações para transferência bancária não serão disponibilizadas em nosso site.</CustomTypography>
+      <Heading size="medium" color="primary" margin="none" style={{ marginTop: 15}}>Para fazer qualquer doação, entre em contato com as ONGs parceiras!</Heading>
+      <CustomTypography style={{paddingBottom:"1.5rem"}}>Por questões de segurança, chaves PIX e informações para transferência bancária não serão disponibilizadas em nosso site.</CustomTypography>
       <ContactInfo>
         <PaginationButton onClick={handlePreviousPage} disabled={page === 1}>
           <FaArrowLeft size={20} />
@@ -147,19 +152,19 @@ export default function QueroAjudar() {
           <ContactItemDiv key={index}>
             <OngName>{ong.name}</OngName>
             <ContactItem>
-              <FaInstagram size={25} color={theme.colors.primary} />
+              <FaInstagram size={25} color={theme.colors.primary} style={{ marginRight: 2}} />
               <CustomTypographyB>{ong.instagram}</CustomTypographyB>
             </ContactItem>
             <ContactItem>
-              <FaWhatsapp size={25} color="green" />
+              <FaWhatsapp size={25} color="green" style={{ marginRight: 2}} />
               <CustomTypographyB>{ong.phone}</CustomTypographyB>
             </ContactItem>
             <ContactItem>
-              <FaEnvelope size={25} color={theme.colors.primary} />
+              <FaEnvelope size={25} color={theme.colors.primary} style={{ marginRight: 2}} />
               <CustomTypographyB>{ong.email}</CustomTypographyB>
             </ContactItem>
             <ContactItem>
-              <FaMapMarkerAlt size={25} color={theme.colors.primary} />
+              <FaMapMarkerAlt size={25} color={theme.colors.primary} style={{ marginRight: 2}} />
               <CustomTypographyB>{ong.address}</CustomTypographyB>
             </ContactItem>
           </ContactItemDiv>

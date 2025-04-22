@@ -54,7 +54,7 @@ const SignIn: React.FC = () => {
   return (
     <BackgroundModal>
       <form onSubmit={handleSubmit}>
-        <Heading align="left" variant="h1">Esqueci minha senha</Heading>
+        <Heading align="left" variant="h1" margin="xsmall">Esqueci minha senha</Heading>
         <InputLabel>E-mail:</InputLabel>
         <Input
           placeholder="Digite seu e-mail"
@@ -65,7 +65,7 @@ const SignIn: React.FC = () => {
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Avançar</Button>
         <br />
         {(!loading && (!showSuccessModal && !errorMessage)) &&
-        <p>Enviaremos um código de verificação para seu e-mail.</p>}
+        <p style={{ marginTop: '1rem', marginBottom: '1rem'}}>Enviaremos um código de verificação para seu e-mail.</p>}
         
 
         {errorMessage && (

@@ -226,7 +226,7 @@ export default function EditPet() {
           </div>
         ))}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
-          <Button align="right" colorType="primary" variant="filled">
+          <Button align="right" colorType="primary" variant="filled" style={{ marginTop: '1rem', marginBottom: '1rem'  }}>
             Atualizar
           </Button>
         </div>
