@@ -5,7 +5,7 @@ from bson.objectid import ObjectId
 from routes.login import token_required
 from functools import wraps
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 import os
@@ -21,11 +21,6 @@ db = client['PETs']
 
 # Selecionar a coleção 'PETS'
 collection = db['Pets']
-
-# Função para remover acentos
-def remove_acentos(texto):
-    nfkd = unicodedata.normalize('NFKD', texto)
-    return ''.join([c for c in nfkd if not unicodedata.combining(c)])
 
 # Função para formatar documentos MongoDB para JSON
 def mongoToJson(document):
@@ -60,6 +55,7 @@ def readDocument(id):
     else:
         return jsonify({'error': 'Document not found'}), 404
 
+
 # READ
 @rotasPetController.route('/', methods=['GET'])
 def findAll():
@@ -69,30 +65,6 @@ def findAll():
     
     if documents:
         return jsonify(documents)
-    else:
-        return jsonify({'error': 'Document not found'}), 404
-
-# REDUCED READ
-@rotasPetController.route('/reducedFindAll', methods=['GET'])
-def reducedFindAll():
-    documents = list(collection.find({}))
-    for doc in documents:
-        doc['_id'] = str(doc['_id'])
-    
-
-
-    if documents:
-        documents_list = list(
-        map(lambda doc: {
-            '_id': str(doc.get('_id')),
-            'ONG': doc.get('ONG'),
-            'nome': doc.get('nome'),
-            'sexo': doc.get('sexo'),
-            'porte': doc.get('porte'),
-            'fotos': [doc['fotos'][0]] if 'fotos' in doc and doc['fotos'] else None
-        }, documents)
-        )
-        return jsonify(documents_list)
     else:
         return jsonify({'error': 'Document not found'}), 404
 
@@ -158,63 +130,6 @@ def searchDocuments():
         'documents': documents_list
     })
 
-
-# SEARCH
-@rotasPetController.route('/reducedSearch', methods=['GET'])
-def reducedSearchDocuments():
-    # Extrair parâmetros de consulta da URL
-    id = request.args.get('id')
-    local = request.args.get('local')
-    especie = request.args.get('especie')
-    sexo = request.args.get('sexo')
-    porte = request.args.get('porte')
-    page = int(request.args.get('page', 1))  # Página atual, padrão 1
-    per_page = int(request.args.get('per_page', 10))  # Resultados por página, padrão 10
-    tags = request.args.getlist('tags')
-    
-
-    # Construir a consulta MongoDB com base nos parâmetros se eles existirem
-    query = {k: v for k, v in {
-    'especie': especie,
-    'sexo': sexo,
-    'id': id,
-    'local': local,
-    'porte': porte
-    }.items() if v}
-
-    if tags:
-        query['tags'] = {'$all': tags}
-
-
-    # Obter o total de documentos para calcular a paginação
-    total_documents = collection.count_documents(query)
-
-    # Calcular o número de documentos a serem pulados
-    skip = (page - 1) * per_page
-
-    # Consultar documentos com filtros e paginação
-    documents = collection.find(query).skip(skip).limit(per_page)
-
-    # Converter documentos para JSON
-    # documents_list = [mongoToJson(doc) for doc in documents]
-    documents_list = list(
-    map(lambda doc: {
-        '_id': str(doc.get('_id')),
-        'ONG': doc.get('ONG'),
-        'nome': doc.get('nome'),
-        'sexo': doc.get('sexo'),
-        'porte': doc.get('porte'),
-        'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
-    }, documents)
-    )
-
-    # Responder com os documentos e informações de paginação
-    return jsonify({
-        'total_documents': total_documents,
-        'page': page,
-        'per_page': per_page,
-        'documents': documents_list
-    })
 
 # UPDATE
 @rotasPetController.route('/update/<id>', methods=['PUT'])
@@ -345,4 +260,31 @@ def getAllOngs():
         'page': page,
         'per_page': per_page,
         'documents': documents_list
+    })
+
+
+@rotasPetController.route('/clearPets', methods=['GET'])
+def clearPets():
+    documents = list(collection.find({}))
+    date_now = datetime.now()
+    dias_ate_delecao = 30
+    
+    deleted_pets = []
+    total_deleted = 0
+
+    for doc in documents:
+        doc['_id'] = str(doc['_id'])
+        
+        if doc.get('dataAdocao'):
+            data_adocao = datetime.strptime(doc['dataAdocao'], '%Y-%m-%d')
+            
+            if data_adocao < date_now - timedelta(days=dias_ate_delecao):
+                deleted_pets.append(doc['nome'])
+                total_deleted += 1
+                collection.delete_one({'_id': ObjectId(doc['_id'])})
+                
+
+    return jsonify({
+        'total_deleted': total_deleted,
+        'deleted_pets': deleted_pets
     })
