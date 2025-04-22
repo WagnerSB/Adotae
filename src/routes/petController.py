@@ -5,6 +5,7 @@ from bson.objectid import ObjectId
 from routes.login import token_required
 from functools import wraps
 import unicodedata
+from datetime import datetime
 
 
 import os
@@ -144,6 +145,7 @@ def searchDocuments():
         'nome': doc.get('nome'),
         'sexo': doc.get('sexo'),
         'porte': doc.get('porte'),
+        'dataAdocao': doc.get('dataAdocao'),
         'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
     }, documents)
     )
@@ -228,6 +230,19 @@ def updateDocument(user_id, id):
 
     if user_id != document.get('ONG'):
         return jsonify({'error': 'não permitido'}), 403
+    
+    if data.get('jaAdotado'):  
+
+        if not document.get('dataAdocao'):
+            data['dataAdocao'] = datetime.now().strftime('%Y-%m-%d')
+    else:
+        data['dataAdocao'] = None
+
+    del data['jaAdotado']
+
+    print({k: v for k, v in data.items() if k != 'fotos'})
+
+
 
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     
@@ -273,6 +288,7 @@ def petsONG(ong_id):
         'nome': doc.get('nome'),
         'sexo': doc.get('sexo'),
         'porte': doc.get('porte'),
+        'dataAdocao': doc.get('dataAdocao'),
         'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
     }, documents)
     )

@@ -95,14 +95,15 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
 
   return (
     <PetCard onClick={handleCardClick}>
+      {pet.dataAdocao && <div style={{backgroundColor: 'red', display: 'block', position: 'relative', top: '220px'}}>Adotado</div>}
       <PetCardImage
         src={
           pet.fotos && pet.fotos.length > 0 && pet.fotos[0] != null
-            ? `${pet.fotos[0]}`
-            : "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"
+          ? `${pet.fotos[0]}`
+          : "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg"
         }
         alt={pet.nome}
-      />
+        />
       {editable && <Icon onClick={handleEditClick} />}
       {editable && <DeleteIcon onClick={handleDeleteClick} />}
       <PetCardInfo>

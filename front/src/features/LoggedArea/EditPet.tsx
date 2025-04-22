@@ -25,6 +25,7 @@ export default function EditPet() {
   const [fotosBase64, setFotosBase64] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [fotosParaDeletar, setFotosParaDeletar] = useState<string[]>([]);
+  const [jaAdotado, setJaAdotado] = useState(false)
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -37,7 +38,8 @@ export default function EditPet() {
       setTags(pet.tags || []);
       setDescricao(pet.descricao);
       setCastrado(pet.castrado);
-      setFotosBase64(pet.fotos || [])
+      setFotosBase64(pet.fotos || []);
+      setJaAdotado(!!pet.dataAdocao);
     }
   }, [pet]);
   const handleFotosChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,7 +89,8 @@ export default function EditPet() {
       sexo,
       tags,
       fotos: allPhotos,
-      castrado
+      castrado,
+      jaAdotado
     };
 
     const user = localStorage.getItem("user");
@@ -226,6 +229,9 @@ export default function EditPet() {
           </div>
         ))}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
+          <Input type='checkbox' name='jaAdotado' id="jaAdotado" checked={jaAdotado}
+          onChange={(e) => setJaAdotado(e.target.checked)}
+          style={{width: 'auto', marginRight: '0.5rem'}}/>Marcar como já adotado
           <Button align="right" colorType="primary" variant="filled" style={{ marginTop: '1rem', marginBottom: '1rem'  }}>
             Atualizar
           </Button>

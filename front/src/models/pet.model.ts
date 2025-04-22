@@ -10,7 +10,8 @@ export interface PetModel{
     sexo: string,
     tags: string[]
     path: string,
-    fotos: string[]
+    fotos: string[],
+    dataAdocao: Date
 }
 
 export interface SearchPetModel{
