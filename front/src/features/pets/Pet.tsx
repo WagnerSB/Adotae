@@ -51,6 +51,17 @@ const DeleteIcon = styled(TrashIcon)`
   }
   `;
 
+const AdotadoBadge = styled.div`
+  position: absolute;
+  top: 185px;
+  background-color: rgba(227, 187, 57, 0.8);
+  color: white;
+  padding: 0.5rem 0;
+  text-align: center;
+  width: 100%;
+  font-weight: bold;
+`;
+
 export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
   const navigate = useNavigate();
   const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -95,7 +106,6 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
 
   return (
     <PetCard onClick={handleCardClick}>
-      {pet.dataAdocao && <div style={{backgroundColor: 'red', display: 'block', position: 'relative', top: '220px'}}>Adotado</div>}
       <PetCardImage
         src={
           pet.fotos && pet.fotos.length > 0 && pet.fotos[0] != null
@@ -106,6 +116,7 @@ export const Pet: React.FC<PetCardProps> = ({ pet, editable = false }) => {
         />
       {editable && <Icon onClick={handleEditClick} />}
       {editable && <DeleteIcon onClick={handleDeleteClick} />}
+        {pet.dataAdocao && <AdotadoBadge>Adotado</AdotadoBadge>}
       <PetCardInfo>
         <PetCardName>{capitalizeWords(pet?.nome)}</PetCardName>
         <PetCardGender>{capitalizeWords(pet?.sexo)}</PetCardGender>
