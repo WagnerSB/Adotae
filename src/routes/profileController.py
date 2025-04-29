@@ -108,8 +108,6 @@ def get_ong_by_id(current_user, ong_id):
     except Exception as e:
         return jsonify({'error': 'ID inválido ou erro interno', 'details': str(e)}), 400
 
-
-
 @rotasProfileController.route('/get_ongs_unverified/', methods=['GET'])
 @token_required
 def get_ongs_unverified(current_user):
@@ -125,3 +123,20 @@ def get_ongs_unverified(current_user):
         return jsonify(unverified_ongs), 200
     except Exception as e:
         return jsonify({'error': 'Erro ao buscar ongs não verificadas', 'details': str(e)}), 400
+
+@rotasProfileController.route('/verify_ong/<string:uuid>', methods=['PUT'])
+@token_required
+def verify_ong(current_user, uuid):
+    try:
+        result = users.update_one(
+            {'_id': ObjectId(uuid)},
+            {'$set': {'verified': True}}
+        )
+
+        if result.matched_count == 0:
+            return jsonify({'error': 'ONG não encontrada'}), 404
+
+        return jsonify({'message': 'ONG verificada com sucesso'}), 200
+
+    except Exception as e:
+        return jsonify({'error': 'Erro ao verificar ONG', 'details': str(e)}), 400

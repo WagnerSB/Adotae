@@ -29,6 +29,7 @@ import ChangePassword from "./features/Auth/ChangePassword";
 import Profile from "./features/LoggedArea/Profile";
 import NotFound from "./features/NotFound";
 import VerifyToken from "./features/Auth/VerifyToken";
+import AuthorizeOngs from "./features/LoggedArea/AuthorizeOngs";
 
 
 function App() {
@@ -62,6 +63,8 @@ function App() {
         {path: "/reset_password", element: <ResetPassword />},
         {path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken>},
         {path: "/profile", element: !user ? <SignIn /> : <Profile/>},
+
+        {path: "/authorize_ongs", element: <VerifyToken><AuthorizeOngs /></VerifyToken>},
         {path: "*", element: <NotFound />}
 
       ],
