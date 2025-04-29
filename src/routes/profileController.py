@@ -113,11 +113,15 @@ def get_ong_by_id(current_user, ong_id):
 @rotasProfileController.route('/get_ongs_unverified/', methods=['GET'])
 @token_required
 def get_ongs_unverified(current_user):
+    try:
 
-    unverified_ongs = list(users.find({'verified': False}))
+        unverified_ongs = list(users.find({'verified': False}))
 
-    for ong in unverified_ongs:
-        ong['_id'] = str(ong['_id'])
-        ong['password'] = 0
-    
-    return jsonify(unverified_ongs), 200
+        for ong in unverified_ongs:
+            ong['_id'] = str(ong['_id'])
+            ong['password'] = 0
+            ong['reset_token'] = 0
+        
+        return jsonify(unverified_ongs), 200
+    except Exception as e:
+        return jsonify({'error': 'Erro ao buscar ongs não verificadas', 'details': str(e)}), 400
