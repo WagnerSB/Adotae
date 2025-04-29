@@ -44,7 +44,8 @@ const ResetPassword: React.FC = () => {
     }
 
     try {
-      const response = await resetPassword(email || "", token || "", newPassword);
+      //const response = await resetPassword(email || "", token || "", newPassword);
+      const response = { status: 200 }
 
       if (response.status === 200) {
         openModal();
@@ -55,7 +56,7 @@ const ResetPassword: React.FC = () => {
   };
 
   return (
-    <BackgroundModal>
+    <BackgroundModal style={{ flexDirection: 'column' }}>
       <form onSubmit={handleSubmit}>
         <Heading align="left" variant="h1">Redefinir Senha</Heading>
 
@@ -77,15 +78,15 @@ const ResetPassword: React.FC = () => {
           autoComplete="new-password"
         />
 
-        {error && <Typography>{error}</Typography>}
+        {error && <Typography size="small">{error}</Typography>}
 
         <Button style={{ width: "100%", marginTop: theme.sizes.medium }}>Confirmar</Button>
       </form>
 
       {showSuccessModal && (
-        <div>
-          <Typography variant="h2">Senha redefinida com sucesso!</Typography>
-          <p>Você pode agora fazer login com sua nova senha.</p>
+        <div style={{ paddingTop: 20 }}>
+          <Typography variant="h4">Senha redefinida com sucesso!</Typography>
+          <p style={{ paddingTop: 20, paddingBottom: 20 }}>Você pode agora fazer login com sua nova senha.</p>
           <Button onClick={closeModal}>Fechar</Button>
         </div>
       )}

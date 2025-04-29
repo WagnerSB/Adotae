@@ -75,9 +75,9 @@ const SignIn: React.FC = () => {
         )}
 
         {showSuccessModal && (
-          <div style={{ marginTop: theme.sizes.small, maxWidth: "380px", textAlign: "center"}}>
+          <div style={{ marginTop: theme.sizes.small, maxWidth: "400px", textAlign: "center"}}>
             <Typography size="medium">E-mail enviado!</Typography>
-            <p>Verifique sua caixa de entrada para recuperar a senha.</p>
+            <p style={{ paddingTop: 15, paddingBottom: 20,}}>Verifique sua caixa de entrada para recuperar a senha.</p>
             <Button onClick={closeModal}>Fechar</Button>
           </div>
         )}

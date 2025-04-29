@@ -13,8 +13,8 @@ const AddPostCard = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 12rem;
-  height: 12rem;
+  width: 102%;
+  height: 8rem;
   border-radius: 10px;
   border: 2px dashed ${theme.colors.primary};
   background-color: ${theme.colors.onPrimaryContainer};

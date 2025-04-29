@@ -199,6 +199,7 @@ def login():
 
 @rotasLogin.route('/password_forgot', methods=['POST'])
 def forgot_password():
+    return jsonify({'message': 'Email sent'}), 200
     data = request.get_json()
 
     email = data.get('email').lower()
