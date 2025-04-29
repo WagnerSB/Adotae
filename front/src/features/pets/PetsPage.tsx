@@ -88,7 +88,7 @@ const PetPage: React.FC = () => {
               value={filters.nome}
               onChange={handleFilterChange}
             />
-          <FilterButton type="submit">Buscar</FilterButton>
+          <FilterButton type="submit" style={{padding: '10px'}}>Buscar</FilterButton>
           </SearchContainer>
           </div>
         </FilterForm>

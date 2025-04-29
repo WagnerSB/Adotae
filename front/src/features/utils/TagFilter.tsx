@@ -146,7 +146,7 @@ export default function TagFilter({ tags, setTags }) {
   return (
     <div style={{ flex: 1.3}}>
       <TagContainer onClick={() => setIsModalOpen(true)}>
-        <span>Adicionar Tags</span>
+        <span style={{ padding: '10px'}}>Adicionar Tags</span>
       </TagContainer>
 
       {isModalOpen && (
