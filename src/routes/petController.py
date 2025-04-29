@@ -195,7 +195,7 @@ def petsONG(ong_id):
     query = {'ONG': ong_id}
     total_documents = collection.count_documents(query)
 
-    documents = collection.find(query).skip(skip).limit(per_page)
+    documents = collection.find(query).skip(skip).limit(per_page).sort('_id',-1)
     documents_list = list(
     map(lambda doc: {
         '_id': str(doc.get('_id')),
@@ -207,7 +207,7 @@ def petsONG(ong_id):
         'fotos': [doc['fotos'][0] if 'fotos' in doc and doc['fotos'] else None]
     }, documents)
     )
-    
+
     if documents_list:
         return jsonify({
         'total_documents': total_documents,
