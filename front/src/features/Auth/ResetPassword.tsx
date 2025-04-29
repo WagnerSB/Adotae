@@ -44,8 +44,7 @@ const ResetPassword: React.FC = () => {
     }
 
     try {
-      //const response = await resetPassword(email || "", token || "", newPassword);
-      const response = { status: 200 }
+      const response = await resetPassword(email || "", token || "", newPassword);
 
       if (response.status === 200) {
         openModal();

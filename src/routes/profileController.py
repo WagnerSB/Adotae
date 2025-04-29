@@ -97,13 +97,12 @@ def update_ong(current_user):
 @token_required
 def get_ong_by_id(current_user, ong_id):
     try:
-        ong = users.find_one({'_id': ObjectId(ong_id)}, {'password': 0})
+        ong = users.find_one({'_id': ObjectId(ong_id)}, {'password': 0, 'reset_token': 0})
         if not ong:
             return jsonify({'error': 'ONG não encontrada'}), 404
 
         # Converta ObjectId para string
         ong['_id'] = str(ong['_id'])
-
         return jsonify(ong), 200
 
     except Exception as e:
