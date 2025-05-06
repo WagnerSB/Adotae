@@ -184,7 +184,7 @@ function EditProfile() {
           <Input name="instagram" value={formData.instagram} onChange={handleChange} />
         </div>
 
-        <div>
+        <div style={{marginTop: 2}}>
           <InputLabel>Senha:</InputLabel>
           <Button 
               style={{ width: "100%", backgroundColor: "#f0f0f0", color: "#000" }}

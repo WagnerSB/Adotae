@@ -67,31 +67,31 @@ const DeleteButton = styled.button`
 
 
 const OngInfoCard = ({ ong, verificarOng, reprovarOng }) => {
-    if (!ong) return <h1>Não há ONGs aguardando aprovação no momento</h1>;
+  if (!ong) return <h1>Não há ONGs aguardando aprovação no momento</h1>;
 
-    return (
-        <OngBox>
-            <InfoSection>
-                <h2>{ong.ong_name}</h2>
-                <p><strong>Responsável:</strong> {ong.responsavel}</p>
-                <p><strong>Endereço:</strong> {ong.address}</p>
-                <p><strong>CEP:</strong> {ong.cep}</p>
-                <p><strong>CNPJ:</strong> {ong.cnpj}</p>
-                <p><strong>Email:</strong> {ong.email}</p>
-                <p><strong>Telefone:</strong> {ong.phone}</p>
-                {ong.instagram && <p><strong>Instagram:</strong> {ong.instagram}</p>}
-                {ong.website && <p><strong>Website:</strong> {ong.website}</p>}
-                <div >
-                    <VerifyButton style={{marginRight: "3rem"}}  onClick={() => verificarOng(ong._id)}>
-                        Verificar ONG
-                    </VerifyButton>
-                    <DeleteButton onClick={() => reprovarOng(ong._id)}>
-                        Reprovar ONG
-                    </DeleteButton>
-                </div>
-            </InfoSection>
-        </OngBox>
-    );
+  return (
+    <OngBox>
+      <InfoSection style={{ alignItems: 'flex-start' }}>
+        <h2 style={{ alignSelf: 'center', marginBottom: '1rem' }}>{ong.ong_name}</h2>
+        <p><strong>Responsável:</strong> {ong.responsavel}</p>
+        <p><strong>Endereço:</strong> {ong.address}</p>
+        <p><strong>CEP:</strong> {ong.cep}</p>
+        <p><strong>CNPJ:</strong> {ong.cnpj}</p>
+        <p><strong>Email:</strong> {ong.email}</p>
+        <p><strong>Telefone:</strong> {ong.phone}</p>
+        {ong.instagram && <p><strong>Instagram:</strong> {ong.instagram}</p>}
+        {ong.website && <p><strong>Website:</strong> {ong.website}</p>}
+        <div style={{ alignSelf: 'center', marginTop: '1rem' }}>
+          <VerifyButton style={{ marginRight: "3rem" }} onClick={() => verificarOng(ong._id)}>
+            Verificar ONG
+          </VerifyButton>
+          <DeleteButton onClick={() => reprovarOng(ong._id)}>
+            Reprovar ONG
+          </DeleteButton>
+        </div>
+      </InfoSection>
+    </OngBox>
+  );
 };
 
 

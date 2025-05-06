@@ -230,9 +230,9 @@ export default function EditPet() {
         ))}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
           <Input type='checkbox' name='jaAdotado' id="jaAdotado" checked={jaAdotado}
-          onChange={(e) => setJaAdotado(e.target.checked)}
-          style={{width: 'auto', marginRight: '0.5rem'}}/>Marcar como já adotado
-          <Button align="right" colorType="primary" variant="filled" style={{ marginTop: '1rem', marginBottom: '1rem'  }}>
+            onChange={(e) => setJaAdotado(e.target.checked)}
+            style={{ width: 'auto', marginRight: '0.5rem' }} />Marcar como adotado
+          <Button align="right" colorType="primary" variant="filled" style={{ marginTop: '1rem', marginBottom: '1rem' }}>
             Atualizar
           </Button>
         </div>
