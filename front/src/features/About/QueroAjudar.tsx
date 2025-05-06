@@ -138,7 +138,7 @@ export default function QueroAjudar() {
         <li>Ração, sachês e petiscos</li>
         <li>Roupas para cachorros e gatos</li>
         <li>Camas e cobertores</li>
-        <li>Comedouros e Bebedouros</li>
+        <li>Comedouros e bebedouros</li>
         <li>Brinquedos</li>
         <li>Quantias em dinheiro (PIX ou transferência)</li>
       </CustomList>

@@ -96,8 +96,8 @@ const BlogImage = styled.img`
   border-radius: 6px;
   margin-right: 1rem;
   cursor: pointer;
-  margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
+  margin-bottom: 0.1rem;
+  margin-top: 0.1rem;
 `;
 
 const Icon = styled(PencilIcon)`
