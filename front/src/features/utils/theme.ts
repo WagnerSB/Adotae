@@ -22,6 +22,7 @@ const colorMapper = {
 
   // Cores de erro
   error: "#BA1A1A",
+  errorHover: "#FF362B",
   onError: "#FFFFFF",
   errorContainer: "#FFDAD6",
   onErrorContainer: "#410002",
@@ -90,6 +91,7 @@ export const theme = {
     tertiaryContainer: colorMapper.tertiaryContainer,
     onTertiaryContainer: colorMapper.onTertiaryContainer,
     error: colorMapper.error,
+    errorHover: colorMapper.errorHover,
     onError: colorMapper.onError,
     errorContainer: colorMapper.errorContainer,
     onErrorContainer: colorMapper.onErrorContainer,
