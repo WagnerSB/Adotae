@@ -140,3 +140,29 @@ def verify_ong(current_user, uuid):
 
     except Exception as e:
         return jsonify({'error': 'Erro ao verificar ONG', 'details': str(e)}), 400
+
+@rotasProfileController.route('/disapprove_ong/<string:uuid>', methods=['DELETE'])
+@token_required
+def not_verify_ong(current_user, uuid):
+    try:
+
+        result = users.find_one(
+            {'_id': ObjectId(uuid),
+             'verified': False}
+        )
+
+        if not result:
+            return jsonify({'error': 'ONG não encontrada ou já verificada'}), 404
+
+        delete_result = users.delete_one(
+            {'_id': ObjectId(uuid)}
+        )
+
+        if delete_result.deleted_count == 0:
+            return jsonify({'error': 'ONG não encontrada'}), 404
+        
+        return jsonify({'message': 'ONG reprovada'}), 200
+    
+    except Exception as e:
+        return jsonify({'error': 'Erro ao reprovar ONG', 'details': str(e)}), 400
+    
