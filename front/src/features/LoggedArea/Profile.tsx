@@ -27,8 +27,18 @@ const FormGrid = styled.form`
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+    gap: 5px;
   }
 `;
+
+const ButtonConfirmacao = styled(Button)`
+  width: 100%;
+  margin-top: 45px;
+  @media (max-width: 768px) {
+    margin-top: 5px;
+  }
+`;
+
 
 const ErrorBox = styled.div`
   background-color: #f8d7da;
@@ -184,17 +194,17 @@ function EditProfile() {
           <Input name="instagram" value={formData.instagram} onChange={handleChange} />
         </div>
 
-        <div style={{marginTop: 2}}>
+        <div style={{ marginTop: 2 }}>
           <InputLabel>Senha:</InputLabel>
-          <Button 
-              style={{ width: "100%", backgroundColor: "#f0f0f0", color: "#000" }}
-              onClick={() => {navigate("/change_password")}}>
-                Alterar senha
-            </Button>
+          <Button
+            style={{ width: "100%", backgroundColor: "#f0f0f0", color: "#000" }}
+            onClick={() => { navigate("/change_password") }}>
+            Alterar senha
+          </Button>
         </div>
 
         <div>
-          <Button style={{ width: "100%", marginTop: "45px" }}>Salvar Alterações</Button>
+        <ButtonConfirmacao>Salvar Alterações</ButtonConfirmacao>
           {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
           {successMessage && <p style={{ color: "green", marginTop: "10px" }}>{successMessage}</p>}
         </div>
