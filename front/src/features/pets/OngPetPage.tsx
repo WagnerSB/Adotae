@@ -23,8 +23,13 @@ const AddPetCard = styled.div`
   color: ${theme.colors.primary};
   cursor: pointer;
   transition: transform 0.3s;
+  
   &:hover {
     transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    margin-bottom: 1rem;
   }
 `;
 
@@ -45,12 +50,12 @@ const PetPage: React.FC = () => {
   const paginationInfo = { page: pg, per_page, total_documents };
   const navigate = useNavigate();
 
-  if (isLoading) return <Spinner/>;
+  if (isLoading) return <Spinner />;
   if (error) return <p>Erro ao carregar pets.</p>;
 
   return (
     <SimplePage title='Meus Pets'>
-      <PetGrid style={{"marginTop":"1rem", "justifyContent":"center"}}>
+      <PetGrid style={{ "marginTop": "1rem" }}>
         <AddPetCard onClick={() => navigate(`./../novo-pet`)}>
           <AddPetIcon />
           <AddPetText>Adicionar novo PET</AddPetText>
