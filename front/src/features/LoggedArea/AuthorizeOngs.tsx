@@ -35,7 +35,7 @@ export default function AuthorizeOngs() {
                 const response = await verifyOng(uuid);
                 if (response.ok) {
                     alert("ONG autorizada com sucesso!");
-                    fetchUnverifiedOngs();
+                    setUnverifiedOngs(prev => prev.filter(ong => ong.uuid !== uuid));
                 }
             } catch (error) {
                 alert("Erro ao verificar ONG.");
@@ -52,7 +52,7 @@ export default function AuthorizeOngs() {
                 const response = await disapproveOng(uuid);
                 if (response.ok) {
                     alert("ONG reprovada com sucesso!");
-                    fetchUnverifiedOngs();
+                    setUnverifiedOngs(prev => prev.filter(ong => ong.uuid !== uuid));
                 }
             } catch (error) {
                 alert("Erro ao reprovar ONG.");
@@ -63,7 +63,7 @@ export default function AuthorizeOngs() {
 
     useEffect(() => {
         fetchUnverifiedOngs();
-    }, []);
+    }, [unverifiedOngs]);
 
     return (
         <PageDiv>
