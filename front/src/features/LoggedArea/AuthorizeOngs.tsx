@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getUnverifiedOngs, verifyOng } from "../../api/ongApi";
+import { getUnverifiedOngs, verifyOng, disapproveOng } from "../../api/ongApi";
 import OngInfoCard from "../utils/OngInfoCard";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
@@ -34,14 +34,30 @@ export default function AuthorizeOngs() {
             try {
                 const response = await verifyOng(uuid);
                 if (response.ok) {
-                    alert("ONG Autorizada com sucesso!");
+                    alert("ONG autorizada com sucesso!");
                     fetchUnverifiedOngs();
                 }
             } catch (error) {
                 alert("Erro ao verificar ONG.");
+                console.error(error);
             }
-        } else {
-            alert("Ação cancelada.");
+        }
+    }
+
+    const reprovarOng = async (uuid) => {
+        const confirmacao = window.confirm("Tem certeza que deseja REPROVAR esta ONG? Essa ação não poderá ser desfeita");
+
+        if (confirmacao) {
+            try {
+                const response = await disapproveOng(uuid);
+                if (response.ok) {
+                    alert("ONG reprovada com sucesso!");
+                    fetchUnverifiedOngs();
+                }
+            } catch (error) {
+                alert("Erro ao reprovar ONG.");
+                console.error(error);
+            }
         }
     }
 
@@ -51,9 +67,9 @@ export default function AuthorizeOngs() {
 
     return (
         <PageDiv>
-            {(unverifiedOngs && unverifiedOngs.length>0) ? (unverifiedOngs.map((ong) => (
-                <OngInfoCard key={ong._id} ong={ong} verificarOng={verificarOng} />
-            ))):(
+            {(unverifiedOngs && unverifiedOngs.length > 0) ? (unverifiedOngs.map((ong) => (
+                <OngInfoCard key={ong._id} ong={ong} verificarOng={verificarOng} reprovarOng={reprovarOng} />
+            ))) : (
                 <h1>Não há ONGs aguardando aprovação no momento</h1>
             )}
 
