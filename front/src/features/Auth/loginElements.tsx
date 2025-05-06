@@ -8,4 +8,8 @@ export const BackgroundModal = styled.div`
   border-radius: 8px;
   background-color: ${theme.colors.onPrimaryContainer};
   padding: 2% 5%; 
+
+  @media (max-width: 768px) {
+    margin-top: 4rem;
+  }
 `;

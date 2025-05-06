@@ -34,6 +34,8 @@ const FormGrid = styled.form`
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+    gap: 5px;
+
   }
 `;
 
@@ -45,6 +47,14 @@ const ErrorBox = styled.div`
   border: 1px solid #f5c6cb;
   border-radius: 4px;
   text-align: center;
+`;
+
+const ButtonConfirmacao = styled(Button)`	
+  width: 100%;
+  margin-top: 45px;
+  @media (max-width: 768px) {
+    margin-top: 5px;
+  }
 `;
 
 function SignUp() {
@@ -183,9 +193,9 @@ function SignUp() {
         </div>
 
         <div>
-          <Button style={{ width: "100%", marginTop: "45px" }}>
+          <ButtonConfirmacao>
             Criar conta
-          </Button>
+          </ButtonConfirmacao>
           <p style={{ fontSize: '12px', marginTop:"10px"}}>
             *Novos cadastros passam por uma validação. Entraremos em contato.
           </p>
