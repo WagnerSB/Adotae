@@ -8,16 +8,7 @@ import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
 import { theme } from "../utils/theme";
 import { BackgroundModal } from './loginElements';
-import styled from "styled-components";
-
-const ErrorBox = styled.div`
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 10px;
-  margin-top: 10px;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-`;
+import { ErrorBox } from "../utils/ErrorBox";
 
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState("");

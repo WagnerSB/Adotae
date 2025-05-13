@@ -13,3 +13,18 @@ export const BackgroundModal = styled.div`
     margin-top: 4rem;
   }
 `;
+
+export const FormGrid = styled.form`
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 5px;
+
+  }
+`;

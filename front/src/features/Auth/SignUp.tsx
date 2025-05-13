@@ -3,51 +3,14 @@ import Input from "../utils/Input";
 import Button from "../utils/Button";
 import Heading from "../utils/Heading";
 import { InputLabel } from "../utils/InputLabel";
-import { theme } from "../utils/theme";
 import styled from "styled-components";
 import { UserModel } from "../../models/user.model";
 import { signUp } from "../../api/userApi";
 
 import SignUpModal from "./SignUpSuccess";
 
-const BackgroundModal = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background-color: ${theme.colors.onPrimaryContainer};
-  padding-top: 2%;
-  padding-bottom: 4%;
-  padding-left: 3%;
-  padding-right: 3%;
-
-`;
-
-const FormGrid = styled.form`
-  display: grid;
-  grid-template-columns: repeat(3, 300px);
-  grid-template-rows: repeat(4, 80px);
-  gap: 25px;
-  width: 100%;
-  max-width: 1100px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 5px;
-
-  }
-`;
-
-const ErrorBox = styled.div`
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 10px;
-  margin-top: 10px;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-  text-align: center;
-`;
+import { BackgroundModal, FormGrid } from "./loginElements";
+import { ErrorBox } from "../utils/ErrorBox";
 
 const ButtonConfirmacao = styled(Button)`	
   width: 100%;
@@ -142,7 +105,7 @@ function SignUp() {
   };
 
   return (
-    <BackgroundModal>
+    <BackgroundModal style={{'flexDirection' : 'column', 'padding' : '2% 4% 3% 3%'}}>
       <Heading align="center" variant="h1" margin="small">
         Ainda não tem login? Cadastre-se!*
       </Heading>
