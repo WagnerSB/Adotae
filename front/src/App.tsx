@@ -39,32 +39,32 @@ function App() {
       element: <Layout />,
       children: [
         { path: "/", element: <PetPage /> },
-        { path: "signup", element: !user ? <SignUp /> : <PetPage/> },
+        { path: "signup", element: !user ? <SignUp /> : <PetPage /> },
 
         { path: "signin", element: <SignIn /> },
 
         { path: "/blog", element: <Blog /> },
-        
+
         { path: "/:uuid/novo-pet", element: <VerifyToken><AddPet /></VerifyToken> },
         { path: "/:uuid/editar-pet/:petuuid/pet", element: <VerifyToken><EditPet /></VerifyToken> },
         { path: "/:uuid/editar-pet", element: <VerifyToken><OngPetsPage /></VerifyToken> },
-        
+
         { path: "/:uuid/editar-post", element: <VerifyToken><OngBlog /></VerifyToken> },
 
-        {path: "/:uuid/pet", element: <PetInfo/>},
+        { path: "/:uuid/pet", element: <PetInfo /> },
         { path: "blog/visualizar-postagem/:id", element: <ViewPost /> },
         { path: "/:uuid/novo-post", element: <VerifyToken><AddBlogPost /></VerifyToken> },
         { path: "/:uuid/editar-post/:postUuid", element: <VerifyToken><EditBlogPost /></VerifyToken> },
-        
-        {path: "/quemsomos", element: <QuemSomos />},
-        {path: "/queroajudar", element: <QueroAjudar />},
-        {path: "/reset", element: <ForgotPassword />},
-        {path: "/reset_password", element: <ResetPassword />},
-        {path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken>},
-        {path: "/profile", element: !user ? <SignIn /> : <Profile/>},
 
-        {path: "/authorize_ongs", element: <VerifyToken><AuthorizeOngs /></VerifyToken>},
-        {path: "*", element: <NotFound />}
+        { path: "/quemsomos", element: <QuemSomos /> },
+        { path: "/queroajudar", element: <QueroAjudar /> },
+        { path: "/reset", element: <ForgotPassword /> },
+        { path: "/reset_password", element: <ResetPassword /> },
+        { path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken> },
+        { path: "/profile", element: !user ? <SignIn /> : <Profile /> },
+
+        { path: "/authorize_ongs", element: <VerifyToken><AuthorizeOngs /></VerifyToken> },
+        { path: "*", element: <NotFound /> }
 
       ],
     },
