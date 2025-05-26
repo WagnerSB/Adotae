@@ -9,7 +9,6 @@ import PetPage from "./features/pets/PetsPage";
 import SignUp from "./features/Auth/SignUp";
 import SignIn from "./features/Auth/SignIn";
 import { useAuthContext } from "./hooks/useAuth";
-import Main from "./features/LoggedArea/Main";
 import AddPet from "./features/LoggedArea/AddPet";
 import EditPet from "./features/LoggedArea/EditPet";
 import PetInfo from "./features/pets/PetInfo";

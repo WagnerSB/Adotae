@@ -4,6 +4,7 @@ from bson.objectid import ObjectId
 from routes.login import token_required
 import datetime
 
+
 import os
 
 rotasBlogController = Blueprint('blogController', __name__)
