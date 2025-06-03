@@ -126,7 +126,7 @@ export default function QueroAjudar() {
 
   return (
     <PageDiv>
-      <Heading color="primary" margin="none">Você sabia que a Adotaê aceita doações?</Heading>
+      <Heading color="primary" margin="none">Você sabia que o Adotaê aceita doações?</Heading>
       <CustomTypography style={{ textAlign: "justify" }}>Se você deseja fazer a diferença na vida de animais que aguardam um
        lar, existem várias formas de contribuir com o Adotaê e as ONGs parceiras. Sua ajuda é fundamental para garantir
         que esses pets tenham os cuidados necessários enquanto esperam por uma família. Se preferir, você também pode 
