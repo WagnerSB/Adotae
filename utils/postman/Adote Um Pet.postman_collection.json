@@ -224,7 +224,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"email\":\"ventosdonorte@gmail.com\",\r\n    \"password\":\"Ventos!123\",\r\n    \"ong_name\":\"Ventos do Norte\",\r\n    \"cnpj\":\"12345678900012\",\r\n    \"responsavel\":\"alguem\",\r\n    \"cep\":\"99999-99\",\r\n    \"address\":\"rua sjksjsk\",\r\n    \"instagram\":\"@ventosn\"\r\n\r\n}",
+							"raw": "{\r\n    \"email\":\"ventosdonorte@gmail.com\",\r\n    \"password\":\"Ventos!123\",\r\n    \"ong_name\":\"Ventos do Norte\",\r\n    \"cpf_cnpj\":\"12345678900012\",\r\n    \"responsavel\":\"alguem\",\r\n    \"cep\":\"99999-99\",\r\n    \"address\":\"rua sjksjsk\",\r\n    \"instagram\":\"@ventosn\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"

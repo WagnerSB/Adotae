@@ -2,7 +2,7 @@ export interface UserModel {
   email: string;
   password: string;
   ong_name: string;
-  cnpj: string;
+  cpf_cnpj: string;
   responsavel: string;
   cep: string;
   phone: string;

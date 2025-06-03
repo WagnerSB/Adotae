@@ -81,9 +81,9 @@ def check_password(stored_password, provided_password):
 def onlyNumbers(content):
     return re.sub('[^0-9]', '', content)
 
-def validateCNPJ(cnpj):
-    cnpj = onlyNumbers(cnpj)
-    if len(cnpj) != 14:
+def validatecpf_cnpj(cpf_cnpj):
+    cpf_cnpj = onlyNumbers(cpf_cnpj)
+    if len(cpf_cnpj) != 14 and len(cpf_cnpj) != 11:
         return False
     return True
 
@@ -115,7 +115,7 @@ def register():
     password = data.get('password')
 
     ong_name = data.get('ong_name')
-    cnpj = onlyNumbers(data.get('cnpj'))
+    cpf_cnpj = onlyNumbers(data.get('cpf_cnpj'))
     responsavel = data.get('responsavel')
     cep = onlyNumbers(data.get('cep'))
     address = data.get('address')
@@ -147,11 +147,11 @@ def register():
     if check_password_strength(password) == False:
         return jsonify({'error': 'Senha fraca'}), 400
     
-    if users.find_one({'cnpj': cnpj}):
-        return jsonify({'error': 'CNPJ já utilizado'}), 400
+    if users.find_one({'cpf_cnpj': cpf_cnpj}):
+        return jsonify({'error': 'CPF/CNPJ já utilizado'}), 400
 
-    if validateCNPJ(cnpj) == False:
-        return jsonify({'error': 'CNPJ inválido'}), 400
+    if validatecpf_cnpj(cpf_cnpj) == False:
+        return jsonify({'error': 'CPF/CNPJ inválido'}), 400
     
     hashed_password = hash_password(password)
     
@@ -159,7 +159,7 @@ def register():
         'email': email,
         'password': hashed_password,
         'ong_name': ong_name,
-        'cnpj': cnpj,
+        'cpf_cnpj': cpf_cnpj,
         'responsavel': responsavel,
         'cep': cep,
         'address': address,

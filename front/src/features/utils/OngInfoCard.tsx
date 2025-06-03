@@ -76,7 +76,7 @@ const OngInfoCard = ({ ong, verificarOng, reprovarOng }) => {
         <p><strong>Responsável:</strong> {ong.responsavel}</p>
         <p><strong>Endereço:</strong> {ong.address}</p>
         <p><strong>CEP:</strong> {ong.cep}</p>
-        <p><strong>CNPJ:</strong> {ong.cnpj}</p>
+        <p><strong>CPF ou CNPJ:</strong> {ong.cpf_cnpj}</p>
         <p><strong>Email:</strong> {ong.email}</p>
         <p><strong>Telefone:</strong> {ong.phone}</p>
         {ong.instagram && <p><strong>Instagram:</strong> {ong.instagram}</p>}

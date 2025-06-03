@@ -48,7 +48,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"email\": \"ventos@gmailcom\",\r\n    \"password\":\"Ventos12\",\r\n    \"ong_name\": \"Ventos do Sul\",\r\n    \"cnpj\": \"12345678900112\",\r\n    \"responsavel\": \"alguem\",\r\n    \"cep\": \"99999-999\",\r\n    \"address\": \"rua sjksjsk\",\r\n    \"instagram\": \"@ventos\"\r\n}",
+							"raw": "{\r\n    \"email\": \"ventos@gmailcom\",\r\n    \"password\":\"Ventos12\",\r\n    \"ong_name\": \"Ventos do Sul\",\r\n    \"cpf_cnpj\": \"12345678900112\",\r\n    \"responsavel\": \"alguem\",\r\n    \"cep\": \"99999-999\",\r\n    \"address\": \"rua sjksjsk\",\r\n    \"instagram\": \"@ventos\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -354,7 +354,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"email\": \"ventos@gmail.com\",\r\n    \"password\":\"Ventos123!\",\r\n    \"ong_name\": \"Ventos do Sul\",\r\n    \"cnpj\": \"12345678900112\",\r\n    \"responsavel\": \"alguem\",\r\n    \"cep\": \"99999-999\",\r\n    \"address\": \"rua sjksjsk\",\r\n    \"instagram\": \"@ventos\"\r\n}",
+					"raw": "{\r\n    \"email\": \"ventos@gmail.com\",\r\n    \"password\":\"Ventos123!\",\r\n    \"ong_name\": \"Ventos do Sul\",\r\n    \"cpf_cnpj\": \"12345678900112\",\r\n    \"responsavel\": \"alguem\",\r\n    \"cep\": \"99999-999\",\r\n    \"address\": \"rua sjksjsk\",\r\n    \"instagram\": \"@ventos\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"

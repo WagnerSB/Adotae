@@ -23,7 +23,7 @@ const ButtonConfirmacao = styled(Button)`
 function SignUp() {
   const [formData, setFormData] = useState({
     nomeONG: "",
-    cnpj: "",
+    cpf_cnpj: "",
     nomeResponsavel: "",
     cep: "",
     endereco: "",
@@ -53,8 +53,8 @@ function SignUp() {
 
   const validateForm = () => {
     setErrorMessage("");
-    const requiredFields = ["nomeONG", "cnpj", "nomeResponsavel", "cep", "endereco", "telefone", "email", "senha", "confirmarSenha"];
-    const fieldNames = ["Nome da ONG", "CNPJ", "Nome do Responsável", "CEP", "Endereço", "Telefone para contato", "Email", "Senha", "Confirme a Senha"];
+    const requiredFields = ["nomeONG", "cpf_cnpj", "nomeResponsavel", "cep", "endereco", "telefone", "email", "senha", "confirmarSenha"];
+    const fieldNames = ["Nome da ONG", "CPF ou CNPJ", "Nome do Responsável", "CEP", "Endereço", "Telefone para contato", "Email", "Senha", "Confirme a Senha"];
 
     for (let i = 0; i < requiredFields.length; i++) {
       const field = requiredFields[i];
@@ -81,7 +81,7 @@ function SignUp() {
 
     const user: UserModel = {
       ong_name: formData.nomeONG,
-      cnpj: formData.cnpj,
+      cpf_cnpj: formData.cpf_cnpj,
       responsavel: formData.nomeResponsavel,
       cep: formData.cep,
       address: formData.endereco,
@@ -115,8 +115,8 @@ function SignUp() {
           <Input name="nomeONG" placeholder="Digite o nome da ONG" onChange={handleChange} />
         </div>
         <div>
-          <InputLabel>CNPJ:</InputLabel>
-          <Input name="cnpj" placeholder="99.999.999/0001-99" onChange={handleChange} />
+          <InputLabel>CPF ou CNPJ:</InputLabel>
+          <Input name="cpf_cnpj" placeholder="99.999.999/0001-99" onChange={handleChange} />
         </div>
         <div>
           <InputLabel>Nome do Responsável:</InputLabel>
