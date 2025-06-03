@@ -7,7 +7,6 @@ export interface UserModel {
   cep: string;
   phone: string;
   address: string;
-  website?: string;
   instagram?: string;
 }
 

@@ -26,7 +26,6 @@ function EditProfile() {
     cep: "",
     endereco: "",
     telefone: "",
-    website: "",
     instagram: "",
   });
 
@@ -65,7 +64,6 @@ function EditProfile() {
           cep: data.cep || "",
           endereco: data.address || "",
           telefone: data.phone || "",
-          website: data.website || "",
           instagram: data.instagram || "",
         });
       } catch (error) {
@@ -103,7 +101,6 @@ function EditProfile() {
         cep: formData.cep,
         address: formData.endereco,
         phone: formData.telefone,
-        website: formData.website,
         instagram: formData.instagram,
       };
 
@@ -152,10 +149,6 @@ function EditProfile() {
         <div>
           <InputLabel>Telefone:</InputLabel>
           <Input name="telefone" value={formData.telefone} onChange={handleChange} />
-        </div>
-        <div>
-          <InputLabel>Website:</InputLabel>
-          <Input name="website" value={formData.website} onChange={handleChange} />
         </div>
         <div>
           <InputLabel>Instagram:</InputLabel>

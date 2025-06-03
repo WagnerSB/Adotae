@@ -31,7 +31,6 @@ function SignUp() {
     email: "",
     senha: "",
     confirmarSenha: "",
-    website: "",
     instagram: "",
   });
 
@@ -88,7 +87,6 @@ function SignUp() {
       phone: formData.telefone,
       email: formData.email,
       password: formData.senha,
-      website: formData.website,
       instagram: formData.instagram,
     };
 
@@ -145,10 +143,6 @@ function SignUp() {
         <div>
           <InputLabel>Confirme a Senha:</InputLabel>
           <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} autoComplete="new-password" />
-        </div>
-        <div>
-          <InputLabel>Website:</InputLabel>
-          <Input name="website" placeholder="Digite a URL (caso possua)" onChange={handleChange} />
         </div>
         <div>
           <InputLabel>Instagram:</InputLabel>

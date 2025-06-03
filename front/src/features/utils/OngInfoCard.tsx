@@ -80,7 +80,6 @@ const OngInfoCard = ({ ong, verificarOng, reprovarOng }) => {
         <p><strong>Email:</strong> {ong.email}</p>
         <p><strong>Telefone:</strong> {ong.phone}</p>
         {ong.instagram && <p><strong>Instagram:</strong> {ong.instagram}</p>}
-        {ong.website && <p><strong>Website:</strong> {ong.website}</p>}
         <div style={{ alignSelf: 'center', marginTop: '1rem' }}>
           <VerifyButton style={{ marginRight: "3rem" }} onClick={() => verificarOng(ong._id)}>
             Verificar ONG

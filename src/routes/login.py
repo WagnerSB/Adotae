@@ -120,7 +120,6 @@ def register():
     cep = onlyNumbers(data.get('cep'))
     address = data.get('address')
     
-    website = data.get('website')
     instagram = data.get('instagram')
     phone = onlyNumbers(data.get('phone'))
 
@@ -167,8 +166,7 @@ def register():
         'verified': False
     }
     
-    if website is not None:
-        user_data['website'] = website
+
     if instagram is not None:
         user_data['instagram'] = instagram
 

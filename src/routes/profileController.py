@@ -28,8 +28,7 @@ def update_ong(current_user):
     data = request.get_json()
 
     allowed_fields = {
-        'ong_name', 'responsavel', 'cep', 'address',
-        'website', 'instagram', 'phone'
+        'ong_name', 'responsavel', 'cep', 'address', 'instagram', 'phone'
     }
 
     invalid_fields = set(data.keys()) - allowed_fields
@@ -61,11 +60,7 @@ def update_ong(current_user):
         fields_to_update['address'] = data['address']
     else:
         return jsonify({'error': 'Endereço não pode ser vazio'}), 400
-    
-    if 'website' in data and data['website']:
-        fields_to_update['website'] = data['website']
-    else:
-        fields_to_unset['website'] = ""
+
 
     if 'instagram' in data and data['instagram']:
         fields_to_update['instagram'] = data['instagram']
