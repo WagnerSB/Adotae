@@ -126,6 +126,15 @@ def register():
     if ong_name is None or ong_name == '':
         return jsonify({'error': 'Nome da ONG não informado'}), 400
 
+    if phone is None or phone == '':
+        return jsonify({'error': 'Telefone não informado'}), 400
+    
+    phone_regex = r'^0?([1-9][0-9])((?:9[0-9]{8})|(?:[2-5][0-9]{7}))$'
+
+
+    if not re.match(phone_regex, phone):
+        return jsonify({'error': 'Telefone inválido'}), 400
+    
     if responsavel is None or responsavel == '':
         return jsonify({'error': 'Nome do responsável não informado'}), 400
 
