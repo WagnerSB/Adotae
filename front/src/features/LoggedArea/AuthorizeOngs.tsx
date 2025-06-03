@@ -63,7 +63,7 @@ export default function AuthorizeOngs() {
 
     useEffect(() => {
         fetchUnverifiedOngs();
-    }, [unverifiedOngs]);
+    }, []);
 
     return (
         <PageDiv>

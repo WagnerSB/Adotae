@@ -55,7 +55,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ show, onClose }) => {
         <Modal show={show} onClick={onClose}>
             <ContactModalContent onClick={(e) => e.stopPropagation()}>
                 <Heading color="primary" margin="none">Cadastro realizado com sucesso!</Heading>
-                <CustomTypography>Agora sua ONG passará por um processo de verificação. Em breve, entraremos em contato e sua ONG poderá acessar a plataforma Adote um Pet.</CustomTypography>
+                <CustomTypography>Agora sua ONG passará por um processo de verificação. Em breve, entraremos em contato e sua ONG poderá acessar a plataforma Adotaê.</CustomTypography>
                 <div>
                     <Button style={{ textAlign: "center" }} onClick={() => navigate("/")}>Voltar à tela inicial</Button>
                 </div>

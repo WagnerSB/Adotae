@@ -126,9 +126,9 @@ export default function QueroAjudar() {
 
   return (
     <PageDiv>
-      <Heading color="primary" margin="none">Você sabia que a Adote um Pet aceita doações?</Heading>
+      <Heading color="primary" margin="none">Você sabia que a Adotaê aceita doações?</Heading>
       <CustomTypography style={{ textAlign: "justify" }}>Se você deseja fazer a diferença na vida de animais que aguardam um
-       lar, existem várias formas de contribuir com o Adote um Pet e as ONGs parceiras. Sua ajuda é fundamental para garantir
+       lar, existem várias formas de contribuir com o Adotaê e as ONGs parceiras. Sua ajuda é fundamental para garantir
         que esses pets tenham os cuidados necessários enquanto esperam por uma família. Se preferir, você também pode 
         contribuir financeiramente para ajudar nas despesas com alimentação, vacinas, castrações e outros cuidados 
         veterinários. Cada contribuição, por menor que seja, faz toda a diferença! Juntos, podemos proporcionar mais 

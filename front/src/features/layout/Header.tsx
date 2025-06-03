@@ -48,7 +48,7 @@ const Header: React.FC<HeaderProps> = ({ isOpen, setIsOpen }) => {
           navigate("/");
         }}
       >
-        <Heading size="large" color="primary">Adote um Pet</Heading>
+        <Heading size="large" color="primary">Adotaê</Heading>
       </div>
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>
