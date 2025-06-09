@@ -50,8 +50,6 @@ const PetPage: React.FC = () => {
   const paginationInfo = { page: pg, per_page, total_documents };
   const navigate = useNavigate();
 
-  if (isLoading) return <Spinner />;
-  if (error) return <p>Erro ao carregar pets.</p>;
 
   return (
     <SimplePage title='Meus Pets'>
@@ -60,12 +58,14 @@ const PetPage: React.FC = () => {
           <AddPetIcon />
           <AddPetText>Adicionar novo PET</AddPetText>
         </AddPetCard>
-        {pets?.map((pet) => (
-          <div key={pet._id}>
-            <Pet pet={pet} editable={true} />
-          </div>
-        ))}
+        {isLoading ? (<Spinner />) : (
+          pets?.map((pet) => (
+            <div key={pet._id}>
+              <Pet pet={pet} editable={true} />
+            </div>
+          )))}
       </PetGrid>
+
       <Pagination
         totalDocuments={paginationInfo.total_documents ?? 0}
         perPage={paginationInfo.per_page ?? 20}

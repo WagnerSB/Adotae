@@ -51,7 +51,7 @@ const PageDiv = styled.div`
 
 const OngBlog: React.FC = () => {
   const { uuid } = useParams();
-  const [posts, setPosts] = useState([{"_id": "", "photo": "", "title": "", "content": "", "createdAt": null}]);
+  const [posts, setPosts] = useState([{ "_id": "", "photo": "", "title": "", "content": "", "createdAt": null }]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -91,16 +91,15 @@ const OngBlog: React.FC = () => {
     localStorage.setItem('blog_page', JSON.stringify(page))
   }, [uuid, page]);
 
-  if (isLoading) return <Spinner/>;
-  if (error) return <p>{error}</p>;
 
   return (
-      <PageDiv>
-        <AddPostCard onClick={() => navigate(`./../novo-post`)}>
-          <AddPostIcon />
-          <AddPostText>Adicionar nova Postagem</AddPostText>
-        </AddPostCard>
-        {posts.map((post, index) => (
+    <PageDiv>
+      <AddPostCard onClick={() => navigate(`./../novo-post`)}>
+        <AddPostIcon />
+        <AddPostText>Adicionar nova Postagem</AddPostText>
+      </AddPostCard>
+      {isLoading ? (<Spinner />) : (
+        posts.map((post, index) => (
           <BlogPost
             key={index}
             id={post._id}
@@ -110,14 +109,14 @@ const OngBlog: React.FC = () => {
             text={stripHtml(post.content)}
             editable={true}
           />
-        ))}
-        <Pagination
-          totalDocuments = {totalDocuments ?? 0}
-          perPage = {perPage ?? 20}
-          currentPage = {page}
-          setPage = {setPage}
-        />
-      </PageDiv>
+        )))}
+      <Pagination
+        totalDocuments={totalDocuments ?? 0}
+        perPage={perPage ?? 20}
+        currentPage={page}
+        setPage={setPage}
+      />
+    </PageDiv>
   );
 };
 
