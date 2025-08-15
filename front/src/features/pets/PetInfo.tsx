@@ -40,8 +40,12 @@ const StyledSimplePage = styled.div`
 const CustomTypography = styled.p`
   font-size: ${theme.sizes.paragraph};
   padding-right: ${theme.sizes.header};
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   box-sizing: border-box;
 `;
+
 
 const CustomImages = styled.img`
   width: 5rem;
