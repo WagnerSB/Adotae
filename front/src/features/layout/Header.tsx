@@ -5,6 +5,7 @@ import Heading from "../utils/Heading";
 import { FaCircleUser } from "react-icons/fa6";
 import { useEffect, useState } from "react";
 
+const ONGS_ADMIN = import.meta.env.VITE_ONGS_ADMIN;
 
 interface HeaderProps {
   isOpen: boolean;
@@ -44,11 +45,19 @@ const Header: React.FC<HeaderProps> = ({ isOpen, setIsOpen }) => {
     <Navbar>
       <div
         style={{ cursor: "pointer", backgroundColor: "transparent" }}
-        onClick={() => {
-          navigate("/");
-        }}
       >
-        <Heading size="large" color="primary">Adotaê</Heading>
+        <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+          <Heading size="large" color="primary" onClick={() => {
+            navigate("/");
+          }}>Adotaê</Heading>
+          {(user && ONGS_ADMIN.includes(user.uuid)) &&
+            <div
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                navigate("/authorize_ongs");
+              }}
+            > Aceitar ONGs</div>}
+        </div>
       </div>
       <HamburgerIcon onClick={() => setIsOpen(!isOpen)}>
         <div></div>
@@ -57,112 +66,112 @@ const Header: React.FC<HeaderProps> = ({ isOpen, setIsOpen }) => {
       </HamburgerIcon>
       {user ? (
         <>
-        {isMobile && (
-           <div
-           style={{
-             position: "absolute",
-             top: "20px",
-             left: "20px",
-             cursor: "pointer",
-           }}
-           onClick={() => {
-             navigate(`/profile`);
-           }}
-         >
-           <FaCircleUser size={30} />
-         </div>
-         )}
+          {isMobile && (
+            <div
+              style={{
+                position: "absolute",
+                top: "20px",
+                left: "20px",
+                cursor: "pointer",
+              }}
+              onClick={() => {
+                navigate(`/profile`);
+              }}
+            >
+              <FaCircleUser size={30} />
+            </div>
+          )}
+          <Lista $isOpen={isOpen}>
+            <ListItem
+              $active={location.pathname === `/${user.uuid}/editar-pet`}
+              onClick={() => {
+                setIsOpen(false);
+                navigate(`${user.uuid}/editar-pet`);
+              }}
+            >
+              Meus Pets
+            </ListItem>
+            <ListItem
+              $active={location.pathname === `/blog`}
+              onClick={() => {
+                setIsOpen(false);
+                navigate("blog");
+              }}
+            >
+              Blog
+            </ListItem>
+            <ListItem
+              $active={location.pathname === `/${user.uuid}/editar-post`}
+              onClick={() => {
+                setIsOpen(false);
+                navigate(`${user.uuid}/editar-post`);
+              }}
+            >
+              Meus Posts
+            </ListItem>
+            <ListItem
+              $active={false} onClick={handleLogout}>Sair</ListItem>
+            {!isMobile && (
+              <ListItem style={{ padding: 0, margin: "0", display: "flex", alignItems: "center", justifyContent: "center" }}
+                $active={location.pathname === `/profile`}
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate(`/profile`);
+                }}
+              >
+                <FaCircleUser size={30} />
+              </ListItem>)}
+          </Lista>
+        </>
+      ) : (
         <Lista $isOpen={isOpen}>
           <ListItem
-            $active={location.pathname === `/${user.uuid}/editar-pet`}
+            $active={location.pathname === "/quemsomos"}
             onClick={() => {
+              navigate("/quemsomos");
               setIsOpen(false);
-              navigate(`${user.uuid}/editar-pet`);
             }}
           >
-            Meus Pets
+            Quem Somos
           </ListItem>
           <ListItem
-            $active={location.pathname === `/blog`}
+            $active={location.pathname === "/"}
             onClick={() => {
+              navigate("/");
               setIsOpen(false);
-              navigate("blog");
+            }}
+          >
+            Quero Adotar
+          </ListItem>
+          <ListItem
+            $active={location.pathname === "/queroajudar"}
+            onClick={() => {
+              navigate("/queroajudar");
+              setIsOpen(false);
+            }}
+          >
+            Quero Ajudar
+          </ListItem>
+          <ListItem
+            $active={location.pathname === "/blog"}
+            onClick={() => {
+              navigate("/blog");
+              setIsOpen(false);
             }}
           >
             Blog
           </ListItem>
           <ListItem
-            $active={location.pathname === `/${user.uuid}/editar-post`}
+            $active={location.pathname === "/signin"}
             onClick={() => {
+              navigate("/signin");
               setIsOpen(false);
-              navigate(`${user.uuid}/editar-post`);
             }}
           >
-            Meus Posts
+            Sou ONG
           </ListItem>
-          <ListItem
-            $active={false} onClick={handleLogout}>Sair</ListItem>
-            {!isMobile && (
-          <ListItem style={{ padding: 0, margin: "0", display: "flex", alignItems: "center", justifyContent:"center"}}
-            $active={location.pathname === `/profile`}
-            onClick={() => {
-              setIsOpen(false);
-              navigate(`/profile`);
-            }}
-          >
-            <FaCircleUser size={30} />
-          </ListItem>)}
         </Lista>
-        </>
-      ) : (
-      <Lista $isOpen={isOpen}>
-        <ListItem
-          $active={location.pathname === "/quemsomos"}
-          onClick={() => {
-            navigate("/quemsomos");
-            setIsOpen(false);
-          }}
-        >
-          Quem Somos
-        </ListItem>
-        <ListItem
-          $active={location.pathname === "/"}
-          onClick={() => {
-            navigate("/");
-            setIsOpen(false);
-          }}
-        >
-          Quero Adotar
-        </ListItem>
-        <ListItem
-          $active={location.pathname === "/queroajudar"}
-          onClick={() => {
-            navigate("/queroajudar");
-            setIsOpen(false);
-          }}
-        >
-          Quero Ajudar
-        </ListItem>
-        <ListItem
-          $active={location.pathname === "/blog"}
-          onClick={() => {
-            navigate("/blog");
-            setIsOpen(false);
-          }}
-        >
-          Blog
-        </ListItem>
-        <ListItem
-          $active={location.pathname === "/signin"}
-          onClick={() => {
-            navigate("/signin");
-            setIsOpen(false);
-          }}
-        >
-          Sou ONG
-        </ListItem>
-      </Lista>
-)}
+      )}
     </Navbar >
   );
 }
