@@ -269,21 +269,21 @@ def change_password(current_user):
     new_password = data.get('new_password')
 
     if not old_password or not new_password:
-        return jsonify({'error': 'Senha antiga e nova senha são obrigatórias'}), 400
+        return jsonify({'message': 'Senha antiga e nova senha são obrigatórias'}), 400
 
     if old_password == new_password:
-        return jsonify({'error': 'A nova senha deve ser diferente da antiga'}), 400
+        return jsonify({'message': 'A nova senha deve ser diferente da antiga'}), 400
 
     user = users.find_one({'_id': ObjectId(current_user)})
 
     if not user:
-        return jsonify({'error': 'Usuário não encontrado'}), 404
+        return jsonify({'message': 'Usuário não encontrado'}), 404
 
     if not check_password(user['password'], old_password):
-        return jsonify({'error': 'Senha antiga inválida'}), 401
+        return jsonify({'message': 'Senha antiga inválida'}), 401
 
     if not check_password_strength(new_password):
-        return jsonify({'error': 'Senha fraca'}), 
+        return jsonify({'message': 'Senha fraca'}), 401 
 
 
     hashed_password = hash_password(new_password)

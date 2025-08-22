@@ -55,7 +55,8 @@ const ChangePassword: React.FC = () => {
         openModal();
       }
     } catch (error) {
-      setError("Ocorreu um erro ao tentar redefinir sua senha: " + error.response.data.error);
+      // console.log(error.response);
+      setError("Ocorreu um erro ao tentar redefinir sua senha: " + error.response.data.message);
     }
   };
 
