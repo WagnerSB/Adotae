@@ -25,6 +25,7 @@ const BlogContent = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 80%;
 `;
 
 const BlogHeader = styled.div`
@@ -79,6 +80,10 @@ const BlogText = styled.p`
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: justify;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
   @media (max-width: 600px) {
     margin-bottom: 2rem;
   }
