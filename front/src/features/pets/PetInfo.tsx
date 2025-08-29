@@ -9,7 +9,9 @@ import { MapPinIcon, HomeIcon } from "@heroicons/react/24/outline";
 import ContactModal from "./ContactModal";
 
 const Main = styled.div`
-  display: grid;
+  @media (min-width: 768px) {
+    display: grid;
+  }
   grid-template-columns: 40% 60%;
   grid-auto-flow: column;
   height: 100%;
