@@ -61,7 +61,7 @@ function App() {
         { path: "/reset", element: <ForgotPassword /> },
         { path: "/reset_password", element: <ResetPassword /> },
         { path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken> },
-        { path: "/profile", element: !user ? <SignIn /> : <Profile /> },
+        { path: "/profile", element: !user ? <SignIn /> : <VerifyToken><Profile /></VerifyToken> },
 
         { path: "/authorize_ongs", element: <VerifyToken><AuthorizeOngs /></VerifyToken> },
         { path: "*", element: <NotFound /> }
