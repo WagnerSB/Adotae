@@ -7,6 +7,8 @@ import { theme } from "../utils/theme";
 import { useFindPetByUuuid } from "../../hooks/usePet";
 import { MapPinIcon, HomeIcon } from "@heroicons/react/24/outline";
 import ContactModal from "./ContactModal";
+import PetCardSkeleton from "../utils/CardSkeleton";
+import Spinner from "../utils/Spinner";
 
 const Main = styled.div`
   @media (min-width: 768px) {
@@ -110,7 +112,7 @@ const Tag = styled.span`
 
 const Modal = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "show",
-})<{ show: boolean }>`
+}) <{ show: boolean }>`
   display: ${(props) => (props.show ? "flex" : "none")};
   position: fixed;
   z-index: 1;
@@ -195,6 +197,8 @@ const CustomButton = styled.button`
 export default function PetInfo() {
   const { uuid } = useParams();
   const pet = useFindPetByUuuid(String(uuid));
+
+  const [isLoading, setIsLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
@@ -216,10 +220,13 @@ export default function PetInfo() {
         }
       }
     };
+    if (pet.data) {
+      setIsLoading(false);
+    }
     fetchOngInfo();
-  }, [pet.data?.ONG]);
+  }, [pet.data?.ONG, pet.data]);
 
-  const openModal = (index:number) => {
+  const openModal = (index: number) => {
     setModalImageIndex(index);
     setShowModal(true);
   };
@@ -247,7 +254,7 @@ export default function PetInfo() {
 
   const defaultImage = "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg";
 
-  const getImageSrc = (index:number) => {
+  const getImageSrc = (index: number) => {
     if (pet.data?.fotos && pet.data?.fotos.length > 0) {
       return pet.data.fotos[index];
     }
@@ -258,25 +265,32 @@ export default function PetInfo() {
     <StyledSimplePage>
       <Main>
         <div style={{ boxSizing: "border-box" }}>
-          <PetCardImage
-            src={getImageSrc(0)}
-            alt={"Imagem do animal"}
-            isInfo={true}
-            onClick={() => openModal(0)}
-          ></PetCardImage>
-          {pet.data?.fotos && pet.data?.fotos.length > 1 && (
-            <OtherImages>
-              {pet.data?.fotos.slice(1).map((foto, index) => (
-                <CustomImages
-                  key={index}
-                  src={foto}
-                  alt={"Imagem secundária do animal"}
-                  onClick={() => openModal(index + 1)}
-                ></CustomImages>
-              ))}
-            </OtherImages>
+          {isLoading ? (
+            <Spinner />
+          ) : (
+            <>
+              <PetCardImage
+                src={getImageSrc(0)}
+                alt={"Imagem do animal"}
+                isInfo={true}
+                onClick={() => openModal(0)}
+              ></PetCardImage>
+              {pet.data?.fotos && pet.data?.fotos.length > 1 && (
+                <OtherImages>
+                  {pet.data?.fotos.slice(1).map((foto, index) => (
+                    <CustomImages
+                      key={index}
+                      src={foto}
+                      alt={"Imagem secundária do animal"}
+                      onClick={() => openModal(index + 1)}
+                    ></CustomImages>
+                  ))}
+                </OtherImages>
+              )}
+            </>
           )}
         </div>
+
         <InfoDiv>
           <Heading color="primary" margin="none">
             {capitalizeWords(pet.data?.nome || "")}
@@ -299,18 +313,19 @@ export default function PetInfo() {
           <Heading variant="h6" color="primary">
             História de {capitalizeWords(pet.data?.nome || "")}
           </Heading>
-          <CustomTypography style={{paddingRight:"1rem"}}>{pet.data?.descricao}</CustomTypography>
+          <CustomTypography style={{ paddingRight: "1rem" }}>{pet.data?.descricao}</CustomTypography>
           <Heading variant="h6" color="primary">
             Detalhes sobre {capitalizeWords(pet.data?.nome || "")}
           </Heading>
-          <TagsDiv style={{width:"96%"}}>
+          <TagsDiv style={{ width: "96%" }}>
             {pet.data?.tags?.map((tag, index) => (
               <Tag key={index}>{tag}</Tag>
             ))}
           </TagsDiv>
-          <CustomButton style={{ width: "96%"}} onClick={openContactModal}>Quero Adotar</CustomButton>
+          <CustomButton style={{ width: "96%" }} onClick={openContactModal}>Quero Adotar</CustomButton>
         </InfoDiv>
       </Main>
+
       {showModal && (
         <Modal show={showModal} onClick={closeModal}>
           <CloseButton onClick={closeModal}>&times;</CloseButton>
