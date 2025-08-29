@@ -13,6 +13,14 @@ load_dotenv()
 
 rotasProfileController = Blueprint('profileController', __name__)
 app = Flask(__name__)
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_USERNAME'] = os.getenv('SENDER_EMAIL')
+app.config['MAIL_PASSWORD'] = os.getenv('SENDER_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('SENDER_EMAIL')
+mail = Mail(app)
 
 # Configuração do MongoDB
 URL = os.getenv('URL')
@@ -148,6 +156,9 @@ def not_verify_ong(current_user, uuid):
 
         if not result:
             return jsonify({'error': 'ONG não encontrada ou já verificada'}), 404
+        else:
+            email = result.get('email')
+            #print(email)
 
         delete_result = users.delete_one(
             {'_id': ObjectId(uuid)}
@@ -155,9 +166,27 @@ def not_verify_ong(current_user, uuid):
 
         if delete_result.deleted_count == 0:
             return jsonify({'error': 'ONG não encontrada'}), 404
-        
+        else:
+            try:
+                send_email(email)
+            except Exception as e:
+                return jsonify({'message': f'Erro ao enviar email'}), 500
+                #print(e)
         return jsonify({'message': 'ONG reprovada'}), 200
     
     except Exception as e:
         return jsonify({'error': 'Erro ao reprovar ONG', 'details': str(e)}), 400
     
+def send_email(email):
+    try:
+        with app.app_context():
+            msg = Message(
+                subject="Cadastro reprovado",
+                recipients=[email],
+                body=f"Olá,\n\nSua ONG foi reprovada"
+            )
+            mail.send(msg)
+    except Exception as e:
+        raise Exception(e)
+        # print("send")
+        # print(e)
