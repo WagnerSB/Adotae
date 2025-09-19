@@ -3,11 +3,24 @@ from pymongo import MongoClient
 from bson.objectid import ObjectId
 from routes.login import token_required
 import datetime
-
+from io import BytesIO
+from PIL import Image
+import base64
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 
 import os
 
 rotasBlogController = Blueprint('blogController', __name__)
+
+
+# Configurar credenciais do Cloudinary
+cloudinary.config(
+  cloud_name = os.getenv('CLOUDINARY_NAME'),
+  api_key = os.getenv('CLOUDINARY_API_KEY'),
+  api_secret = os.getenv('CLOUDINARY_API_SECRET')
+)
 
 
 # Conectando ao MongoDB
@@ -33,6 +46,39 @@ def createDocument(user_id):
     data['ong'] = user_id
     data['createdAt'] = created_at
     data['updatedAt'] = created_at
+
+    print(data)
+
+    if 'photo' in data :
+        try:
+            foto_data = data['photo'].split(',')[1]
+            foto_binaria = base64.b64decode(foto_data)
+            image = Image.open(BytesIO(foto_binaria))
+
+            temp_dir = '/tmp'
+
+            # Verifique se o diretório existe
+            if not os.path.exists(temp_dir):
+                # Se não existir, crie o diretório
+                os.makedirs(temp_dir)
+
+            # Caminho completo do arquivo temporário
+            temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+            image.save(temp_file_path)
+
+            upload_result = cloudinary.uploader.upload(temp_file_path)
+
+            foto_url = upload_result['secure_url']
+
+            # Excluir o arquivo temporário depois de fazer o upload
+            os.remove(temp_file_path)
+
+        except Exception as e:
+            print(f"Erro ao processar a imagem: {e}")
+            return jsonify({'error': 'Erro ao processar a imagem'}), 500
+    
+    data['photo'] = foto_url
+
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
@@ -99,6 +145,36 @@ def updateDocument(user_id, id):
     if user_id != document.get('ong'):
         return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
 
+    if data['photo'] and not data['photo'].startswith("http"):
+        try:
+            foto_data = data['photo'].split(',')[1]
+            foto_binaria = base64.b64decode(foto_data)
+            image = Image.open(BytesIO(foto_binaria))
+
+            temp_dir = '/tmp'
+
+            # Verifique se o diretório existe
+            if not os.path.exists(temp_dir):
+                # Se não existir, crie o diretório
+                os.makedirs(temp_dir)
+
+            # Caminho completo do arquivo temporário
+            temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+            image.save(temp_file_path)
+
+            upload_result = cloudinary.uploader.upload(temp_file_path)
+
+            foto_url = upload_result['secure_url']
+
+            # Excluir o arquivo temporário depois de fazer o upload
+            os.remove(temp_file_path)
+
+        except Exception as e:
+            print(f"Erro ao processar a imagem: {e}")
+            return jsonify({'error': 'Erro ao processar a imagem'}), 500
+
+    data['photo'] = foto_url
+
     # Faz o update caso o user_id seja o mesmo
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
     if result.matched_count:
@@ -121,6 +197,17 @@ def deleteDocument(user_id, id):
     # Verifica se o user_id corresponde ao autor do documento
     if user_id != document.get('ong'):
         return jsonify({'error': 'Não permitido. Você não é o autor deste blog post.'}), 403
+
+    print(document)
+
+    if document["photo"] and document["photo"].startswith("http"):
+        try:
+            public_id = document['photo'].split('/')[7].split('.')[0]
+            print(public_id)
+            cloudinary.uploader.destroy(public_id)
+        except Exception as e:
+            print(f"Erro ao deletar a imagem: {e}")
+            return jsonify({'error': 'Erro ao deletar a imagem'}), 500
 
     # Deleta o documento caso o user_id seja o mesmo
     result = collection.delete_one({'_id': ObjectId(id)})

@@ -74,9 +74,7 @@ def createDocument(user_id):
                 if not os.path.exists(temp_dir):
                     # Se não existir, crie o diretório
                     os.makedirs(temp_dir)
-                    print(f"Diretório {temp_dir} criado com sucesso.")
-                else:
-                    print(f"Diretório {temp_dir} já existe.")
+
 
                 # Caminho completo do arquivo temporário
                 temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
@@ -255,7 +253,8 @@ def updateDocument(user_id, id):
             try:
                 # Extrai o public_id da URL
                 public_id = foto_url.split('/')[7].split('.')[0]
-
+                # print(foto_url)
+                # print(public_id)
                 # Exclui a imagem do Cloudinary
                 cloudinary.uploader.destroy(public_id)
 
