@@ -90,7 +90,8 @@ export default function EditPet() {
       tags,
       fotos: allPhotos,
       castrado,
-      jaAdotado
+      jaAdotado,
+      fotosParaDeletar: fotosParaDeletar
     };
 
     const user = localStorage.getItem("user");

@@ -6,12 +6,24 @@ from routes.login import token_required
 from functools import wraps
 import unicodedata
 from datetime import datetime, timedelta
+from io import BytesIO
+from PIL import Image
 
+import base64
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 
 import os
 
 rotasPetController = Blueprint('petController', __name__)
 
+# Configurar credenciais do Cloudinary
+cloudinary.config(
+  cloud_name = os.getenv('CLOUDINARY_NAME'),
+  api_key = os.getenv('CLOUDINARY_API_KEY'),
+  api_secret = os.getenv('CLOUDINARY_API_SECRET')
+)
 
 # Conectando ao MongoDB
 URL = os.getenv('URL')
@@ -43,6 +55,47 @@ def createDocument(user_id):
             data[campo] = data[campo].lower()
 
     data['ONG'] = user_id
+
+    # Verifica se o campo de fotos está presente
+    if 'fotos' in data:
+
+        foto_urls = []
+
+        for foto_base64 in data['fotos']:
+            try:
+                foto_data = foto_base64.split(',')[1]  # Remove a parte 'data:image/jpeg;base64,'
+
+                foto_binaria = base64.b64decode(foto_data)
+                image = Image.open(BytesIO(foto_binaria))
+
+                temp_dir = '/tmp'
+
+                # Verifique se o diretório existe
+                if not os.path.exists(temp_dir):
+                    # Se não existir, crie o diretório
+                    os.makedirs(temp_dir)
+                    print(f"Diretório {temp_dir} criado com sucesso.")
+                else:
+                    print(f"Diretório {temp_dir} já existe.")
+
+                # Caminho completo do arquivo temporário
+                temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+                image.save(temp_file_path)
+
+                upload_result = cloudinary.uploader.upload(temp_file_path)
+
+                foto_urls.append(upload_result['secure_url'])
+
+                # Excluir o arquivo temporário depois de fazer o upload
+                os.remove(temp_file_path)
+
+            except Exception as e:
+                print(f"Erro ao processar a imagem: {e}")
+                return jsonify({'error': 'Erro ao processar a imagem'}), 500
+
+        # Adicionar as URLs das imagens ao objeto de dados
+        data['fotos'] = foto_urls
+
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
 
@@ -155,8 +208,60 @@ def updateDocument(user_id, id):
 
     del data['jaAdotado']
 
-    print({k: v for k, v in data.items() if k != 'fotos'})
+    # Verifica se o campo de fotos foi enviado na atualização
+    if 'fotos' in data:
+        foto_urls = []
 
+        # Processa todas as fotos base64 enviadas
+        for foto_base64 in data['fotos']:
+            try:
+                if foto_base64.startswith('https'):
+                    foto_urls.append(foto_base64)
+                    continue
+                # Remove a parte "data:image/jpeg;base64," da string Base64
+                foto_data = foto_base64.split(',')[1]
+                
+                # Decodifica a imagem Base64
+                foto_binaria = base64.b64decode(foto_data)
+                image = Image.open(BytesIO(foto_binaria))
+
+                # Garante que o diretório temporário existe
+                temp_dir = '/tmp'
+                if not os.path.exists(temp_dir):
+                    os.makedirs(temp_dir)
+
+                # Caminho temporário para salvar a imagem
+                temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+                image.save(temp_file_path)
+
+                # Faz o upload para o Cloudinary
+                upload_result = cloudinary.uploader.upload(temp_file_path)
+
+                # Adiciona a URL da imagem ao array de URLs
+                foto_urls.append(upload_result['secure_url'])
+
+                # Exclui o arquivo temporário
+                os.remove(temp_file_path)
+
+            except Exception as e:
+                print(f"Erro ao processar a imagem: {e}")
+                return jsonify({'error': 'Erro ao processar a imagem'}), 500
+
+        # Atualiza o campo fotos com as novas URLs
+        data['fotos'] = foto_urls
+
+    if 'fotosParaDeletar' in data:
+        for foto_url in data['fotosParaDeletar']:
+            try:
+                # Extrai o public_id da URL
+                public_id = foto_url.split('/')[7].split('.')[0]
+
+                # Exclui a imagem do Cloudinary
+                cloudinary.uploader.destroy(public_id)
+
+            except Exception as e:
+                print(f"Erro ao deletar a imagem: {e}")
+                return jsonify({'error': 'Erro ao deletar a imagem'}), 500
 
 
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
@@ -177,6 +282,16 @@ def deleteDocument(user_id, id):
 
     if user_id != document.get('ONG'):
         return jsonify({'error': 'não permitido'}), 403
+    
+    if document['fotos']:
+        for foto_url in document['fotos']:
+            try:
+                public_id = foto_url.split('/')[7].split('.')[0]
+                cloudinary.uploader.destroy(public_id)
+
+            except Exception as e:
+                print(f"Erro ao deletar a imagem: {e}")
+                return jsonify({'error': 'Erro ao deletar a imagem'}), 500
     
     result = collection.delete_one({'_id': ObjectId(id)})
     if result.deleted_count:
@@ -279,6 +394,21 @@ def clearPets():
             data_adocao = datetime.strptime(doc['dataAdocao'], '%Y-%m-%d')
             
             if data_adocao < date_now - timedelta(days=dias_ate_delecao):
+                if doc.get('fotos'):
+                    for foto_url in doc['fotos']:
+                        try:
+                            # Verifica se é URL ou não
+                            if not foto_url.startswith("http"):
+                                continue
+                            # Extrai o public_id da URL da imagem
+                            public_id = foto_url.split('/')[7].split('.')[0]
+                            
+                            # Deleta a imagem do Cloudinary
+                            cloudinary.uploader.destroy(public_id)
+                        except Exception as e:
+                            print(f"Erro ao deletar a foto {foto_url}: {e}")
+                            return jsonify({'error': 'Erro ao deletar as fotos no Cloudinary'}), 500
+
                 deleted_pets.append(doc['nome'])
                 total_deleted += 1
                 collection.delete_one({'_id': ObjectId(doc['_id'])})
