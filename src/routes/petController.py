@@ -67,7 +67,7 @@ def createDocument(user_id):
 
                 foto_binaria = base64.b64decode(foto_data)
                 image = Image.open(BytesIO(foto_binaria))
-
+                formato = image.format.lower()
                 temp_dir = '/tmp'
 
                 # Verifique se o diretório existe
@@ -77,7 +77,7 @@ def createDocument(user_id):
 
 
                 # Caminho completo do arquivo temporário
-                temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+                temp_file_path = os.path.join(temp_dir, f"temp_image.{formato}")
                 image.save(temp_file_path)
 
                 upload_result = cloudinary.uploader.upload(temp_file_path)
