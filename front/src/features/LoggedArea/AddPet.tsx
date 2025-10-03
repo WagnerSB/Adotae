@@ -135,7 +135,7 @@ export default function AddPet() {
         <InputLabel>Descrição:</InputLabel>
         <Input as={"textarea"} onChange={(e) => setDescricao(e.target.value)} />
         <InputLabel>Fotos:</InputLabel>
-        <Input type="file" onChange={handleFotosChange} multiple />
+        <Input type="file" accept="image/*" onChange={handleFotosChange} multiple />
         {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
         <div style={{ marginTop: `${theme.sizes.small}` }}>
           <Button align="right" colorType="primary" variant="filled">

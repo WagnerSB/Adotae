@@ -200,7 +200,7 @@ export default function EditPet() {
           onChange={(e) => setDescricao(e.target.value)}
         />
         <InputLabel>Fotos:</InputLabel>
-        <Input type="file" onChange={handleFotosChange} multiple />
+        <Input type="file" accept="image/*" onChange={handleFotosChange} multiple />
         <InputLabel>Fotos existentes:</InputLabel>
         {fotosBase64?.map((foto, index) => (
           <div
