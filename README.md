@@ -1,4 +1,4 @@
 # Adotaê
 
 Projeto de extensão
-Site para ONGs de doação de pets
+Site para ONGs oferecerem seus pets que estão disponíveis para adoção
