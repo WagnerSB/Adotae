@@ -145,8 +145,8 @@ function SignUp() {
           <Input name="confirmarSenha" type="password" placeholder="Digite sua senha" onChange={handleChange} autoComplete="new-password" />
         </div>
         <div>
-          <InputLabel>Instagram:</InputLabel>
-          <Input name="instagram" placeholder="Digite o username (caso possua)" onChange={handleChange} />
+          <InputLabel>Instagram (Opcional):</InputLabel>
+          <Input name="instagram" placeholder="Exemplo: @adotae" onChange={handleChange} />
         </div>
 
         <div>

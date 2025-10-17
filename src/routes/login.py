@@ -121,6 +121,10 @@ def register():
     address = data.get('address')
     
     instagram = data.get('instagram')
+
+    if instagram.startswith("@"):
+        instagram = instagram[1:]
+
     phone = onlyNumbers(data.get('phone'))
 
     if ong_name is None or ong_name == '':
@@ -161,6 +165,12 @@ def register():
     if validatecpf_cnpj(cpf_cnpj) == False:
         return jsonify({'error': 'CPF/CNPJ inválido'}), 400
     
+    if instagram and len(instagram) > 30:
+        return jsonify({'error': 'Instagram inválido (não pode ter mais de 30 caracteres)'}), 400
+
+    if instagram and ((not re.match(r'^[A-Za-z0-9_.]+$', instagram)) or ' ' in instagram):
+        return jsonify({'error': 'Instagram inválido (deve ter apenas letras, números, underline e ponto)'}), 400
+    
     hashed_password = hash_password(password)
     
     user_data = {
@@ -174,10 +184,6 @@ def register():
         'phone':phone,
         'verified': False
     }
-    
-
-    if instagram is not None:
-        user_data['instagram'] = instagram
 
     users.insert_one(user_data)
 

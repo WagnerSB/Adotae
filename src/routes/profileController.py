@@ -1,4 +1,5 @@
 from functools import wraps
+import re
 from bson import ObjectId
 from flask import Flask, request, jsonify, Blueprint
 from flask_cors import CORS
@@ -71,7 +72,14 @@ def update_ong(current_user):
 
 
     if 'instagram' in data and data['instagram']:
-        fields_to_update['instagram'] = data['instagram']
+        instagram = data['instagram']
+        if instagram.startswith("@"):
+            instagram = instagram[1:]
+        if instagram and len(instagram) > 30:
+            return jsonify({'error': 'Instagram inválido (não pode ter mais de 30 caracteres)'}), 400
+        if instagram and ((not re.match(r'^[A-Za-z0-9_.]+$', instagram)) or ' ' in instagram):
+            return jsonify({'error': 'Instagram inválido (deve ter apenas letras, números, "." e "_"'}), 400
+        fields_to_update['instagram'] = instagram
     else:
         fields_to_unset['instagram'] = ""
 
