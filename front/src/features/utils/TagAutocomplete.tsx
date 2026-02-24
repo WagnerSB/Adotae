@@ -44,6 +44,7 @@ const ModalOverlay = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 1000;
 `;
 
 const ModalContent = styled.div`
@@ -52,6 +53,7 @@ const ModalContent = styled.div`
   border-radius: 10px;
   width: 300px;
   max-width: 80%;
+  z-index: 1001;
 `;
 
 const InputField = styled.input`
