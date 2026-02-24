@@ -18,6 +18,7 @@ import os
 
 rotasPetController = Blueprint('petController', __name__)
 MAX_PETS = 10
+MAX_FILE_SIZE_MB = 5
 
 # Configurar credenciais do Cloudinary
 cloudinary.config(
@@ -70,6 +71,11 @@ def createDocument(user_id):
                 foto_data = foto_base64.split(',')[1]  # Remove a parte 'data:image/jpeg;base64,'
 
                 foto_binaria = base64.b64decode(foto_data)
+                
+                # Validação de tamanho da imagem
+                if len(foto_binaria) > MAX_FILE_SIZE_MB * 1024 * 1024:
+                    return jsonify({'error': f'O tamanho da foto excede o limite de {MAX_FILE_SIZE_MB} MB'}), 400
+
                 image = Image.open(BytesIO(foto_binaria))
                 formato = image.format.lower()
                 temp_dir = '/tmp'
@@ -229,6 +235,11 @@ def updateDocument(user_id, id):
                 
                 # Decodifica a imagem Base64
                 foto_binaria = base64.b64decode(foto_data)
+
+                # Validação de tamanho da imagem
+                if len(foto_binaria) > MAX_FILE_SIZE_MB * 1024 * 1024:
+                    return jsonify({'error': f'O tamanho da foto excede o limite de {MAX_FILE_SIZE_MB} MB'}), 400
+
                 image = Image.open(BytesIO(foto_binaria))
                 formato = image.format.lower()
 
