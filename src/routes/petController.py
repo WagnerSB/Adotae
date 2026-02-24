@@ -17,6 +17,7 @@ import cloudinary.api
 import os
 
 rotasPetController = Blueprint('petController', __name__)
+MAX_PETS = 10
 
 # Configurar credenciais do Cloudinary
 cloudinary.config(
@@ -59,6 +60,9 @@ def createDocument(user_id):
     # Verifica se o campo de fotos está presente
     if 'fotos' in data:
 
+        if (len(data['fotos'])>MAX_PETS):
+            return jsonify({'error': f'Quantidade máxima de fotos excedida, por favor, coloque no máximo {MAX_PETS} fotos'}), 400
+
         foto_urls = []
 
         for foto_base64 in data['fotos']:
@@ -89,7 +93,7 @@ def createDocument(user_id):
 
             except Exception as e:
                 print(f"Erro ao processar a imagem: {e}")
-                return jsonify({'error': 'Erro ao processar a imagem'}), 500
+                return jsonify({'error': 'Erro ao processar a imagem, por favor verifique que é um arquivo de imagem válido (png, jpg, etc)'}), 500
 
         # Adicionar as URLs das imagens ao objeto de dados
         data['fotos'] = foto_urls
@@ -208,6 +212,10 @@ def updateDocument(user_id, id):
 
     # Verifica se o campo de fotos foi enviado na atualização
     if 'fotos' in data:
+
+        if (len(data['fotos'])>MAX_PETS):
+            return jsonify({'error': f'Quantidade máxima de fotos excedida, por favor, coloque no máximo {MAX_PETS} fotos'}), 400
+        
         foto_urls = []
 
         # Processa todas as fotos base64 enviadas
@@ -222,6 +230,7 @@ def updateDocument(user_id, id):
                 # Decodifica a imagem Base64
                 foto_binaria = base64.b64decode(foto_data)
                 image = Image.open(BytesIO(foto_binaria))
+                formato = image.format.lower()
 
                 # Garante que o diretório temporário existe
                 temp_dir = '/tmp'
@@ -229,7 +238,7 @@ def updateDocument(user_id, id):
                     os.makedirs(temp_dir)
 
                 # Caminho temporário para salvar a imagem
-                temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+                temp_file_path = os.path.join(temp_dir, f"temp_image.{formato}")
                 image.save(temp_file_path)
 
                 # Faz o upload para o Cloudinary
@@ -243,7 +252,7 @@ def updateDocument(user_id, id):
 
             except Exception as e:
                 print(f"Erro ao processar a imagem: {e}")
-                return jsonify({'error': 'Erro ao processar a imagem'}), 500
+                return jsonify({'error': 'Erro ao processar a imagem, por favor verifique que é um arquivo de imagem válido (png, jpg, etc)'}), 500
 
         # Atualiza o campo fotos com as novas URLs
         data['fotos'] = foto_urls
@@ -253,8 +262,6 @@ def updateDocument(user_id, id):
             try:
                 # Extrai o public_id da URL
                 public_id = foto_url.split('/')[7].split('.')[0]
-                # print(foto_url)
-                # print(public_id)
                 # Exclui a imagem do Cloudinary
                 cloudinary.uploader.destroy(public_id)
 

@@ -47,14 +47,13 @@ def createDocument(user_id):
     data['createdAt'] = created_at
     data['updatedAt'] = created_at
 
-    print(data)
-
-    if 'photo' in data :
+    if 'photo' in data and data['photo']:
         try:
             foto_data = data['photo'].split(',')[1]
             foto_binaria = base64.b64decode(foto_data)
             image = Image.open(BytesIO(foto_binaria))
 
+            formato = image.format.lower()
             temp_dir = '/tmp'
 
             # Verifique se o diretório existe
@@ -63,7 +62,7 @@ def createDocument(user_id):
                 os.makedirs(temp_dir)
 
             # Caminho completo do arquivo temporário
-            temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+            temp_file_path = os.path.join(temp_dir, f'temp_image.{formato}')
             image.save(temp_file_path)
 
             upload_result = cloudinary.uploader.upload(temp_file_path)
@@ -72,12 +71,12 @@ def createDocument(user_id):
 
             # Excluir o arquivo temporário depois de fazer o upload
             os.remove(temp_file_path)
+            data['photo'] = foto_url
 
         except Exception as e:
             print(f"Erro ao processar a imagem: {e}")
             return jsonify({'error': 'Erro ao processar a imagem'}), 500
     
-    data['photo'] = foto_url
 
     result = collection.insert_one(data)
     return jsonify({'_id': str(result.inserted_id)}), 201
@@ -150,7 +149,7 @@ def updateDocument(user_id, id):
             foto_data = data['photo'].split(',')[1]
             foto_binaria = base64.b64decode(foto_data)
             image = Image.open(BytesIO(foto_binaria))
-
+            formato = image.format.lower()
             temp_dir = '/tmp'
 
             # Verifique se o diretório existe
@@ -159,7 +158,7 @@ def updateDocument(user_id, id):
                 os.makedirs(temp_dir)
 
             # Caminho completo do arquivo temporário
-            temp_file_path = os.path.join(temp_dir, 'temp_image.jpg')
+            temp_file_path = os.path.join(temp_dir, f'temp_image.{formato}')
             image.save(temp_file_path)
 
             upload_result = cloudinary.uploader.upload(temp_file_path)
@@ -168,12 +167,11 @@ def updateDocument(user_id, id):
 
             # Excluir o arquivo temporário depois de fazer o upload
             os.remove(temp_file_path)
+            data['photo'] = foto_url
 
         except Exception as e:
             print(f"Erro ao processar a imagem: {e}")
-            return jsonify({'error': 'Erro ao processar a imagem'}), 500
-
-    data['photo'] = foto_url
+            return jsonify({'error': 'Erro ao processar a imagem'}), 500  
 
     # Faz o update caso o user_id seja o mesmo
     result = collection.update_one({'_id': ObjectId(id)}, {'$set': data})
