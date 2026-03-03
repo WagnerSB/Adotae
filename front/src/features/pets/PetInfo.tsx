@@ -9,6 +9,8 @@ import { MapPinIcon, HomeIcon } from "@heroicons/react/24/outline";
 import ContactModal from "./ContactModal";
 import PetCardSkeleton from "../utils/CardSkeleton";
 import Spinner from "../utils/Spinner";
+import PetImageInfoSkeleton from "../utils/PetImageInfoSkeleton";
+import PetInfoSkeleton from "../utils/PetInfoSkeleton";
 
 const Main = styled.div`
   @media (min-width: 768px) {
@@ -196,19 +198,43 @@ const CustomButton = styled.button`
 
 export default function PetInfo() {
   const { uuid } = useParams();
-  const pet = useFindPetByUuuid(String(uuid));
-
+  const [pet, setPet] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
   const [ongInfo, setOngInfo] = useState({ "name": "", "phone": "", "email": "", "instagram": "" });
   const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+  useEffect(() => {
+    const fetchPetData = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`${BASE_URL}read/${uuid}`);
+
+        if (response.ok) {
+          const data = await response.json();
+          setPet(data);
+        } else {
+          console.error("Erro ao buscar os dados do pet");
+        }
+      } catch (error) {
+        console.error("Erro ao buscar os dados do pet:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (uuid) {
+      fetchPetData();
+    }
+  }, [uuid]);
+
   useEffect(() => {
     const fetchOngInfo = async () => {
-      if (pet.data?.ONG) {
+      if (pet?.ONG) {
         try {
-          const response = await fetch(`${BASE_URL}getOngInfo/${pet.data.ONG}`);
+          const response = await fetch(`${BASE_URL}getOngInfo/${pet.ONG}`);
           if (response.ok) {
             const result = await response.json();
             setOngInfo(result);
@@ -220,11 +246,11 @@ export default function PetInfo() {
         }
       }
     };
-    if (pet.data) {
-      setIsLoading(false);
+
+    if (pet) {
+      fetchOngInfo();
     }
-    fetchOngInfo();
-  }, [pet.data?.ONG, pet.data]);
+  }, [pet]);
 
   const openModal = (index: number) => {
     setModalImageIndex(index);
@@ -245,18 +271,18 @@ export default function PetInfo() {
   };
 
   const nextImage = () => {
-    setModalImageIndex((prevIndex) => (prevIndex + 1) % (pet.data?.fotos?.length || 1));
+    setModalImageIndex((prevIndex) => (prevIndex + 1) % (pet?.fotos?.length || 1));
   };
 
   const prevImage = () => {
-    setModalImageIndex((prevIndex) => (prevIndex - 1 + (pet.data?.fotos?.length || 1)) % (pet.data?.fotos?.length || 1));
+    setModalImageIndex((prevIndex) => (prevIndex - 1 + (pet?.fotos?.length || 1)) % (pet?.fotos?.length || 1));
   };
 
   const defaultImage = "https://ih1.redbubble.net/image.4905811447.8675/flat,750x,075,f-pad,750x1000,f8f8f8.jpg";
 
   const getImageSrc = (index: number) => {
-    if (pet.data?.fotos && pet.data?.fotos.length > 0) {
-      return pet.data.fotos[index];
+    if (pet?.fotos && pet?.fotos.length > 0) {
+      return pet.fotos[index];
     }
     return defaultImage;
   };
@@ -266,7 +292,7 @@ export default function PetInfo() {
       <Main>
         <div style={{ boxSizing: "border-box" }}>
           {isLoading ? (
-            <Spinner />
+            <PetImageInfoSkeleton />
           ) : (
             <>
               <PetCardImage
@@ -275,9 +301,9 @@ export default function PetInfo() {
                 isInfo={true}
                 onClick={() => openModal(0)}
               ></PetCardImage>
-              {pet.data?.fotos && pet.data?.fotos.length > 1 && (
+              {pet?.fotos && pet?.fotos.length > 1 && (
                 <OtherImages>
-                  {pet.data?.fotos.slice(1).map((foto, index) => (
+                  {pet?.fotos.slice(1).map((foto, index) => (
                     <CustomImages
                       key={index}
                       src={foto}
@@ -291,39 +317,40 @@ export default function PetInfo() {
           )}
         </div>
 
-        <InfoDiv>
-          <Heading color="primary" margin="none">
-            {capitalizeWords(pet.data?.nome || "")}
-          </Heading>
-          <Heading variant="h6" color="secondary" margin="xsmall">
-            {capitalizeWords(pet.data?.especie || "") +
-              " | " +
-              capitalizeWords(pet.data?.sexo || "") +
-              " | " +
-              capitalizeWords(pet.data?.porte || "")}
-          </Heading>
-          <LocationDiv>
-            <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
-            <CustomTypography>{capitalizeWords(pet.data?.local || "")}</CustomTypography>
-          </LocationDiv>
-          <OngDiv>
-            <HomeIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
-            <CustomTypography>{ongInfo.name}</CustomTypography>
-          </OngDiv>
-          <Heading variant="h6" color="primary">
-            História de {capitalizeWords(pet.data?.nome || "")}
-          </Heading>
-          <CustomTypography style={{ paddingRight: "1rem" }}>{pet.data?.descricao}</CustomTypography>
-          <Heading variant="h6" color="primary">
-            Detalhes sobre {capitalizeWords(pet.data?.nome || "")}
-          </Heading>
-          <TagsDiv style={{ width: "96%" }}>
-            {pet.data?.tags?.map((tag, index) => (
-              <Tag key={index}>{tag}</Tag>
-            ))}
-          </TagsDiv>
-          <CustomButton style={{ width: "96%" }} onClick={openContactModal}>Quero Adotar</CustomButton>
-        </InfoDiv>
+        {isLoading ? (
+          <PetInfoSkeleton />
+        ) : (
+          <InfoDiv>
+            <Heading color="primary" margin="none">
+              {capitalizeWords(pet?.nome || "")}
+            </Heading>
+            <Heading variant="h6" color="secondary" margin="xsmall">
+              {capitalizeWords(pet?.especie || "") +
+                " | " +
+                capitalizeWords(pet?.sexo || "") +
+                " | " +
+                capitalizeWords(pet?.porte || "")}
+            </Heading>
+            <LocationDiv>
+              <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
+              <CustomTypography>{capitalizeWords(pet?.local || "")}</CustomTypography>
+            </LocationDiv>
+            <OngDiv>
+              <HomeIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
+              <CustomTypography>{ongInfo.name}</CustomTypography>
+            </OngDiv>
+            <Heading variant="h6" color="primary">
+              História de {capitalizeWords(pet?.nome || "")}
+            </Heading>
+            <CustomTypography style={{ paddingRight: "1rem" }}>{pet?.descricao}</CustomTypography>
+            <TagsDiv style={{ width: "96%" }}>
+              {pet?.tags?.map((tag, index) => (
+                <Tag key={index}>{tag}</Tag>
+              ))}
+            </TagsDiv>
+            <CustomButton style={{ width: "96%" }} onClick={openContactModal}>Quero Adotar</CustomButton>
+          </InfoDiv>
+        )}
       </Main>
 
       {showModal && (
