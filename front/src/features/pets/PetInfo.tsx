@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { PetCardImage } from "./PetComponents";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import Heading from "../utils/Heading";
 import styled from "styled-components";
 import { theme } from "../utils/theme";
@@ -203,8 +203,10 @@ export default function PetInfo() {
   const [showModal, setShowModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
-  const [ongInfo, setOngInfo] = useState({ "name": "", "phone": "", "email": "", "instagram": "" });
+  const [ongInfo, setOngInfo] = useState({ "_id": "", "name": "", "phone": "", "email": "", "instagram": "" });
   const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPetData = async () => {
@@ -335,7 +337,7 @@ export default function PetInfo() {
               <MapPinIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
               <CustomTypography>{capitalizeWords(pet?.local || "")}</CustomTypography>
             </LocationDiv>
-            <OngDiv>
+            <OngDiv onClick={() => navigate(`/view-profile/${ongInfo._id}`)} style={{ cursor: "pointer" }}>
               <HomeIcon height={20} width={20} color={theme.colors.subYellow} style={{ marginRight: "0.5rem" }} />
               <CustomTypography>{ongInfo.name}</CustomTypography>
             </OngDiv>

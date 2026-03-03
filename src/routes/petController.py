@@ -356,6 +356,7 @@ def ongName(ong_id):
     document = db['ONGs'].find_one({'_id': ObjectId(ong_id)})
     if document:
         return jsonify({
+            '_id': str(document.get('_id')),
             'name': document.get('ong_name'),
             'email': (document.get('email') or 'Não informado'),
             'instagram': (document.get('instagram') or 'Não informado'),

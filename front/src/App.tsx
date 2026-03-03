@@ -25,6 +25,7 @@ import ForgotPassword from "./features/Auth/ForgotPassword";
 import ResetPassword from "./features/Auth/ResetPassword";
 import ChangePassword from "./features/Auth/ChangePassword";
 
+import ViewProfile from "./features/Profile/ViewProfile"
 import Profile from "./features/LoggedArea/Profile";
 import NotFound from "./features/NotFound";
 import VerifyToken from "./features/Auth/VerifyToken";
@@ -62,7 +63,7 @@ function App() {
         { path: "/reset_password", element: <ResetPassword /> },
         { path: "/change_password", element: <VerifyToken><ChangePassword /></VerifyToken> },
         { path: "/profile", element: !user ? <SignIn /> : <VerifyToken><Profile /></VerifyToken> },
-
+        { path: "/view-profile/:uuid", element: <ViewProfile/>},
         { path: "/authorize_ongs", element: <VerifyToken><AuthorizeOngs /></VerifyToken> },
         { path: "*", element: <NotFound /> }
 

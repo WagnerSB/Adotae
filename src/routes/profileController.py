@@ -119,6 +119,23 @@ def get_ong_by_id(current_user, ong_id):
     except Exception as e:
         return jsonify({'error': 'ID inválido ou erro interno', 'details': str(e)}), 400
 
+@rotasProfileController.route('/get_ong_by_id/<string:ong_id>', methods=['GET'])
+def get_ong_profile(ong_id):
+    try:
+        ong = users.find_one({'_id': ObjectId(ong_id)}, {
+            'password': 0, 'reset_token': 0, 'cnpj' : 0, 'address': 0, 'cep': 0, 'email': 0
+        })
+
+        if not ong:
+            return jsonify({'error': 'ONG não encontrada'}), 404
+
+        # Converta ObjectId para string
+        ong['_id'] = str(ong['_id'])
+        return jsonify(ong), 200
+
+    except Exception as e:
+        return jsonify({'error': 'ID inválido ou erro interno', 'details': str(e)}), 400
+
 @rotasProfileController.route('/get_ongs_unverified/', methods=['GET'])
 @token_required
 def get_ongs_unverified(current_user):
