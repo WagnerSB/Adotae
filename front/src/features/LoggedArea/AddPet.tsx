@@ -16,7 +16,6 @@ export default function AddPet() {
   const [especie, setEspecie] = useState("cachorro");
   const [sexo, setSexo] = useState("masculino");
   const [porte, setPorte] = useState("pequeno");
-  const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
   const [fotos, setFotos] = useState<File[]>([]);
   const [tags, setTags] = useState<string[]>([]);
@@ -122,11 +121,6 @@ export default function AddPet() {
         <Input as={"select"} onChange={(e) => setSexo(e.target.value)}>
           <option value="masculino">Masculino</option>
           <option value="feminino">Feminino</option>
-        </Input>
-        <InputLabel>Castrado:</InputLabel>
-        <Input as={"select"} onChange={(e) => setCastrado(e.target.value)}>
-          <option value="Sim">Sim</option>
-          <option value="Nao">Não</option>
         </Input>
         <InputLabel>Local:</InputLabel>
         <Input placeholder="Nome" onChange={(e) => setLocal(e.target.value)} />

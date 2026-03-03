@@ -19,7 +19,6 @@ export default function EditPet() {
   const [especie, setEspecie] = useState("");
   const [sexo, setSexo] = useState("");
   const [porte, setPorte] = useState("");
-  const [castrado, setCastrado] = useState("sim");
   const [local, setLocal] = useState("");
   const [fotos, setFotos] = useState<File[]>([]);
   const [fotosBase64, setFotosBase64] = useState<string[]>([]);
@@ -37,7 +36,6 @@ export default function EditPet() {
       setLocal(pet.local);
       setTags(pet.tags || []);
       setDescricao(pet.descricao);
-      setCastrado(pet.castrado);
       setFotosBase64(pet.fotos || []);
       setJaAdotado(!!pet.dataAdocao);
     }
@@ -89,7 +87,6 @@ export default function EditPet() {
       sexo,
       tags,
       fotos: allPhotos,
-      castrado,
       jaAdotado,
       fotosParaDeletar: fotosParaDeletar
     };
@@ -175,15 +172,6 @@ export default function EditPet() {
         >
           <option value="masculino">Masculino</option>
           <option value="feminino">Feminino</option>
-        </Input>
-        <InputLabel>Castrado:</InputLabel>
-        <Input
-          as={"select"}
-          value={castrado}
-          onChange={(e) => setCastrado(e.target.value)}
-        >
-          <option value="sim">Sim</option>
-          <option value="nao">Não</option>
         </Input>
         <InputLabel>Local:</InputLabel>
         <Input
