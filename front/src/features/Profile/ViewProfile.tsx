@@ -56,9 +56,6 @@ function ViewProfile() {
 
                 const data = await response.json();
 
-                console.log("UUID:", uuid);
-                console.log("Resposta da API:", data);
-
                 setFormData({
                     nomeONG: data.ong_name || "",
                     nomeResponsavel: data.responsavel || "",
@@ -88,14 +85,14 @@ function ViewProfile() {
 
                 <div>
                     <InputLabel>Telefone:</InputLabel>
-                    <CustomTypography>
+                    <CustomTypography onClick={()=> {if (formData.telefone){ window.open(`https://wa.me/${formData.telefone}`)}}} style={{cursor: "pointer"}}>
                         {formData.telefone || "Não informado"}
                     </CustomTypography>
                 </div>
 
                 <div>
                     <InputLabel>Instagram:</InputLabel>
-                    <CustomTypography>
+                    <CustomTypography onClick={()=> {if (formData.instagram){ window.open(`https://www.instagram.com/${formData.instagram}`)}}} style={{cursor: "pointer"}}>
                         <FaInstagram size={25} color={theme.colors.primary}/> {formData.instagram || "Não informado"}
                     </CustomTypography>
                 </div>
