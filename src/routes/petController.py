@@ -396,7 +396,7 @@ def getAllOngs():
     })
 
 
-@rotasPetController.route('/clearPets', methods=['GET'])
+@rotasPetController.route('/clearPets', methods=['GET', 'HEAD'])
 def clearPets():
     documents = list(collection.find({}))
     date_now = datetime.now()
