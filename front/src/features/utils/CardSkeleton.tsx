@@ -82,6 +82,10 @@ const SkeletonCardWrapper = styled.div`
   background-color: white;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  @media (max-width: 768px) {
+    margin-bottom: 1.4rem;
+  }
+
 `;
 
 const SkeletonImage = styled(SkeletonRoot)`
